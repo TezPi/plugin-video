@@ -1,0 +1,11 @@
+#,file,start_s,end_s,dur_s,type_guess,orig_peak_dBFS
+1,V5_01_whoosh_00.12s.wav,0.120,1.043,0.923,whoosh,-20.6
+2,V5_02_pop_01.78s.wav,1.776,1.841,0.065,pop,-0.5
+3,V5_03_whoosh_02.65s.wav,2.654,2.873,0.220,whoosh,-17.9
+4,V5_04_click_03.04s.wav,3.043,3.163,0.120,click,-0.3
+5,V5_05_boom-impact_04.97s.wav,4.974,6.415,1.442,boom-impact,-0.3
+6,V5_06_whoosh_06.62s.wav,6.625,7.078,0.453,whoosh,-14.9
+7,V5_07_boom-impact_07.08s.wav,7.078,8.181,1.104,boom-impact,-0.5
+8,V5_08_swoosh_10.32s.wav,10.322,10.776,0.454,swoosh,-3.6
+9,V5_09_whoosh_11.77s.wav,11.768,12.053,0.284,whoosh,-18.0
+10,V5_10_boom-impact_12.41s.wav,12.407,13.185,0.778,boom-impact,-0.5

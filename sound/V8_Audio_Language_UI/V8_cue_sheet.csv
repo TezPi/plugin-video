@@ -1,0 +1,12 @@
+#,file,start_s,end_s,dur_s,type_guess,orig_peak_dBFS
+1,V8_01_whoosh_00.56s.wav,0.559,0.728,0.170,whoosh,-18.7
+2,V8_02_swoosh_01.10s.wav,1.098,1.262,0.165,swoosh,-5.6
+3,V8_03_click_01.64s.wav,1.641,1.801,0.160,click,-17.0
+4,V8_04_pop_02.10s.wav,2.095,2.140,0.045,pop,-14.9
+5,V8_05_pop_02.48s.wav,2.479,2.589,0.110,pop,-4.8
+6,V8_06_whoosh_03.37s.wav,3.367,3.612,0.244,whoosh,-6.1
+7,V8_07_swoosh_04.31s.wav,4.305,4.515,0.210,swoosh,-25.0
+8,V8_08_pop_05.12s.wav,5.118,5.223,0.105,pop,-12.0
+9,V8_09_whoosh_05.65s.wav,5.652,5.882,0.229,whoosh,-4.2
+10,V8_10_boom-impact_06.37s.wav,6.366,6.655,0.289,boom-impact,-27.4
+11,V8_11_whoosh_07.42s.wav,7.423,7.698,0.274,whoosh,-16.3

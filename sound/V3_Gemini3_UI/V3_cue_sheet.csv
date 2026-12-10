@@ -1,0 +1,10 @@
+#,file,start_s,end_s,dur_s,type_guess,orig_peak_dBFS
+1,V3_01_boom-impact_00.06s.wav,0.060,0.499,0.439,boom-impact,-10.1
+2,V3_02_boom-impact_02.06s.wav,2.055,4.203,2.148,boom-impact,-12.0
+3,V3_03_boom-impact_04.20s.wav,4.203,4.520,0.317,boom-impact,-15.5
+4,V3_04_boom-impact_05.03s.wav,5.029,5.597,0.569,boom-impact,-27.1
+5,V3_05_boom-impact_06.21s.wav,6.206,6.665,0.459,boom-impact,-25.6
+6,V3_06_boom-impact_08.32s.wav,8.321,8.755,0.434,boom-impact,-21.3
+7,V3_07_swoosh_09.53s.wav,9.528,9.853,0.324,swoosh,-25.0
+8,V3_08_boom-impact_10.75s.wav,10.751,11.155,0.404,boom-impact,-17.8
+9,V3_09_boom-impact_12.00s.wav,12.003,12.821,0.818,boom-impact,-14.0
