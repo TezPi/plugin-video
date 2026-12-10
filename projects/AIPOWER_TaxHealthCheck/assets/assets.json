@@ -1,0 +1,257 @@
+{
+  "images": {
+    "wordmark_main_blue": {
+      "file": "img/wordmark_main_blue.png",
+      "w": 2400,
+      "h": 192,
+      "svgBox": [
+        126.70999145507812,
+        40.409996032714844,
+        628.5400390625,
+        50.37001037597656
+      ],
+      "note": "letters only; mark is rebuilt as vectors from the SVG polygons"
+    },
+    "wordmark_main_white": {
+      "file": "img/wordmark_main_white.png",
+      "w": 2400,
+      "h": 192,
+      "svgBox": [
+        126.70999145507812,
+        40.409996032714844,
+        628.5400390625,
+        50.37001037597656
+      ],
+      "note": "letters only; mark is rebuilt as vectors from the SVG polygons"
+    },
+    "wordmark_sub_blue": {
+      "file": "img/wordmark_sub_blue.png",
+      "w": 1200,
+      "h": 416,
+      "svgBox": [
+        146.1999969482422,
+        0.04999899864196777,
+        259.13006591796875,
+        90.0999984741211
+      ],
+      "note": "letters only; mark is rebuilt as vectors from the SVG polygons"
+    },
+    "wordmark_sub_white": {
+      "file": "img/wordmark_sub_white.png",
+      "w": 1200,
+      "h": 416,
+      "svgBox": [
+        146.1999969482422,
+        0.04999899864196777,
+        259.13006591796875,
+        90.0999984741211
+      ],
+      "note": "letters only; mark is rebuilt as vectors from the SVG polygons"
+    },
+    "icon_shield": {
+      "file": "img/icon_shield.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/sheild-dynamic-color.svg"
+    },
+    "icon_magnifier": {
+      "file": "img/icon_magnifier.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/search.svg"
+    },
+    "icon_warning": {
+      "file": "img/icon_warning.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/caution.svg"
+    },
+    "icon_calendar": {
+      "file": "img/icon_calendar.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/calendar.svg"
+    },
+    "icon_clock": {
+      "file": "img/icon_clock.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/clock.svg"
+    },
+    "icon_chat": {
+      "file": "img/icon_chat.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/chat-bubble-dynamic-color.svg"
+    },
+    "icon_chat_text": {
+      "file": "img/icon_chat_text.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/chat-text-dynamic-color.svg"
+    },
+    "icon_expert": {
+      "file": "img/icon_expert.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/boy-dynamic-color.svg"
+    },
+    "icon_tick": {
+      "file": "img/icon_tick.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/tick-dynamic-color.svg"
+    },
+    "icon_chart": {
+      "file": "img/icon_chart.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/chart-dynamic-color.svg"
+    },
+    "icon_contract": {
+      "file": "img/icon_contract.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/contract.svg"
+    },
+    "icon_calculator": {
+      "file": "img/icon_calculator.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/calculator-dynamic-color.svg"
+    },
+    "icon_coin": {
+      "file": "img/icon_coin.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/dollar-dollar-color.svg"
+    },
+    "icon_folder": {
+      "file": "img/icon_folder.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/folder-dynamic-color.svg"
+    },
+    "icon_lock": {
+      "file": "img/icon_lock.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/lock-dynamic-color.svg"
+    },
+    "icon_target": {
+      "file": "img/icon_target.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/target-dynamic-color.svg"
+    },
+    "icon_docs": {
+      "file": "img/icon_docs.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/copy-dynamic-color.svg"
+    },
+    "icon_invoice": {
+      "file": "img/icon_invoice.png",
+      "w": 512,
+      "h": 512,
+      "source": "icon tổng hợp/icon tổng hợp/icon 3d/file-text-dynamic-color.svg"
+    }
+  },
+  "sfx": {
+    "sfx_digital_impact": {
+      "file": "sfx/sfx_digital_impact.wav",
+      "dur": 0.757771,
+      "source": "sound/Digital_Analog/DIGITAL ANALOG 2.wav"
+    },
+    "sfx_hit_low": {
+      "file": "sfx/sfx_hit_low.wav",
+      "dur": 3.268771,
+      "source": "sound/Hits/HIT 7.wav"
+    },
+    "sfx_pop_a": {
+      "file": "sfx/sfx_pop_a.wav",
+      "dur": 0.139917,
+      "source": "sound/V4_Green_Dashboard_UI/V4_02_pop_01.14s.wav"
+    },
+    "sfx_pop_b": {
+      "file": "sfx/sfx_pop_b.wav",
+      "dur": 0.224729,
+      "source": "sound/V4_Green_Dashboard_UI/V4_03_pop_01.30s.wav"
+    },
+    "sfx_pop_c": {
+      "file": "sfx/sfx_pop_c.wav",
+      "dur": 0.21475,
+      "source": "sound/V9_GetWise_Paid_UI/V9_06_pop_04.56s.wav"
+    },
+    "sfx_click_a": {
+      "file": "sfx/sfx_click_a.wav",
+      "dur": 0.21475,
+      "source": "sound/V4_Green_Dashboard_UI/V4_07_click_04.24s.wav"
+    },
+    "sfx_click_b": {
+      "file": "sfx/sfx_click_b.wav",
+      "dur": 0.249667,
+      "source": "sound/V9_GetWise_Paid_UI/V9_18_click_13.96s.wav"
+    },
+    "sfx_tick": {
+      "file": "sfx/sfx_tick.wav",
+      "dur": 0.21475,
+      "source": "sound/V5_Document_Highlight/V5_04_click_03.04s.wav"
+    },
+    "sfx_whoosh_a": {
+      "file": "sfx/sfx_whoosh_a.wav",
+      "dur": 0.414292,
+      "source": "sound/V9_GetWise_Paid_UI/V9_02_whoosh_02.01s.wav"
+    },
+    "sfx_whoosh_b": {
+      "file": "sfx/sfx_whoosh_b.wav",
+      "dur": 0.385271,
+      "source": "sound/V9_GetWise_Paid_UI/V9_12_whoosh_08.53s.wav"
+    },
+    "sfx_swoosh": {
+      "file": "sfx/sfx_swoosh.wav",
+      "dur": 0.838333,
+      "source": "sound/V4_Green_Dashboard_UI/V4_04_swoosh_01.66s.wav"
+    },
+    "sfx_sweep": {
+      "file": "sfx/sfx_sweep.wav",
+      "dur": 2.041521,
+      "source": "sound/Transitions/TRANSITION 5.wav"
+    },
+    "sfx_scan": {
+      "file": "sfx/sfx_scan.wav",
+      "dur": 2.110667,
+      "source": "sound/Digital_Analog/DIGITAL ANALOG 12.wav"
+    },
+    "sfx_data": {
+      "file": "sfx/sfx_data.wav",
+      "dur": 1.950479,
+      "source": "sound/Digital_Analog/DIGITAL ANALOG 9.wav"
+    },
+    "sfx_boom_logo": {
+      "file": "sfx/sfx_boom_logo.wav",
+      "dur": 1.453396,
+      "source": "sound/V9_GetWise_Paid_UI/V9_15_boom-impact_11.46s.wav"
+    },
+    "sfx_impact_soft": {
+      "file": "sfx/sfx_impact_soft.wav",
+      "dur": 0.663729,
+      "source": "sound/V3_Gemini3_UI/V3_04_boom-impact_05.03s.wav"
+    },
+    "sfx_flash": {
+      "file": "sfx/sfx_flash.wav",
+      "dur": 1.61425,
+      "source": "sound/Transitions/TRANSITION 3.wav"
+    },
+    "sfx_riser_short": {
+      "file": "sfx/sfx_riser_short.wav",
+      "dur": 2.144438,
+      "source": "sound/Risers/RISER 4.wav"
+    },
+    "sfx_bed": {
+      "file": "sfx/sfx_bed.wav",
+      "dur": 31.29425,
+      "source": "sound/Ambient/AMBIENT 3.wav"
+    }
+  }
+}
