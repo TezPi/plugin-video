@@ -270,18 +270,21 @@ function Layer({l, byId, f, env}: {l: any; byId: Map<string, any>; f: number; en
     el = <TextLayer l={l} f={f} />;
   }
   if (l.matte) {
-    // alpha matte (static rect): clip in this layer's own space
+    // alpha matte (static rect): clip in this layer's own space. Matte and layer share a parent and neither rotates
+    // or scales itself, so the matte box is a translation of the layer's box, measured in the shared parent space
+    // (exact under any parent scale, camera push or 3D tilt). Filters render inside the clip, as AE applies effects
+    // before the track matte.
     const mt = byId.get(l.matte);
-    const mm = matrixOf(mt, byId, f, env);
     const b = box(mt, f);
-    // matte and layer share a parent and neither rotates: the matte box in this layer's space is a translation
-    const dx = mm[12] - m[12];
-    const dy = mm[13] - m[13];
+    const lb = box(l, f);
+    const dx = at<number>(mt.x, f, 0) - b.ax - (at<number>(l.x, f, 0) - lb.ax);
+    const dy = at<number>(mt.y, f, 0) - b.ay - (at<number>(l.y, f, 0) - lb.ay);
     const r = Math.min(at<number>(mt.r, f, 0), b.w / 2, b.h / 2);
+    const {filter, ...outer} = wrap;
     return (
-      <div style={{...wrap, width: 1, height: 1, overflow: 'visible'}}>
+      <div style={{...outer, width: 1, height: 1, overflow: 'visible'}}>
         <div style={{position: 'absolute', left: dx, top: dy, width: b.w, height: b.h, borderRadius: r, overflow: 'hidden'}}>
-          <div style={{position: 'absolute', left: -dx, top: -dy}}>{el}</div>
+          <div style={{position: 'absolute', left: -dx, top: -dy, filter}}>{el}</div>
         </div>
       </div>
     );

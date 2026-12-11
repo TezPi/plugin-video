@@ -28,8 +28,8 @@
 | S03 | 456–666 | AI Power Finance đồng hành… | Mark at 3× → lockup; the agent fixes the three problems on widgets (callbacks) | Cut |
 | S04 | 666–895 | Thứ nhất, ghi nhận kế toán… | 3D journal, typed entry, Nợ = Có, agent scan with checks | Canvas scroll |
 | S05 | 895–1115 | Thứ hai, kê khai thuế… | Year track with the agent as playhead, VAT return computes, Đang nộp → Đã nộp | Canvas scroll |
-| S06 | 1115–1320 | Thứ ba, báo cáo tài chính… | KPIs count, area chart draws, check sweep at 62.4°, donut, report out | Canvas scroll |
-| S07 | 1320–1549 | Thứ tư, quản lý chứng từ… | OCR scan + field tags, status board 126/14/112, folders fan by period | Pull-back |
+| S06 | 1115–1320 | Thứ ba, báo cáo tài chính… | KPIs count, area chart draws, a scanner crosses every card at 62.4° (checks fire as it reaches them), donut, report out | Canvas scroll |
+| S07 | 1320–1549 | Thứ tư, quản lý chứng từ… | Viewfinder locks on, OCR line reads the page (fields captured as it passes), status board 126/14/112, folders fan by period | Pull-back |
 | S08 | 1549–1771 | Sổ sách rõ ràng… phát triển kinh doanh | Four services become one dashboard, three drawn checks, growth line held | Cut |
 | S09 | 1771–1991 | Đăng ký tư vấn online miễn phí 30 phút… | "30" in a 30-tick minute ring, "miễn phí" pill, call UI with VO-driven voice bars | Brand blades |
 | S10 | 1991–2220 | Inbox AI Power Finance… | Logo assembles, CTA pill, ping and sheen, fade out | End |
@@ -78,3 +78,13 @@
 | S02 wipe used near-black #0B1442 and swapped to white at the cut | Wipe is brand / white / bright blue / brand on both sides of the cut |
 | Film ended on black | The fade goes to the light ground #F3F6FC |
 | Loudness -15.1 LUFS, peak -1.1 dBTP | Compressor, measured make-up gain, true-peak limiter: -14.2 LUFS, -2.2 dBTP |
+
+## Review round 3
+
+| Your note | Fix |
+|---|---|
+| S01: the "!" badge is overlapped by the "Quá hạn 3 ngày" pill | The badge now sits inside the pill, centred on its left cap. The pill is right-aligned from its measured width to the card's 40 px margin, so they cannot collide. Also fixed: the "DOANH NGHIỆP CỦA BẠN" eyebrow started typing over the "Chậm" headline; it now starts once the camera has pulled back. |
+| S06: the sweep looks sloppy | It was a flat tinted band floating over the gaps between cards. Now one scanner crosses at the brand angle: a crisp 3 px edge leads and a soft blurred trail follows. It is drawn only on the five card surfaces (track mattes), never in the gaps, and moves on a sine curve over 36 f. Each KPI check pops on the exact frame the edge reaches it, with a quiet pop SFX. |
+| S07: the scan is basic and stiff | Viewfinder corners now draw on around the invoice. The line reads the page on a sine curve over 41 f: a glowing 3 px line with a soft 118 px light trail, clipped to the paper. Each OCR box and tag fires as the line crosses its field (SỐ HĐ, MST, TỔNG TIỀN), and the read ends as the VO says "kiểm tra". |
+
+The preview's matte now clips in the shared parent's space, so it stays exact under the camera push and 3D tilts. Blur and glow also render inside the clip, as After Effects does with track mattes.

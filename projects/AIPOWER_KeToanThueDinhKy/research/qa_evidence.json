@@ -11,13 +11,14 @@
   "readability": {"status": "pass", "evidence": [
    "Every on-screen string measured with HarfBuzz against the real font; DOM baseline and width within 1 px.",
    "1080p stills of each scene's settled state reviewed: no clipping, no overlap with the 'Số liệu minh họa' footnote, rail or CTA; smallest labels are secondary UI detail: 13 px OCR field tags and 15 px folder captions (S07), 16 px rail numbers and footnote; read-critical copy >= 28 px, headlines 66-230 px.",
-   "Fully light grounds (#E8EDF7 / #F3F6FC / white cards) with ink #0B1442 text; brand-blue (#253F9E) pill with white text on the CTA."
+   "Fully light grounds (#E8EDF7 / #F3F6FC / white cards) with ink #0B1442 text; brand-blue (#253F9E) pill with white text on the CTA.",
+   "Collisions fixed after review: the S01 alert badge sits inside the 'Quá hạn 3 ngày' pill on its left cap, the pill right-aligned from its measured width (still f0140); the S01 eyebrow starts after the dolly-back clears the fragment titles (stills 140-160)."
   ]},
   "source_preservation": {"status": "not_applicable", "evidence": [], "reason": "New build: no source footage or earlier project material is used. Logo mark rebuilt from the provided SVG, wordmark untouched."},
   "audio": {"status": "pass", "evidence": [
    "VO: Vbee HN - Minh Quân (hn_male_minhquan_yt-stable), 10 segments; cuts and VO starts derived from assets/vo/vo_analysis.json.",
-   "Final mix (ebur128 on the encoded file): -14.2 LUFS integrated, true peak -2.2 dBTP, LRA 2.2 LU; 48 kHz stereo AAC 192k.",
-   "Chain: RMS compressor (-22 dB, 2.5:1), measured make-up gain, true-peak limiter; measured gain reduction: the limiter acts in 19 % of 100 ms blocks, by more than 1 dB in 8 %, by more than 3 dB in 4 blocks, 4.5 dB at most (plain gain + limiter would have cut up to 7.6 dB)."
+   "Final mix (ebur128 on the encoded file): -14.3 LUFS integrated, true peak -2.2 dBTP, LRA 2.2 LU; 48 kHz stereo AAC 192k.",
+   "Chain: RMS compressor (-22 dB, 2.5:1), measured make-up gain, true-peak limiter; measured gain reduction: the limiter acts in 18 % of 100 ms blocks, by more than 1 dB in 8 %, by more than 3 dB in 4 blocks, 4.4 dB at most (plain gain + limiter would have cut up to 7.6 dB)."
   ]},
   "data": {"status": "pass", "evidence": [
    "All figures, account codes, invoice fields, dates and company names are example data, declared as claims with status 'example'.",
@@ -31,6 +32,7 @@
    "Cut list from VO: S01 0, S02 226, S03 456, S04 666, S05 895, S06 1115, S07 1320, S08 1549, S09 1771, S10 1991, end 2220.",
    "Blade wipes S02->S03 and S09->S10: cover and reveal colours match blade for blade (brand / white / brand-bright / brand), so the cut frame is fully covered; verified on frames 440, 455, 456.",
    "S04-S07 canvas scroll: the rail stays screen-fixed across the cuts while the page and the scene camera move; ends fade to the light ground, never black (frames 2210, 2219).",
+   "S06 scanner and S07 OCR scan are clipped to their cards (track mattes; build validation enforces shared parent, no own rotation or scale); stills 1220/1226/1236 and 1392/1402/1414 reviewed, S10 sheen re-checked on frames 2140-2148 after the matte offset fix.",
    "Every scene carries the camera push (100 -> 103 %, DRIFT ease, still moving at the cut): check.py finds no frozen hold."
   ]},
   "cta": {"status": "pass", "evidence": [

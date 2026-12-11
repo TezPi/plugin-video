@@ -142,8 +142,8 @@ export function S01(ctx) {
   const tToday = v(2.9);
   L.push(...ringNode('f3today', {x: K([t3 + 6, -240, 'SYM_SNAPPY_75_75'], [tToday + 14, 165]), y: 88, d: 26, parent: c3, dark: false}));
   L.push(T('TXT_F3_Today', 'Hôm nay', {id: 'f3tl', parent: c3, x: K([t3 + 6, -240, 'SYM_SNAPPY_75_75'], [tToday + 14, 165]), y: 64, text: {weight: 'SemiBold', size: 16, color: C.brandHi, align: 'center'}}));
-  const late = chip('F3_Late', {x: 112, y: -166, label: 'Quá hạn 3 ngày', t: tToday + 12, solid: false, color: C.brandHi, size: 19, h: 40, parent: c3});
-  L.push(...late.layers, ...riskBadge('F3_Risk', {x: 300, y: -166, d: 34, t: tToday + 12, parent: c3}));
+  const late = chip('F3_Late', {right: 280, y: -166, label: 'Quá hạn 3 ngày', t: tToday + 12, solid: false, color: C.brandHi, size: 19, h: 40, pad: 16, lead: 20 + 13 + 8 - 16, parent: c3}); // badge (d 26) on the left cap, 8 px to the text
+  L.push(...late.layers, ...riskBadge('F3_Risk', {x: late.leadX, y: -166, d: 26, t: tToday + 14, parent: c3}));
   L.push(
     T('TXT_F3_PenaltyLabel', 'Tiền chậm nộp (tạm tính)', {id: 'f3pl', parent: c3, x: -280, y: 196, text: {weight: 'Medium', size: 19, color: C.ink3}}),
     counter('TXT_F3_Penalty (placeholder)', {from: 0, to: 1452000, t0: tToday + 12, t1: q + 6, suffix: ' ₫'}, {id: 'f3pv', parent: c3, x: 280, y: 200, text: {weight: 'ExtraBold', size: 34, color: C.ink, align: 'right'}}),
@@ -159,7 +159,7 @@ export function S01(ctx) {
   const hw = measure(hero, 'ExtraBold', hs, -25).width;
   const oX = 960 - hw / 2 + measure('Rủi r', 'ExtraBold', hs, -25).width + (331 / 1000) * hs; // counter centre from the glyph outline
   const oY = 745 - hs * 0.265;
-  const qe = chars('TXT_Q_Eyebrow', 'DOANH NGHIỆP CỦA BẠN', {id: 'qe', x: 960, y: 420, t: q + 6, text: {weight: 'Bold', size: 26, color: C.brandHi, align: 'center', track: 220}});
+  const qe = chars('TXT_Q_Eyebrow', 'DOANH NGHIỆP CỦA BẠN', {id: 'qe', x: 960, y: 420, t: q + 16, text: {weight: 'Bold', size: 26, color: C.brandHi, align: 'center', track: 220}});
   const ql = words('TXT_Q_Line', 'có đang đối mặt với những', {id: 'ql', x: 960, y: 500, t: qa, seed: 41, text: {weight: 'Bold', size: 52, color: C.ink, align: 'center', track: -10}});
   const qx = words('TXT_Q_Tail', 'không đáng có?', {id: 'qt', x: 960, y: 862, t: v(5.85), seed: 43, text: {weight: 'Bold', size: 78, color: C.brandHi, align: 'center', track: -15}});
   const pushT = dur - 11;

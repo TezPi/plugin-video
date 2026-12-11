@@ -10,7 +10,7 @@ One timeline (`timeline/timeline.json`) drives both outputs, so the preview and 
 
 | Output | File | State |
 |---|---|---|
-| Preview (VO + SFX + bed) | `preview/AIPOWER_KeToanThue_v2.mp4` | `preview_rendered`: -14.2 LUFS / -2.2 dBTP; check.py PASS (no pops, no frozen holds); fingerprint flags none |
+| Preview (VO + SFX + bed) | `preview/AIPOWER_KeToanThue_v2.mp4` | `preview_rendered`: -14.3 LUFS / -2.2 dBTP; check.py PASS (no pops, no frozen holds); fingerprint flags none |
 | Editable After Effects project | `ae/AIPOWER_KeToanThueDinhKy_build.jsx` → builds and saves `AIPOWER_KeToanThueDinhKy.aep` | Generated; `es3_lint` exit 0; mock-AE build ok (0 warnings). **Not yet run in After Effects:** this cloud session has no AE connector. |
 | VO | `assets/vo/vo_01…10.wav` + `vo_analysis.json` | Vbee, voice `hn_male_minhquan_yt-stable` |
 | Plan and gates | `motion_plan.json` | `foundation_mix_lint` edit and export gates exit 0; evidence in `research/qa_evidence.json` |

@@ -1,6 +1,6 @@
 // v2 · The four services: one vertical canvas, a persistent rail, a different hero mechanism each.
 import {C, K, enter, land, then, rect, ellipse, path, image, nul, bg, text, reveal, stagger, rng, measure, prefixWidths} from './lib.mjs';
-import {card, T, counter, checkBadge, riskBadge, ringNode, words, chars, exitAt, chip, gauge, GLOW_SOFT, SHADOW, SHADOW_SOFT, SLANT_COT} from './kit.mjs';
+import {card, T, counter, checkBadge, riskBadge, ringNode, words, chars, exitAt, chip, gauge, crossT, GLOW_SOFT, SHADOW, SHADOW_SOFT, SLANT_COT} from './kit.mjs';
 import {lightBg} from './scenes_a.mjs';
 
 const RAIL_Y = [420, 500, 580, 660];
@@ -219,10 +219,33 @@ export function S06(ctx) {
     L.push(ellipse(`SHP_Donut_Key${i + 1}`, {id: `dk${i}`, parent: H, x: dn.x - 118, y: dn.y + 98 + i * 30, w: 12, h: 12, fill: col}), T(`TXT_Donut_Key${i + 1}`, lab, {id: `dkt${i}`, parent: H, x: dn.x - 100, y: dn.y + 104 + i * 30, text: {weight: 'Medium', size: 17, color: C.ink2}}), T(`TXT_Donut_Pct${i + 1} (placeholder)`, `${p}%`, {id: `dkp${i}`, parent: H, x: dn.x + 124, y: dn.y + 104 + i * 30, text: {weight: 'Bold', size: 17, color: C.ink, align: 'right'}, op: K([t + 6, 0, 'EXPO_OUT'], [t + 14, 100])}));
   });
   L.push(counter('TXT_Donut_Center (placeholder)', {from: 0, to: 8.4, t0: dT, t1: dT + 30, dec: 1, suffix: ' tỷ'}, {id: 'dnc', parent: H, x: dn.x, y: dn.y - 30, text: {weight: 'ExtraBold', size: 30, color: C.ink, align: 'center', track: -10}, op: K([dT, 0, 'EXPO_OUT'], [dT + 6, 100])}));
-  // check pass: a slanted light sweeps the dashboard (the brand's 62.4 deg), each KPI gets its check
+  // check pass: one scanner crosses the dashboard at the brand's 62.4 deg. It is defined once in hero space (edge
+  // centre x = sx, y = 0) and drawn as copies clipped to each card, so it lives on the surfaces, never in the gaps.
+  // A crisp edge leads; a soft blurred trail follows. Each KPI's check fires on the frame the edge reaches it.
   const sT = v(3.04);
-  L.push(path('FX_Check_Sweep', {id: 'sw', parent: H, x: K([sT, -380, 'SYM_SNAPPY_75_75'], [sT + 30, 380]), y: 0, d: `M${-26 + 200 * SLANT_COT},-200 L${26 + 200 * SLANT_COT},-200 L${26 - 200 * SLANT_COT},200 L${-26 - 200 * SLANT_COT},200 Z`, fill: 'rgba(61,99,242,0.09)', op: K([sT, 0, 'EXPO_OUT'], [sT + 4, 100, 'HOLD'], [sT + 26, 100, 'SLOW_BUILD_80_15'], [sT + 32, 0])}));
-  kpis.forEach((_, i) => L.push(...checkBadge(`KPI${i + 1}`, {x: -340 + i * 340 + 126, y: -346, d: 30, t: sT + 8 + i * 7, parent: H})));
+  const sD = 36;
+  const SX = [-760, 760];
+  const HH = 420; // half height of the slanted strip: covers every card row
+  const strip = (w, off = 0) => `M${(off - w / 2 + HH * SLANT_COT).toFixed(1)},${-HH} L${(off + w / 2 + HH * SLANT_COT).toFixed(1)},${-HH} L${(off + w / 2 - HH * SLANT_COT).toFixed(1)},${HH} L${(off - w / 2 - HH * SLANT_COT).toFixed(1)},${HH} Z`;
+  const surfaces = [
+    ...kpis.map((_, i) => ({card: `kp${i}_b`, parent: `kp${i}`, gx: -340 + i * 340, gy: -300})),
+    {card: 'ac', parent: H, gx: 0, gy: 0},
+    {card: 'dn', parent: H, gx: 0, gy: 0},
+  ];
+  surfaces.forEach((sf, i) => {
+    const xk = K([sT, SX[0] - sf.gx, 'SINE'], [sT + sD, SX[1] - sf.gx]);
+    L.push(
+      path(`FX_Scan_Trail${i + 1}`, {id: `swt${i}`, parent: sf.parent, x: xk, y: -sf.gy, d: strip(150, -88), fill: 'rgba(61,99,242,0.10)', blur: 16, matte: sf.card}),
+      path(`FX_Scan_Edge${i + 1}`, {id: `swe${i}`, parent: sf.parent, x: xk, y: -sf.gy, d: strip(3), fill: 'rgba(61,99,242,0.55)', matte: sf.card}),
+    );
+  });
+  kpis.forEach((_, i) => {
+    const bx = -340 + i * 340 + 126;
+    const by = -346;
+    const t = crossT(sT, sT + sD, SX[0], SX[1], 'SINE', bx + by * SLANT_COT) - 1; // edge x at row y is sx - y * cot
+    L.push(...checkBadge(`KPI${i + 1}`, {x: bx, y: by, d: 30, t, parent: H}));
+    sfx.push({file: 'sfx_pop_b.wav', t, db: -22});
+  });
   sfx.push({file: 'sfx_select.wav', t: sT, db: -20}, {file: 'sfx_confirm.wav', t: dT, db: -15});
   // the statement is out: export chip
   const xT = v(5.6);
@@ -256,23 +279,35 @@ export function S07(ctx) {
   });
   L.push(T('TXT_Inv_TotalLabel', 'Tổng thanh toán', {id: 'ivtl', parent: 'inv', x: -196, y: 196, text: {weight: 'Bold', size: 19, color: C.ink}}), T('TXT_Inv_Total (placeholder)', '15.400.000 ₫', {id: 'ivtv', parent: 'inv', x: 196, y: 198, text: {weight: 'ExtraBold', size: 26, color: C.brand, align: 'right'}}));
   L.push(T('TXT_Inv_SignLabel', 'Chữ ký số', {id: 'ivsl', parent: 'inv', x: -196, y: 262, text: {weight: 'Medium', size: 17, color: C.ink2}}));
-  // OCR: scan beam then field boxes with tags (rà soát -> kiểm tra)
+  // OCR (rà soát -> kiểm tra): viewfinder corners lock onto the page, a glowing line reads it top to bottom with a
+  // soft light trail, everything clipped to the paper. Each field is captured on the frame the line reaches it.
   const scT = v(1.9);
-  L.push(rect('FX_OCR_Beam', {id: 'beam', parent: 'inv', x: 0, y: K([scT, -300, 'SYM_SNAPPY_75_75'], [scT + 28, 300]), w: 500, h: 5, r: 2.5, fill: C.brandHi, glow: GLOW_SOFT, op: K([scT, 0, 'EXPO_OUT'], [scT + 3, 100, 'HOLD'], [scT + 24, 100, 'SLOW_BUILD_80_15'], [scT + 30, 0])}));
-  L.push(rect('FX_OCR_Wash', {id: 'wash', parent: 'inv', x: 0, y: K([scT, -330, 'SYM_SNAPPY_75_75'], [scT + 28, 270]), w: 500, h: 60, fill: 'rgba(61,99,242,0.08)', op: K([scT, 0, 'EXPO_OUT'], [scT + 3, 100, 'HOLD'], [scT + 24, 100, 'SLOW_BUILD_80_15'], [scT + 30, 0])}));
+  const oT = v(3.06);
+  const sD = oT + 6 - scT; // the read ends as "kiểm tra" lands
+  const SY = [-336, 336];
+  const lineY = (off = 0) => K([scT, SY[0] + off, 'SINE'], [scT + sD, SY[1] + off]);
+  const fade = K([scT, 0, 'EXPO_OUT'], [scT + 5, 100, 'HOLD'], [scT + sD - 8, 100, 'SLOW_BUILD_80_15'], [scT + sD, 0]);
+  [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sy], i) => {
+    const cx = sx * 262;
+    const cy = sy * 342;
+    L.push(path(`FX_OCR_Corner${i + 1}`, {id: `ocn${i}`, parent: 'inv', x: cx, y: cy, d: `M0,${-sy * 44} L0,0 L${-sx * 44},0`, stroke: {color: C.brandHi, width: 3.5, cap: 'round', join: 'round'}, trimE: K([scT - 6 + i, 0, 'EXPLOSIVE_OUT_15_85'], [scT + 6 + i, 100]), op: K([scT - 6, 0, 'EXPO_OUT'], [scT - 2, 100, 'HOLD'], [scT + sD + 4, 100, 'SLOW_BUILD_80_15'], [scT + sD + 12, 0])}));
+  });
+  L.push(
+    rect('FX_OCR_Trail', {id: 'otr', parent: 'inv', x: 0, y: lineY(-62), w: 520, h: 118, fill: 'rgba(61,99,242,0.13)', blur: 14, op: fade, matte: 'ivb'}),
+    rect('FX_OCR_Line', {id: 'beam', parent: 'inv', x: 0, y: lineY(), w: 520, h: 3, fill: C.brandHi, glow: GLOW_SOFT, op: fade, matte: 'ivb'}),
+  );
   sfx.push({file: 'sfx_select.wav', t: scT, db: -19});
   const ocr = [['SỐ HĐ', 60, -213, 170], ['MST', -210, -101, 250], ['TỔNG TIỀN', 0, 191, 420]];
-  const oT = v(3.06);
   ocr.forEach(([lab, x, y, w], i) => {
-    const t = oT + i * 5;
+    const t = crossT(scT, scT + sD, SY[0], SY[1], 'SINE', y + 20); // the line clears the field's lower edge
     const bx = lab === 'TỔNG TIỀN' ? 0 : x - 8 + w / 2;
     L.push(
-      rect(`SHP_OCR_Box${i + 1}`, {id: `ob${i}`, parent: 'inv', x: bx, y, w: w + 16, h: 40, r: 8, fill: 'rgba(61,99,242,0.06)', stroke: {color: C.brandHi, width: 2}, s: K([t, 120, 'EXPO_OUT'], [t + 10, 100]), op: K([t, 0, 'EXPO_OUT'], [t + 4, 100])}),
-      rect(`SHP_OCR_Tag${i + 1}`, {id: `otb${i}`, parent: 'inv', x: bx - (w + 16) / 2, y: y - 30, pivot: [0, 0.5], w: lab.length * 11 + 22, h: 22, r: 6, fill: C.brandHi, op: K([t + 4, 0, 'EXPO_OUT'], [t + 8, 100])}),
-      T(`TXT_OCR_Tag${i + 1}`, lab, {id: `ott${i}`, parent: 'inv', x: bx - (w + 16) / 2 + 11, y: y - 25, text: {weight: 'Bold', size: 13, color: C.white, track: 80}, op: K([t + 5, 0, 'EXPO_OUT'], [t + 9, 100])}),
+      rect(`SHP_OCR_Box${i + 1}`, {id: `ob${i}`, parent: 'inv', x: bx, y, w: w + 16, h: 40, r: 8, fill: 'rgba(61,99,242,0.06)', stroke: {color: C.brandHi, width: 2}, s: K([t, 112, 'EXPO_OUT'], [t + 10, 100]), op: K([t, 0, 'EXPO_OUT'], [t + 4, 100])}),
+      rect(`SHP_OCR_Tag${i + 1}`, {id: `otb${i}`, parent: 'inv', x: bx - (w + 16) / 2, y: y - 30, pivot: [0, 0.5], w: lab.length * 11 + 22, h: 22, r: 6, fill: C.brandHi, op: K([t + 3, 0, 'EXPO_OUT'], [t + 7, 100])}),
+      T(`TXT_OCR_Tag${i + 1}`, lab, {id: `ott${i}`, parent: 'inv', x: bx - (w + 16) / 2 + 11, y: y - 25, text: {weight: 'Bold', size: 13, color: C.white, track: 80}, op: K([t + 4, 0, 'EXPO_OUT'], [t + 8, 100])}),
     );
+    sfx.push({file: 'sfx_pop_a.wav', t, db: -21});
   });
-  sfx.push({file: 'sfx_pop_a.wav', t: oT, db: -16});
   // missing digital signature: dashed box, then "Cần bổ sung"
   const mT = v(4.95);
   L.push(path('SHP_Inv_SignBox', {id: 'isb', parent: 'inv', x: 70, y: 255, d: 'M-120,-24 L120,-24 L120,24 L-120,24 Z', stroke: {color: C.brandMid, width: 2, dash: [8, 6]}, trimE: K([mT - 8, 0, 'EXPLOSIVE_OUT_15_85'], [mT + 6, 100])}), ...riskBadge('Inv_Sign', {x: 214, y: 255, d: 32, t: mT, color: C.brand, parent: 'inv'}));

@@ -1,6 +1,22 @@
 // v2 component kit. Every part returns layers; names follow the role crosswalk
 // (TXT_ SHP_ GRP_ IMG_ LOGO_ FX_ TRN_ CTRL_). Colours are brand tints only (lib.C).
-import {C, K, enter, land, then, rect, ellipse, path, image, nul, text, reveal, stagger, rng, W, H, measure} from './lib.mjs';
+import {C, K, EASE, enter, land, then, rect, ellipse, path, image, nul, text, reveal, stagger, rng, W, H, measure} from './lib.mjs';
+
+// Frame at which a keyed move (t0 -> t1, v0 -> v1, named ease) passes value v: lets a reaction fire exactly when a
+// sweep reaches it. Solves the bezier's value curve for v, then reads its time curve (eases without overshoot only).
+export function crossT(t0, t1, v0, v1, ease, v) {
+  const [x1, y1, x2, y2] = EASE[ease];
+  const bz = (a, b, s) => 3 * a * s * (1 - s) ** 2 + 3 * b * s * s * (1 - s) + s ** 3;
+  const target = (v - v0) / (v1 - v0);
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 40; i++) {
+    const m = (lo + hi) / 2;
+    if (bz(y1, y2, m) < target) lo = m;
+    else hi = m;
+  }
+  return Math.round(t0 + (t1 - t0) * bz(x1, x2, lo));
+}
 
 export const SHADOW = {y: 22, blur: 50, color: '#14255F', op: 13};
 export const SHADOW_SOFT = {y: 10, blur: 24, color: '#14255F', op: 10};
@@ -128,17 +144,19 @@ export function exitAt(layer, t, d = 7, {dy = 0, blur = 8, op = 0} = {}) {
   return layer;
 }
 
-// Pill (status chip). grows from its left end; solid or hollow.
-export function chip(prefix, {x, y, label, t, parent, h = 40, solid = true, color = C.brand, txt, size = 18, weight = 'SemiBold', pad = 18, icon}) {
-  const iw = icon ? h * 0.62 + 8 : 0;
+// Pill (status chip). grows from its left end; solid or hollow. `lead` reserves room after the left pad for a
+// caller-placed leading badge, centred at leadX; `right` right-aligns the measured pill instead of giving its left edge.
+export function chip(prefix, {x, right, y, label, t, parent, h = 40, solid = true, color = C.brand, txt, size = 18, weight = 'SemiBold', pad = 18, icon, lead = 0}) {
+  const iw = icon ? h * 0.62 + 8 : lead;
   const tw = measure(label, weight, size, 0).width;
   const w = Math.round(pad + iw + tw + pad);
+  if (right !== undefined) x = right - w;
   const L = [
     rect(`SHP_${prefix}`, {id: `${prefix}_bg`, parent, x, y, pivot: [0, 0.5], w: K([t, h, 'SYM_SNAPPY_75_75'], [t + 10, w]), h, r: h / 2, fill: solid ? color : 'rgba(0,0,0,0)', stroke: solid ? undefined : {color, width: 2}, op: K([t, 0, 'EXPO_OUT'], [t + 4, 100])}),
     text(`TXT_${prefix}`, label, {id: `${prefix}_tx`, parent, x: x + pad + iw, y: y + size * 0.36, text: {weight, size, color: txt ?? (solid ? C.white : color)}, op: K([t + 5, 0, 'EXPO_OUT'], [t + 11, 100])}),
   ];
   if (icon) L.push(image(`IMG_${prefix}`, {id: `${prefix}_ic`, parent, src: icon, w: h * 0.62, h: h * 0.62, x: x + pad + h * 0.31, y, s: K([t + 3, 0, 'OVERSHOOT'], [t + 12, 100])}));
-  return {layers: L, w};
+  return {layers: L, w, x, leadX: x + h / 2}; // a leading badge sits concentric with the left cap
 }
 
 // Gauge: background arc, value arc (trim), Repeater ticks, needle with momentum, live % counter.

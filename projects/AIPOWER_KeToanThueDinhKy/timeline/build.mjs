@@ -105,6 +105,11 @@ for (const sc of scenes) {
   for (const l of sc.layers) {
     if (l.parent && !ids.has(l.parent)) problems.push(`${sc.id}: ${l.id} parent ${l.parent} missing`);
     if (l.type === 'null' && l.op !== undefined) problems.push(`${sc.id}: null ${l.id} uses op (AE parents do not pass opacity); use gop`);
+    if (l.matte) {
+      const mt = sc.layers.find((m) => m.id === l.matte);
+      const transforms = (x) => ['rot', 's', 'sx', 'sy', 'rx', 'ry'].some((k) => x[k] !== undefined && x[k] !== 0 && x[k] !== 100);
+      if (!mt || mt.parent !== l.parent || transforms(mt) || transforms(l)) problems.push(`${sc.id}: ${l.id} matte ${l.matte} must share its parent, and neither may rotate or scale itself (preview clips by translation)`);
+    }
     for (const k of ANIM) {
       const v = l[k];
       if (!isKeys(v)) continue;
