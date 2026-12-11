@@ -1,0 +1,88 @@
+{
+ "name": "R_cta_pill",
+ "fps": 30,
+ "frameSize": [
+  960,
+  540
+ ],
+ "rois": {
+  "pill": {
+   "box": [
+    280.0,
+    326.0,
+    400.0,
+    68.0
+   ],
+   "anchor": "end"
+  }
+ },
+ "rows": [
+  {
+   "element": "pill",
+   "property": "translateY",
+   "seg": 1,
+   "startFrame": 2,
+   "endFrame": 20,
+   "unit": "px",
+   "fit": {
+    "kind": "transition",
+    "from": 66.464,
+    "to": -0.071,
+    "extrapolatedFrom": 2.11,
+    "overshootPct": 0.0,
+    "family": "out",
+    "bezier": {
+     "cubicBezier": null,
+     "rmse": null,
+     "nearestNamed": null
+    },
+    "spring": {
+     "damping": 183.98,
+     "stiffness": 112.4,
+     "mass": 1,
+     "rmse": 0.5071,
+     "zeta": 8.678,
+     "overshoot_pct": 0.0,
+     "time_offset_frames": 0.11
+    },
+    "use": "spring"
+   }
+  },
+  {
+   "element": "pill",
+   "property": "opacity",
+   "seg": 1,
+   "startFrame": 3,
+   "endFrame": 21,
+   "unit": "",
+   "fit": {
+    "kind": "transition",
+    "from": 0.0,
+    "to": 0.976,
+    "overshootPct": 1.1,
+    "family": "out",
+    "bezier": {
+     "cubicBezier": [
+      0.071,
+      0.481,
+      0.0,
+      0.884
+     ],
+     "rmse": 0.023,
+     "nearestNamed": "easeOutCirc",
+     "namedRmse": 0.0572
+    },
+    "spring": {
+     "damping": 31.31,
+     "stiffness": 162.6,
+     "mass": 1,
+     "rmse": 0.0628,
+     "zeta": 1.228,
+     "overshoot_pct": 0.0,
+     "time_offset_frames": -1.74
+    },
+    "use": "bezier"
+   }
+  }
+ ]
+}
