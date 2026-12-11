@@ -63,7 +63,7 @@ Research: `research/motion-research.md`. Curriculum application with evidence: `
 
 | Item | State |
 |---|---|
-| Preview | `preview/AIPOWER_TaxHealth_preview_v2.mp4` (see README for ffprobe). The v1 preview is kept for comparison. |
+| Preview | `preview/AIPOWER_TaxHealth_preview_v2.mp4`: h264 1920×1080 30 fps, 2250 frames, 75.0 s, aac; −25.4 LUFS, −6.7 dBFS peak (effects and bed only). The v1 preview is kept for comparison. |
 | AE script | Regenerated: `es3_lint` exit 0; mock-AE build 0 warnings with the curriculum features asserted. **Not run in After Effects** (no AE bridge from this cloud session). |
 | Foundation gates | `foundation_mix_lint.py` edit and export exit 0, 2 warnings (kept, above) |
 | Glyph test | 267 text layers + your Vietnamese sample in 5 weights, 0 missing |

@@ -187,14 +187,14 @@ for (const comp of T.comps) {
 }
 const ev = (s) => [s];
 plan.reviews = {
-  preview: { status: 'pass', evidence: ev('preview/AIPOWER_TaxHealth_preview.mp4 rendered by Remotion from timeline.json: ffprobe h264 1920x1080 30/1, 2250 frames, aac; frames 75/560/1240/1630/1860/2240 checked against stills.') },
-  readability: { status: 'pass', evidence: ev('21 stills reviewed in 6 grids (S01-S13): diacritics unclipped, text static in read holds, smallest data text 17-20 px is placeholder detail, not VO-critical.') },
+  preview: { status: 'pass', evidence: ev('preview/AIPOWER_TaxHealth_preview_v2.mp4 (Remotion, from timeline.json): ffprobe h264 1920x1080 30/1, 2250 frames, 75.0 s, aac; frames 56/700/1186/1440/2080/2249 decoded from the file and checked against the stills.') },
+  readability: { status: 'pass', evidence: ev('26 stills in 5 grids (S01–S13): diacritics unclipped; reading holds re-timed (S01 hero 28 f, S02 headline 3.6 s, S10/S12/S13 ≥ 26 f); glyph_check: 267 text layers + Vietnamese sample × 5 weights, 0 missing.') },
   source_preservation: { status: 'not_applicable', reason: 'No source footage: every scene is generated. Reference videos were studied for motion only and are not in the output.' },
-  audio: { status: 'pass', evidence: ev('61 SFX/bed clips placed on motion hits; preview mix -26.9 LUFS integrated, -5.2 dBFS peak (SFX + bed only). Final loudness -14 LUFS / -2 dBTP to be set after the VO is recorded.') },
-  data: { status: 'pass', evidence: ev('All figures are labelled example data (layers named "(placeholder)", company "Công ty TNHH ABC"); totals add up (S08 461.000.000; S06 100.350.000); S09 report 2/2/1 matches the rows.') },
-  format: { status: 'pass', evidence: ev('16:9 1920x1080 30 fps, 75.0 s; AE comps 1920x1080 30 fps; script es3_lint exit 0, mock-AE build 0 warnings.') },
-  transitions: { status: 'pass', evidence: ev('Four motivated devices (sweep 228-253, swipe 676-696, flash 1104-1122, iris 2086-2114); other joins are cuts on VO phrases with the tracker as continuity.') },
-  cta: { status: 'pass', evidence: ev('S13 CTA pill + subline hold from f38/f60 to the last frame; logo stays; no exit.') },
+  audio: { status: 'pass', evidence: ev('92 SFX on weighted hits + 3 bed clips (ME-14 prune from 121); preview mix -25.4 LUFS integrated, -6.7 dBFS peak. Final -14 LUFS / -2 dBTP after the VO is recorded.') },
+  data: { status: 'pass', evidence: ev('All figures are labelled example data (layers "(placeholder)", "Công ty TNHH ABC"); one dataset across scenes: S06 missing voucher = Quảng cáo = S10 priority 1 (red); S09 report 2 Đạt / 2 Lưu ý / 1 Rủi ro = level cards 2/2/1 = S11 result rows.') },
+  format: { status: 'pass', evidence: ev('16:9 1920x1080 30 fps, 75.0 s; AE comps 1920x1080 30 fps; es3_lint exit 0; mock-AE build 0 warnings with curriculum features asserted (18 separated-axis moves, 178 range selectors, momentum key, 286 palette links).') },
+  transitions: { status: 'pass', evidence: ev('Reference devices only: light flash (A) at 480 and 2100, light streak (B) at 1260, 3D tilt-away (B) S02, card toss (C) S04–S07, match cuts on the area of interest S10→S11 (pill) and S11→S12 (frame → centre cell).') },
+  cta: { status: 'pass', evidence: ev('S13 CTA pill lands f58 and holds to the last frame; logo traced from f68; subline from f86; no exit.') },
 };
 writeFileSync(new URL('../motion_plan.json', import.meta.url), JSON.stringify(plan, null, 2) + '\n');
 console.log(`motion_plan.json: ${plan.scenes.length} scenes, ${plan.scenes.reduce((n, s) => n + s.layers.length, 0)} plan layers`);
