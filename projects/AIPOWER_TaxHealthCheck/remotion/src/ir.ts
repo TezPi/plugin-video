@@ -1,5 +1,5 @@
 // Pure evaluation of the timeline IR at a frame: keyframes, eases, AE-style transforms. No React here.
-export type Key = { t: number; v: any; e: string };
+export type Key = { t: number; v: any; e: string | number[]; c?: boolean };
 export type Tl = any;
 
 const isK = (v: any): v is Key[] => Array.isArray(v) && v.length > 0 && typeof v[0] === 'object' && v[0] !== null && 't' in v[0];
@@ -49,7 +49,7 @@ export function makeEval(EASE: Record<string, number[]>) {
     const a = v[i], b = v[i + 1];
     if (a.e === 'HOLD') return a.v;
     const u = (f - a.t) / (b.t - a.t);
-    return lerp(a.v, b.v, bezier(EASE[a.e])(u));
+    return lerp(a.v, b.v, bezier(Array.isArray(a.e) ? a.e : EASE[a.e])(u)); // inline bezier = momentum segment
   };
 }
 export const easeFn = (EASE: Record<string, number[]>, name: string) => (name === 'HOLD' ? (x: number) => (x >= 1 ? 1 : 0) : bezier(EASE[name]));
@@ -72,7 +72,8 @@ const RZ = (a: number): M4 => { const c = Math.cos(a * d2r), s = Math.sin(a * d2
 
 /** AE layer matrix: Position · RotX · RotY · RotZ · Scale · (−Anchor) */
 export function localMatrix(tf: any, val: (v: any, f: number) => any, f: number): M4 {
-  const p = val(tf.position, f), a = val(tf.anchor, f), s = val(tf.scale, f);
+  const p0 = val(tf.position, f), a = val(tf.anchor, f), s = val(tf.scale, f);
+  const p = tf.px != null ? [val(tf.px, f), val(tf.py, f), p0[2] || 0] : p0; // separated dimensions
   let m = T(p[0], p[1], p[2] || 0);
   if (tf.rx) m = mul(m, RX(val(tf.rx, f)));
   if (tf.ry) m = mul(m, RY(val(tf.ry, f)));

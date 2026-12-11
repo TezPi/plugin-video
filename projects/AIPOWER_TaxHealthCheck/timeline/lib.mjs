@@ -25,6 +25,12 @@ export const EASE = {
   SINE: [0.445, 0.05, 0.55, 0.95],    // camera drift, idle
   EXIT: [0.3, 0, 0.8, 0.15],          // M3 emphasized accel: exits
   WHIP: [0.85, 0, 0.85, 1],           // whip exit into a cut
+  // the user's influence profiles (curriculum › Graph Editor), as P2 tokens (crosswalk R3)
+  PUNCHY_ENTER_15_85: [0.15, 0, 0.15, 1],   // "Explosive Out" 15/85: entrances, reveals
+  SNAPPY_ENTER_20_80: [0.2, 0, 0.2, 1],     // lagging axis of an entrance (dimensional offset)
+  FAST_EXIT_80_20: [0.8, 0, 0.8, 1],        // "Slow Build" 80/15 family: exits
+  SLOW_BUILD_80_15: [0.8, 0, 0.85, 1],      // exact 80/15 profile: lagging axis of an exit
+  EXTREME_SNAP_90_90: [0.9, 0, 0.1, 1],     // "Heavy Snap" 90/90: beat-sync / HUD hits (≥ 12 f, never a teleport)
 };
 
 export const f = (s) => Math.round(s * FPS);
@@ -92,8 +98,8 @@ export function reveal(t, { unit = 'word', at = 0, seed = 1, lo = 2, hi = 4, gap
   t.reveal = { unit, starts: starts.map((s) => s + at), dur, e, y, x, blur, opacity, n };
   return t;
 }
-/** whole-layer exit (no stagger, Pillar 2): all units together */
-export function exitText(t, { at, dur = 8, e = 'EXIT', y = 0, x = 0, blur = 8, opacity = true }) {
+/** whole-layer exit (no stagger, Pillar 2): all units together, Slow Build 80/20 */
+export function exitText(t, { at, dur = 8, e = 'FAST_EXIT_80_20', y = 0, x = 0, blur = 8, opacity = true }) {
   t.exit = { at, dur, e, y, x, blur, opacity };
   return t;
 }
@@ -110,6 +116,25 @@ export const comp = (o) => ({ w: W, h: H, layers: [], markers: [], ...o });
 /** pop-in for shapes/icons: scale 0->overshoot->100 (keyed overshoot, allowed on shapes, never opacity) */
 export const popScale = (t0, peak = 108, d = 14) => [K(t0, 0, 'EXPO_OUT'), K(t0 + Math.round(d * 0.6), peak, 'PRO75'), K(t0 + d, 100)];
 export const fadeIn = (t0, d = 8, e = 'EXPO_OUT') => tw(0, 100, t0, d, e);
-export const fadeOut = (t0, d = 6) => tw(100, 0, t0, d, 'EXIT');
+export const fadeOut = (t0, d = 6) => tw(100, 0, t0, d, 'FAST_EXIT_80_20');
+/**
+ * Momentum through middle keys (curriculum: raised middle keyframe, speed > 0, continuous handles).
+ * pts = [[frame, scalar], ...]. The first segment leaves at rest with `outInf`, the last arrives at rest with
+ * `inInf`; every middle key keeps moving at the mean of its neighbours' average speeds (0 if direction flips).
+ * Each segment carries its own cubic-bezier (AE: KeyframeEase speed + influence), middle keys are flagged continuous.
+ */
+export function through(pts, { outInf = 0.15, inInf = 0.85, midInf = 0.35 } = {}) {
+  const n = pts.length, avg = [];
+  for (let i = 0; i < n - 1; i++) avg.push((pts[i + 1][1] - pts[i][1]) / (pts[i + 1][0] - pts[i][0]));
+  const vm = pts.map((_, i) => (i === 0 || i === n - 1 || avg[i - 1] * avg[i] <= 0 ? 0 : (avg[i - 1] + avg[i]) / 2));
+  return pts.map(([t, v], i) => {
+    if (i === n - 1) return K(t, v);
+    const x1 = i === 0 ? outInf : midInf, x2 = i === n - 2 ? 1 - inInf : 1 - midInf;
+    const r = (s) => (avg[i] ? s / avg[i] : 0);
+    const k = K(t, v, [x1, +(r(vm[i]) * x1).toFixed(4), x2, +(1 - r(vm[i + 1]) * (1 - x2)).toFixed(4)]);
+    if (i > 0) k.c = true;
+    return k;
+  });
+}
 /** in then out opacity */
-export const fadeInOut = (a, b, din = 8, dout = 6) => [K(a, 0), K(a + din, 100, 'EXIT'), K(b, 100, 'EXIT'), K(b + dout, 0)];
+export const fadeInOut = (a, b, din = 8, dout = 6) => [K(a, 0), K(a + din, 100, 'FAST_EXIT_80_20'), K(b, 100, 'FAST_EXIT_80_20'), K(b + dout, 0)];

@@ -99,7 +99,7 @@ function ImageView({ L, f }: { L: any; f: number }) {
   const w = L.fx?.wipe;
   let mask: string | undefined;
   if (w) { // AE Linear Wipe, angle 270: completion c hides the right c %
-    const vis = (1 - val(w.completion, f) / 100) * L.nw, fe = w.feather * (L.nw / (L.w || L.nw));
+    const fe = w.feather * (L.nw / (L.w || L.nw)), vis = -fe / 2 + (1 - val(w.completion, f) / 100) * (L.nw + fe); // 100 % = fully hidden, as in AE
     mask = `linear-gradient(90deg, #000 ${vis - fe / 2}px, transparent ${vis + fe / 2}px)`;
   }
   return <Img src={staticFile(L.file)} style={{ position: 'absolute', left: 0, top: 0, width: L.nw, height: L.nh, maskImage: mask, WebkitMaskImage: mask }} />;
