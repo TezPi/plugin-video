@@ -1,0 +1,191 @@
+{
+ "name": "A_hero_word",
+ "fps": 30,
+ "frameSize": [
+  960,
+  540
+ ],
+ "rois": {
+  "hero": {
+   "box": [
+    270.0,
+    196.0,
+    420.0,
+    96.0
+   ],
+   "anchor": "end"
+  }
+ },
+ "rows": [
+  {
+   "element": "hero",
+   "property": "opacity",
+   "seg": 1,
+   "startFrame": 0,
+   "endFrame": 4,
+   "unit": "",
+   "fit": {
+    "kind": "transition",
+    "from": 0.11,
+    "to": 0.0,
+    "overshootPct": 0.0,
+    "family": "in",
+    "bezier": {
+     "cubicBezier": [
+      1.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "rmse": 1.0778,
+     "nearestNamed": "easeInExpo",
+     "namedRmse": 1.0876
+    },
+    "spring": {
+     "damping": 0.5,
+     "stiffness": 497.9,
+     "mass": 1,
+     "rmse": 1.082,
+     "zeta": 0.011,
+     "overshoot_pct": 96.53,
+     "time_offset_frames": 2.0
+    },
+    "use": "bezier"
+   }
+  },
+  {
+   "element": "hero",
+   "property": "translateY",
+   "seg": 1,
+   "startFrame": 1,
+   "endFrame": 30,
+   "unit": "px",
+   "fit": {
+    "kind": "transition",
+    "from": 386.9722,
+    "to": 0.241,
+    "extrapolatedFrom": 1.0,
+    "overshootPct": 0.0,
+    "family": "out",
+    "bezier": {
+     "cubicBezier": null,
+     "rmse": null,
+     "nearestNamed": null
+    },
+    "spring": {
+     "damping": 56.65,
+     "stiffness": 96.5,
+     "mass": 1,
+     "rmse": 0.1745,
+     "zeta": 2.883,
+     "overshoot_pct": 0.0,
+     "time_offset_frames": 0.0
+    },
+    "use": "spring"
+   }
+  },
+  {
+   "element": "hero",
+   "property": "opacity",
+   "seg": 2,
+   "startFrame": 11,
+   "endFrame": 22,
+   "unit": "",
+   "fit": {
+    "kind": "transition",
+    "from": 0.0,
+    "to": 0.98,
+    "overshootPct": 0.0,
+    "family": "in-out",
+    "bezier": {
+     "cubicBezier": [
+      0.907,
+      0.169,
+      0.0,
+      1.0
+     ],
+     "rmse": 0.0102,
+     "nearestNamed": "easeInOutExpo",
+     "namedRmse": 0.0678
+    },
+    "spring": {
+     "damping": 20.74,
+     "stiffness": 223.7,
+     "mass": 1,
+     "rmse": 0.0769,
+     "zeta": 0.693,
+     "overshoot_pct": 4.86,
+     "time_offset_frames": 2.0
+    },
+    "use": "bezier"
+   }
+  },
+  {
+   "element": "hero",
+   "property": "translateX",
+   "seg": 1,
+   "startFrame": 14,
+   "endFrame": 17,
+   "unit": "px",
+   "fit": {
+    "kind": "transition",
+    "from": 12.8115,
+    "to": -0.139,
+    "extrapolatedFrom": 14.01,
+    "overshootPct": 87.0,
+    "family": "spring/back",
+    "bezier": {
+     "cubicBezier": null,
+     "rmse": null,
+     "nearestNamed": null
+    },
+    "spring": {
+     "damping": 4.2,
+     "stiffness": 2281.3,
+     "mass": 1,
+     "rmse": 0.0,
+     "zeta": 0.044,
+     "overshoot_pct": 87.01,
+     "time_offset_frames": 0.01
+    },
+    "use": "spring"
+   }
+  },
+  {
+   "element": "hero",
+   "property": "scale",
+   "seg": 1,
+   "startFrame": 17,
+   "endFrame": 32,
+   "unit": "\u00d7",
+   "fit": {
+    "kind": "transition",
+    "from": 0.6882,
+    "to": 1.0,
+    "overshootPct": 0.0,
+    "family": "out",
+    "bezier": {
+     "cubicBezier": [
+      0.114,
+      0.564,
+      0.342,
+      0.938
+     ],
+     "rmse": 0.0008,
+     "nearestNamed": "easeOutCirc",
+     "namedRmse": 0.0322
+    },
+    "spring": {
+     "damping": 28.51,
+     "stiffness": 160.4,
+     "mass": 1,
+     "rmse": 0.0306,
+     "zeta": 1.125,
+     "overshoot_pct": 0.0,
+     "time_offset_frames": -1.18
+    },
+    "use": "bezier"
+   }
+  }
+ ]
+}

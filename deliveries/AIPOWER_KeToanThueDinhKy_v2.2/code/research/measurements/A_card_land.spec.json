@@ -1,0 +1,150 @@
+{
+ "name": "A_card_land",
+ "fps": 30,
+ "frameSize": [
+  960,
+  540
+ ],
+ "rois": {
+  "card": {
+   "box": [
+    262.0,
+    136.0,
+    436.0,
+    248.0
+   ],
+   "anchor": "end"
+  }
+ },
+ "rows": [
+  {
+   "element": "card",
+   "property": "scale",
+   "seg": 1,
+   "startFrame": -2,
+   "endFrame": 25,
+   "unit": "\u00d7",
+   "fit": {
+    "kind": "transition",
+    "from": -0.1956,
+    "to": 0.9981,
+    "extrapolatedFrom": -1.22,
+    "overshootPct": 5.6,
+    "family": "spring/back",
+    "bezier": {
+     "cubicBezier": null,
+     "rmse": null,
+     "nearestNamed": null
+    },
+    "spring": {
+     "damping": 15.58,
+     "stiffness": 132.5,
+     "mass": 1,
+     "rmse": 0.0084,
+     "zeta": 0.677,
+     "overshoot_pct": 5.58,
+     "time_offset_frames": 0.78
+    },
+    "use": "spring"
+   }
+  },
+  {
+   "element": "card",
+   "property": "translateY",
+   "seg": 1,
+   "startFrame": 0,
+   "endFrame": 25,
+   "unit": "px",
+   "fit": {
+    "kind": "transition",
+    "from": 194.9941,
+    "to": 0.442,
+    "extrapolatedFrom": 0.62,
+    "overshootPct": 3.8,
+    "family": "spring/back",
+    "bezier": {
+     "cubicBezier": null,
+     "rmse": null,
+     "nearestNamed": null
+    },
+    "spring": {
+     "damping": 18.03,
+     "stiffness": 156.7,
+     "mass": 1,
+     "rmse": 2.4405,
+     "zeta": 0.72,
+     "overshoot_pct": 3.84,
+     "time_offset_frames": 0.62
+    },
+    "use": "spring"
+   }
+  },
+  {
+   "element": "card",
+   "property": "opacity",
+   "seg": 1,
+   "startFrame": 1,
+   "endFrame": 9,
+   "unit": "",
+   "fit": {
+    "kind": "transition",
+    "from": 0.0,
+    "to": 0.955,
+    "overshootPct": 0.0,
+    "family": "out",
+    "bezier": {
+     "cubicBezier": [
+      0.321,
+      0.28,
+      0.0,
+      0.702
+     ],
+     "rmse": 0.0765,
+     "nearestNamed": "ease",
+     "namedRmse": 0.1089
+    },
+    "spring": {
+     "damping": 45.57,
+     "stiffness": 511.3,
+     "mass": 1,
+     "rmse": 0.1001,
+     "zeta": 1.008,
+     "overshoot_pct": 0.0,
+     "time_offset_frames": -0.03
+    },
+    "use": "bezier"
+   }
+  },
+  {
+   "element": "card",
+   "property": "rotate",
+   "seg": 1,
+   "startFrame": 3,
+   "endFrame": 24,
+   "unit": "deg",
+   "fit": {
+    "kind": "transition",
+    "from": 6.5537,
+    "to": 0.095,
+    "extrapolatedFrom": 3.0,
+    "overshootPct": 13.7,
+    "family": "spring/back",
+    "bezier": {
+     "cubicBezier": null,
+     "rmse": null,
+     "nearestNamed": null
+    },
+    "spring": {
+     "damping": 10.8,
+     "stiffness": 102.1,
+     "mass": 1,
+     "rmse": 1.6131,
+     "zeta": 0.535,
+     "overshoot_pct": 13.7,
+     "time_offset_frames": 0.0
+    },
+    "use": "spring"
+   }
+  }
+ ]
+}
