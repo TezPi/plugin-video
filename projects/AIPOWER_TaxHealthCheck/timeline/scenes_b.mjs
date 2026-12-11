@@ -1,310 +1,298 @@
-// Scenes S08–S13. Frames are scene-local (30 fps). Layers listed bottom -> top.
-import { C, K, tw, keys, text, reveal, exitText, accent, popScale, stagger, measure } from './lib.mjs';
-import { scene, shape, rect, circle, card, icon, logo, header, title, tickPts, rrectPath, drawOn, rectItem, ellItem, pathItem, dataRows, label, pill, tracker } from './kit.mjs';
+// v2 scenes S08–S13 (research-led motion; the script supplies VO, timing and copy only). Scene-local frames, layers bottom -> top.
+import { C, K, tw, keys, text, reveal, exitText, accent, popScale, measure, rng, through } from './lib.mjs';
+import { P, scene, shape, rect, circle, card, icon, bloom, nul, rectItem, pathItem, rrectPath, drawOn, pill, wordLine, roll, cardTf, ring, logo } from './kit.mjs';
+import { stage } from './scenes_a.mjs';
+
 const add = (S, arr) => arr.forEach((l) => S.add(l));
+const fadeAt = (t, d = 8) => keys([K(0, 100, 'HOLD'), K(t, 100, 'FAST_EXIT_80_20'), K(t + d, 0)]);
+const words = (str, at, gap, o = {}) => str.split(' ').map((s, i) => ({ s, at: at + i * gap, ...(o[s] ? { c: o[s] } : {}) }));
+const LV = { g: [P.mint, P.mintInk, P.green], a: [P.amberBg, P.amberInk, '#E9A800'], r: [P.redBg, P.redInk, '#E5484D'] };
 
-const nul = (id, name, pos, tf = {}, o = {}) => ({ type: 'null', id, name, tf: { position: pos, ...tf }, ...o });
-const glow = (radius = 10, intensity = 1.2) => ({ radius, intensity });
-const exitWorld = (id, at, d = 10, dy = 0) => nul(id, 'GRP – scene content (exit)', [0, 0], {
-  position: keys([K(0, [0, 0], 'HOLD'), K(at, [0, 0], 'EXIT'), K(at + d, [0, dy])]), opacity: keys([K(0, 100, 'HOLD'), K(at, 100, 'EXIT'), K(at + d, 0)]) });
-const GREEN = '#169C57', AMBER_T = '#B87D00', RED = '#E03131';
-const bob = (t0, t1, amp = 6, base = [0, 0]) => { // idle breathing for decorative layers only (P2 x P3 ruling)
-  const k = []; let up = true;
-  for (let t = t0; t < t1; t += 30) { k.push(K(t, [base[0], base[1] + (up ? -amp : amp)], 'SINE')); up = !up; }
-  return k;
-};
+/** arc as cubic segments (≤ 60° each); angles in degrees, 0 = 3 o'clock, clockwise (screen y down) */
+function arcPath(r, a0, a1) {
+  const n = Math.ceil((a1 - a0) / 60), d = (a1 - a0) / n, k = (4 / 3) * Math.tan((d * Math.PI) / 720) * r;
+  const pts = [], inT = [], outT = [];
+  for (let i = 0; i <= n; i++) {
+    const a = ((a0 + i * d) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
+    pts.push([r * c, r * s]); outT.push([-s * k, c * k]); inT.push([s * k, -c * k]);
+  }
+  return { pts, inT, outT };
+}
 
-// ───────────────────────── S08 05 Rủi ro truy thu (enters on a flash) ─────────────────────────
+// ───────────────────────── S08 Section 05 – back-tax risk (B: a marker travels along a drawn arc) ─────────────────────────
 export function S08() {
-  const S = scene('S08', 'S08 Section 05 – Rủi ro truy thu', 150, 'light');
+  const S = scene('S08', 'S08 05 Rủi ro truy thu', 150, 'paper');
   S.mark(0, 'VO: Thứ năm, rủi ro truy thu: nhận diện những vấn đề có thể phát sinh nghĩa vụ thuế bổ sung.');
-  S.sfx = [[3, 'impact_soft', -6], [32, 'whoosh_a', -12], [56, 'scan', -13], [130, 'click_b', -8]];
-  const Wd = S.add(exitWorld('S08_WORLD', 138, 10, 0));
-  for (const l of header({ sid: 'S08', num: '05.', title: 'RỦI RO TRUY THU', sub: 'Nhận diện nghĩa vụ thuế tiềm ẩn', at: 16, theme: 'light', style: 'rise', seed: 81 })) { l.parent = Wd.id; S.add(l); }
-  for (const l of tracker({ sid: 'S08', active: 5, prev: 4, at: 20, y: 772, parent: Wd.id })) S.add(l);
-  const BX = 1326, BY = 590, BW = 880, BH = 660;
-  const B = S.add(nul('S08_BOARD', 'GRP – analysis board', [BX, BY], { scale: keys(tw(94, 100, 28, 18, 'IOS')), opacity: keys([K(0, 0, 'HOLD'), K(28, 0), K(36, 100)]) }, { parent: Wd.id }));
-  S.add(card({ id: 'S08_board_bg', name: 'SHP – board panel', parent: B.id, w: BW, h: BH, r: 28 }));
-  S.add(rect({ id: 'S08_slot', name: 'SHP – warning slot', parent: B.id, size: [76, 76], radius: 18, fill: '#FDECEC', tf: { position: [-374, -266] } }));
-  S.add(label({ id: 'S08_bh', name: 'TXT – PHÂN TÍCH RỦI RO TRUY THU', parent: B.id, str: 'PHÂN TÍCH RỦI RO TRUY THU', font: 'XB', size: 26, color: C.ink, x: -318, y: -264 }));
-  S.add(label({ id: 'S08_bs', name: 'TXT – phạm vi dữ liệu (placeholder)', parent: B.id, str: 'Dữ liệu 2022 – 2024 · Công ty TNHH ABC', font: 'M', size: 17, color: C.ink3, x: -318, y: -236 }));
-  S.add(rect({ id: 'S08_div', name: 'SHP – divider', parent: B.id, size: [800, 2], radius: 1, fill: C.line, tf: { position: [0, -206] } }));
-  const R0 = -146, RS = 62;
-  S.add(shape({ id: 'S08_zebra', name: 'SHP – row backgrounds', parent: B.id, items: [0, 2].map((i) => rectItem({ pos: [0, R0 + i * RS - 8], size: [812, 50], radius: 10, fill: '#F3F6FB' })) }));
-  for (const l of dataRows({ id: 'S08_rows', name: 'exposure', parent: B.id, x0: -390, x1: 390, y0: R0, step: RS, size: 21, lf: 'SB', lc: C.ink, at: 40, seed: 82, rows: [
-    ['Chi phí không đủ điều kiện khấu trừ', '120.000.000'], ['Hóa đơn đầu vào rủi ro', '85.000.000'], ['Chênh lệch doanh thu', '210.000.000'], ['Lương chưa đóng BHXH', '46.000.000']] })) S.add(l);
-  S.add(rect({ id: 'S08_div2', name: 'SHP – divider', parent: B.id, size: [800, 2], radius: 1, fill: C.line, tf: { position: [0, 86] } }));
-  for (const l of dataRows({ id: 'S08_tot', name: 'total exposure', parent: B.id, x0: -390, x1: 390, y0: 132, step: 40, size: 23, lf: 'B', vf: 'XB', lc: C.ink, vc: RED, at: 60, rows: [['Nghĩa vụ có thể phát sinh', '461.000.000']] })) S.add(l);
-  // risk scale: green / amber / red, pointer is data -> monotone curve, no overshoot
-  S.add(shape({ id: 'S08_scale', name: 'SHP – risk scale', parent: B.id, tf: { position: [0, 214] }, items: [
-    rectItem({ pos: [-262, 0], size: [252, 18], radius: 9, fill: C.green }), rectItem({ pos: [0, 0], size: [252, 18], radius: 9, fill: C.amber }), rectItem({ pos: [262, 0], size: [252, 18], radius: 9, fill: C.red })] }));
-  [['Thấp', -262], ['Trung bình', 0], ['Cao', 262]].forEach(([s, x], i) => S.add(label({ id: `S08_sl${i + 1}`, name: `TXT – ${s}`, parent: B.id, str: s, font: 'SB', size: 17, color: C.ink3, align: 'center', x, y: 258 })));
-  S.add(shape({ id: 'S08_ptr', name: 'SHP – risk pointer', parent: B.id, items: [pathItem({ pts: [[-14, -20], [14, -20], [0, 0]], closed: true, fill: C.ink })],
-    tf: { position: keys([K(0, [-340, 196], 'HOLD'), K(100, [-340, 196], 'PRO75'), K(112, [-20, 196], 'HOLD'), K(116, [-20, 196], 'PRO75'), K(130, [262, 196])]), opacity: keys([K(0, 0, 'HOLD'), K(96, 0), K(100, 100)]) } }));
-  // data chips travel from the figures into the scale
-  [0, 2, 3].forEach((r, k) => {
-    const at = 88 + k * 3;
-    S.add(rect({ id: `S08_chip${k + 1}`, name: 'SHP – data chip', parent: B.id, size: [44, 14], radius: 7, fill: C.brand400,
-      tf: { position: keys(tw([300, R0 - 8 + r * RS], [262, 214], at, 16, 'IOS')), opacity: keys([K(0, 0, 'HOLD'), K(at, 0), K(at + 3, 100, 'HOLD'), K(at + 12, 100, 'EXIT'), K(at + 17, 0)]) } }));
+  S.sfx = [[0, 'whoosh_b', -10], [6, 'impact_soft', -9], [30, 'sweep', -16], [60, 'riser_short', -15], [92, 'digital_impact', -8], [106, 'pop_a', -11]];
+  const { PN } = stage(S, { sid: 'S08', n: 5, title: 'Rủi ro truy thu', sub: 'Nhận diện nghĩa vụ thuế tiềm ẩn', caption: 'Nhận diện vấn đề có thể phát sinh\nnghĩa vụ thuế bổ sung.', land: 0 });
+  const hd = S.add(text({ id: 'S08_hd', name: 'TXT – Phân tích truy thu (placeholder)', parent: PN, str: 'Phân tích truy thu · 2022 – 2024', font: 'SB', size: 24, color: P.sub, tf: { position: [-310, -300] } }));
+  reveal(hd, { unit: 'line', at: 28, y: 10, blur: 6, dur: 10 });
+  const GC = [0, 40], R = 228;
+  const band = (bid, a0, a1, color, at, w = 34) => S.add(shape({ id: bid, name: `SHP – gauge ${bid.slice(-5)}`, parent: PN, tf: { position: GC }, items: [pathItem({ ...arcPath(R, a0, a1), stroke: color, strokeW: w, cap: 'butt', trim: drawOn(at, 14) })] }));
+  band('S08_track', 180, 360, P.line, 30, 34);
+  band('S08_green', 180, 240, LV.g[2], 40); band('S08_amber', 240, 300, LV.a[2], 46); band('S08_red', 300, 360, LV.r[2], 52);
+  [['Thấp', -R, 96], ['Trung bình', 0, -R - 34], ['Cao', R, 96]].forEach(([s, x, y], i) => {
+    const t = S.add(text({ id: `S08_lb${i}`, name: `TXT – ${s}`, parent: PN, str: s, font: 'SB', size: 22, color: P.sub, align: 'center', tf: { position: [GC[0] + x, GC[1] + y] } }));
+    reveal(t, { unit: 'line', at: 44 + i * 6, y: 10, blur: 6, dur: 10 });
   });
-  // red warning: hits big, then is filed into the board's slot
-  const WN = S.add(nul('S08_WARN', 'GRP – red warning', [BX, 520], {
-    position: keys([K(0, [BX, 520], 'HOLD'), K(32, [BX, 520], 'IOS'), K(52, [BX - 374, BY - 264])]),
-    scale: keys([...popScale(3, 110, 16), K(32, 100, 'IOS'), K(52, 17)]),
-  }, { parent: Wd.id, mb: true }));
-  S.add(shape({ id: 'S08_tri', name: 'SHP – warning triangle', parent: WN.id, items: [pathItem({ pts: [[0, -120], [140, 120], [-140, 120]], closed: true, fill: C.red, stroke: C.red, strokeW: 44, join: 'round' })], fx: { glow: glow(12, 0.9) } }));
-  S.add(text({ id: 'S08_excl', name: 'TXT – !', str: '!', font: 'XB', size: 160, color: C.white, align: 'center', parent: WN.id, tf: { position: [0, 104] } }));
-  const P = (k) => [BX + 330, BY + R0 - 8 + k * RS + 30];
-  S.add(icon({ id: 'S08_MAG', name: 'ICON – magnifier', asset: 'icon_magnifier', w: 170, parent: Wd.id, mb: true, in: 50, tf: {
-    position: keys([K(52, [1960, 1000], 'M3_DECEL'), K(64, P(0), 'HOLD'), K(72, P(0), 'PRO75'), K(82, P(2), 'HOLD'), K(88, P(2), 'PRO75'), K(98, P(3))]) } }));
+  // the marker travels the arc (rotating parent), then the level reads out
+  const NE = S.add(nul('S08_NEEDLE', 'GRP – needle', GC, { rotation: keys([K(0, -90, 'HOLD'), ...through([[60, -90], [76, 0], [94, 62]])]), opacity: keys(tw(0, 100, 56, 6)) }, { parent: PN, mb: true }));
+  S.add(rect({ id: 'S08_nl', name: 'SHP – needle', parent: NE.id, size: [8, 170], radius: 4, fill: C.ink, tf: { position: [0, -96] } }));
+  S.add(circle({ id: 'S08_tip', name: 'SHP – marker', parent: NE.id, d: 44, fill: C.white, stroke: LV.r[2], strokeW: 9, tf: { position: [0, -R] } }));
+  S.add(circle({ id: 'S08_hub', name: 'SHP – hub', parent: PN, d: 40, fill: C.ink, tf: { position: GC, scale: keys(popScale(56, 112, 10)) } }));
+  add(S, pill({ id: 'S08_lv', parent: PN, x: 0, y: -40, str: 'Mức rủi ro: Cao', size: 24, fill: LV.r[0], color: LV.r[1], dot: LV.r[2], at: 94 }));
+  const amt = S.add(text({ id: 'S08_amt', name: 'TXT – 461.000.000 đ (placeholder)', parent: PN, str: '461.000.000 đ', font: 'B', size: 56, color: C.ink, align: 'center', tracking: -10, tf: { position: [0, 196] } }));
+  reveal(amt, { unit: 'line', at: 96, y: 18, blur: 10, dur: 12 });
+  const al = S.add(text({ id: 'S08_al', name: 'TXT – Nghĩa vụ có thể phát sinh', parent: PN, str: 'Nghĩa vụ có thể phát sinh', font: 'M', size: 24, color: P.sub, align: 'center', tf: { position: [0, 238] } }));
+  reveal(al, { unit: 'line', at: 100, y: 10, blur: 6, dur: 10 });
+  ['Chi phí', 'Hóa đơn', 'Doanh thu'].forEach((s, i) => add(S, pill({ id: `S08_src${i}`, parent: PN, x: -212 + i * 212, y: 316, str: s, size: 24, fill: P.orangeBg, color: P.orangeInk, at: 106 + i * 4 })));
   return S;
 }
 
-// ───────────────────────── S09 Report: 5 criteria, 3 risk levels ─────────────────────────
-// One placeholder dataset across S09–S11: Kê khai = Đạt, Hóa đơn = Lưu ý, Chi phí = Rủi ro, BHXH = Đạt, Truy thu = Lưu ý (2 / 2 / 1).
+// ───────────────────────── S09 Report + three levels (B: depth scatter → gather; B: widget fans into colour variants) ─────────────────────────
+const CRIT = [['Kê khai thuế', 'g', 'Đạt'], ['Hóa đơn điện tử', 'a', 'Lưu ý'], ['Chi phí hợp lệ', 'r', 'Rủi ro'], ['Lao động & BHXH', 'g', 'Đạt'], ['Rủi ro truy thu', 'a', 'Lưu ý']];
 export function S09() {
-  const S = scene('S09', 'S09 Report – 5 tiêu chí, 3 cấp độ', 210, 'light');
+  const S = scene('S09', 'S09 Báo cáo 5 tiêu chí – Xanh • Vàng • Đỏ', 210);
   S.mark(0, 'VO: Sau rà soát, doanh nghiệp nhận được báo cáo đánh giá năm tiêu chí và bảng phân loại rủi ro ba cấp độ: Xanh, Vàng, Đỏ.');
-  const LIT = [152, 168, 184];
-  const so = stagger(5, 91, 2, 4);
-  S.sfx = [[0, 'whoosh_b', -9], [36, 'swoosh', -11], [LIT[0], 'pop_a', -9], [LIT[1], 'pop_b', -9], [LIT[2], 'pop_c', -9]];
-  const RX = 600, RY = 560;
-  const from = [[-260, 160], [520, -260], [1260, -220], [-240, 980], [1000, 1340]], rot = [-24, 18, 26, -16, 14], ico = ['icon_docs', 'icon_invoice', 'icon_coin', 'icon_contract', 'icon_warning'];
-  const MN = ['Kê khai thuế', 'Hóa đơn', 'Chi phí', 'Lao động', 'Truy thu'];
-  from.forEach((p, i) => {
-    const t0 = 2 + so[i], end = [RX - 24 + i * 12, RY + 24 - i * 12];
-    const G = S.add(nul(`S09_M${i + 1}`, `GRP – criterion card 0${i + 1}`, end, {
-      position: keys(tw(p, end, t0, 20, 'M3_DECEL')), rotation: keys(tw(rot[i], (i % 2 ? 2 : -2), t0, 22, 'M3_DECEL')),
-      scale: keys([K(0, 100, 'HOLD'), K(34, 100, 'EXIT'), K(46, 70)]), opacity: keys([K(0, 100, 'HOLD'), K(36, 100, 'EXIT'), K(46, 0)]),
+  S.sfx = [[2, 'whoosh_a', -12], [44, 'swoosh', -11], [62, 'impact_soft', -8], [108, 'whoosh_b', -11], [124, 'whoosh_a', -10], [142, 'swoosh', -11], [170, 'pop_a', -8], [182, 'pop_b', -8], [194, 'pop_c', -8]];
+  add(S, wordLine({ id: 'S09_t1', y: 176, size: 76, font: 'B', exit: { at: 108, y: 40 }, words: words('Báo cáo đánh giá 5 tiêu chí', 10, 5, { 5: C.brand }) }));
+  // title swap (research A): the new line grows from ~45 % through blur
+  const T2 = S.add(text({ id: 'S09_t2', name: 'TXT – Phân loại rủi ro', str: 'Phân loại rủi ro', font: 'B', size: 84, align: 'center', tracking: -15,
+    tf: { position: keys([K(112, [960, 130], 'EXPO_OUT'), K(126, [960, 180])]), scale: keys([K(112, 45, 'EXPO_OUT'), K(126, 100)]), opacity: keys([K(0, 0, 'HOLD'), K(112, 0, 'EXPO_OUT'), K(117, 100)]) },
+    fx: { blur: keys([K(112, 20, 'EXPO_OUT'), K(126, 0)]) }, mb: true }));
+  void T2;
+  // five section cards scattered in depth (scale + blur = depth, as in research B), then gathered into one report
+  const SC = [[330, 380, 0.82, 4], [1590, 330, 1.12, 0], [420, 830, 1.0, 2], [1520, 820, 0.86, 4], [960, 960, 1.08, 0]];
+  SC.forEach(([x, y, s, b], k) => {
+    const t = 4 + k * 5;
+    const G = S.add(nul(`S09_s${k}`, `GRP – section ${k + 1} card`, [x, y], {
+      position: [x, y], px: keys([K(t + 2, x + (x < 960 ? -260 : 260), 'SNAPPY_ENTER_20_80'), K(t + 18, x, 'HOLD'), K(44, x, 'PRO75'), K(64, 960)]),
+      py: keys([K(t, y + 300, 'PUNCHY_ENTER_15_85'), K(t + 16, y, 'HOLD'), K(48, y, 'PUNCHY_ENTER_15_85'), K(66, 590)]),
+      scale: keys([K(t, s * 80, 'EXPO_OUT'), K(t + 18, s * 100, 'HOLD'), K(44, s * 100, 'PRO75'), K(64, 40)]),
+      rotation: keys([K(t, [-8, 6, -5, 7, 3][k], 'EXPO_OUT'), K(t + 18, [-4, 3, -2, 4, 1][k], 'HOLD'), K(44, [-4, 3, -2, 4, 1][k], 'PRO75'), K(64, 0)]),
+      opacity: keys([K(0, 0, 'HOLD'), K(t, 0, 'EXPO_OUT'), K(t + 5, 100, 'HOLD'), K(58, 100, 'FAST_EXIT_80_20'), K(64, 0)]),
     }, { mb: true }));
-    S.add(card({ id: `S09_M${i + 1}_bg`, name: 'SHP – mini card', parent: G.id, w: 320, h: 200, r: 22 }));
-    S.add(icon({ id: `S09_M${i + 1}_ico`, name: `ICON – ${ico[i]}`, asset: ico[i], w: 92, parent: G.id, tf: { position: [-92, -16] } }));
-    S.add(label({ id: `S09_M${i + 1}_n`, name: `TXT – ${MN[i]}`, parent: G.id, str: MN[i], font: 'XB', size: 24, color: C.ink, x: -32, y: -20 }));
-    S.add(label({ id: `S09_M${i + 1}_s`, name: `TXT – Tiêu chí 0${i + 1}`, parent: G.id, str: `Tiêu chí 0${i + 1}`, font: 'M', size: 16, color: C.ink3, x: -32, y: 8 }));
-    S.add(rect({ id: `S09_M${i + 1}_bar`, name: 'SHP – mini track', parent: G.id, size: [256, 10], radius: 5, fill: C.chip, tf: { position: [0, 62] } }));
+    S.add(card({ id: `S09_s${k}_bg`, name: 'SHP – section card', parent: G.id, w: 340, h: 180, r: 30, ...(b ? { fx: { blur: b } } : {}) }));
+    const a = S.add(text({ id: `S09_s${k}_n`, name: `TXT – 0${k + 1}`, parent: G.id, str: `0${k + 1}`, font: 'XB', size: 44, color: C.brand, tracking: -20, tf: { position: [-140, -12] } }));
+    const c = S.add(text({ id: `S09_s${k}_t`, name: `TXT – ${CRIT[k][0]}`, parent: G.id, str: CRIT[k][0], font: 'B', size: 28, color: C.ink, tf: { position: [-140, 34] } }));
+    if (b) { a.fx = { blur: b }; c.fx = { blur: b }; }
   });
-  // report -> rotates slightly -> widens into the risk dashboard
-  const R = S.add(nul('S09_REP', 'GRP – report / dashboard (3D)', [RX, RY], {
-    scale: keys(tw(70, 100, 36, 18, 'IOS')), opacity: keys([K(0, 0, 'HOLD'), K(36, 0), K(42, 100)]),
-    ry: keys([K(0, 0, 'HOLD'), K(56, 0, 'PRO75'), K(72, -20, 'PRO75'), K(92, 0)]),
-  }, { threeD: true }));
-  const repCard = S.add(card({ id: 'S09_rep_bg', name: 'SHP – report → dashboard card', parent: R.id, w: 460, h: 600, r: 26 }));
-  repCard.items[0].size = keys([K(0, [460, 600], 'HOLD'), K(70, [460, 600], 'PRO75'), K(96, [760, 600])]);
-  const RC = S.add(nul('S09_RC', 'GRP – report content', [0, 0], { opacity: keys([K(0, 100, 'HOLD'), K(66, 100, 'EXIT'), K(76, 0)]) }, { parent: R.id }));
-  S.add(label({ id: 'S09_rh', name: 'TXT – BÁO CÁO RÀ SOÁT', parent: RC.id, str: 'BÁO CÁO RÀ SOÁT', font: 'XB', size: 28, color: C.brand, x: -196, y: -238 }));
-  S.add(label({ id: 'S09_rs', name: 'TXT – doanh nghiệp (placeholder)', parent: RC.id, str: 'Công ty TNHH ABC · Kỳ 2025', font: 'M', size: 16, color: C.ink3, x: -196, y: -210 }));
-  S.add(rect({ id: 'S09_rdiv', name: 'SHP – divider', parent: RC.id, size: [400, 2], radius: 1, fill: C.line, tf: { position: [0, -182] } }));
-  S.add(shape({ id: 'S09_rz', name: 'SHP – row backgrounds', parent: RC.id, items: [0, 2, 4].map((i) => rectItem({ pos: [0, -124 + i * 64 - 7], size: [408, 50], radius: 10, fill: '#F3F6FB' })) }));
-  for (const l of dataRows({ id: 'S09_rrows', name: 'report criteria', parent: RC.id, x0: -190, x1: 190, y0: -124, step: 64, size: 19, lf: 'SB', lc: C.ink, rows: [
-    ['01  Kê khai thuế', 'Đạt', GREEN], ['02  Hóa đơn điện tử', 'Lưu ý', AMBER_T], ['03  Chi phí hợp lệ', 'Rủi ro', RED], ['04  Lao động & BHXH', 'Đạt', GREEN], ['05  Rủi ro truy thu', 'Lưu ý', AMBER_T]] })) S.add(l);
-  S.add(label({ id: 'S09_rf', name: 'TXT – trang (placeholder)', parent: RC.id, str: 'Trang 1/6 · Bảo mật', font: 'M', size: 14, color: C.ink3, align: 'center', x: 0, y: 262 }));
-  // dashboard
-  const DB = S.add(nul('S09_DB', 'GRP – dashboard content', [0, 0], { opacity: keys([K(0, 0, 'HOLD'), K(86, 0), K(98, 100)]) }, { parent: R.id }));
-  S.add(label({ id: 'S09_dh', name: 'TXT – TỔNG QUAN RỦI RO', parent: DB.id, str: 'TỔNG QUAN RỦI RO', font: 'XB', size: 28, color: C.ink, x: -330, y: -238 }));
-  S.add(label({ id: 'S09_ds', name: 'TXT – 5 tiêu chí · 3 cấp độ', parent: DB.id, str: '5 tiêu chí · phân loại 3 cấp độ', font: 'M', size: 16, color: C.ink3, x: -330, y: -210 }));
-  S.add(rect({ id: 'S09_ddiv', name: 'SHP – divider', parent: DB.id, size: [700, 2], radius: 1, fill: C.line, tf: { position: [0, -182] } }));
-  const col = [C.green, C.amber, C.red], tcol = [GREEN, AMBER_T, RED], pct = [40, 40, 20], LV = ['An toàn', 'Cần lưu ý', 'Rủi ro cao'], CNT = ['2 tiêu chí', '2 tiêu chí', '1 tiêu chí'];
-  const TW = 566, TL = -236;
-  col.forEach((c, i) => {
-    const y = -100 + i * 132, at = LIT[i];
-    S.add(circle({ id: `S09_s${i + 1}`, name: 'SHP – status disc', parent: DB.id, d: 64, fill: keys([K(0, C.line, 'HOLD'), K(at, C.line, 'PRO75'), K(at + 6, c)]), tf: { position: [-292, y], scale: keys([K(0, 100, 'HOLD'), K(at, 100, 'PRO75'), K(at + 6, 112, 'EXPO_OUT'), K(at + 14, 100)]) } }));
-    const lv = S.add(label({ id: `S09_lv${i + 1}`, name: `TXT – ${LV[i]}`, parent: DB.id, str: LV[i], font: 'B', size: 24, color: C.ink, x: TL, y: y - 12 }));
-    lv.accents = [{ from: 0, to: 2, color: tcol[i], at, dur: 6 }];
-    S.add(label({ id: `S09_cn${i + 1}`, name: `TXT – ${CNT[i]}`, parent: DB.id, str: CNT[i], font: 'SB', size: 18, color: C.ink3, align: 'right', x: TL + TW, y: y - 12 }));
-    S.add(rect({ id: `S09_t${i + 1}`, name: 'SHP – level track', parent: DB.id, size: [TW, 20], radius: 10, fill: C.chip, tf: { position: [TL + TW / 2, y + 22] } }));
-    const fw = TW * pct[i] / 100;
-    const fb = S.add(rect({ id: `S09_f${i + 1}`, name: 'SHP – level fill', parent: DB.id, size: [fw, 20], radius: 10, fill: c, tf: { position: [TL, y + 22], scale: keys([K(0, [0, 100], 'HOLD'), K(at, [0, 100], 'EXPO_OUT'), K(at + 18, [100, 100])]) } }));
-    fb.items[0].pos = [fw / 2, 0];
-    if (i === 0) S.add(shape({ id: 'S09_g_tick', name: 'SHP – tick', parent: DB.id, tf: { position: [-292, y] }, items: [pathItem({ pts: tickPts(36), stroke: C.white, strokeW: 6, cap: 'round', join: 'round', trim: drawOn(at + 4, 10) })] }));
-    if (i === 1) S.add(text({ id: 'S09_a_ex', name: 'TXT – !', str: '!', font: 'XB', size: 40, color: C.white, align: 'center', parent: DB.id, tf: { position: [-292, y + 14], opacity: keys(tw(0, 100, at + 4, 6)) } }));
-    if (i === 2) S.add(shape({ id: 'S09_r_x', name: 'SHP – cross', parent: DB.id, tf: { position: [-292, y] }, items: [
-      pathItem({ pts: [[-11, -11], [11, 11]], stroke: C.white, strokeW: 6, cap: 'round', trim: drawOn(at + 4, 8) }), pathItem({ pts: [[11, -11], [-11, 11]], stroke: C.white, strokeW: 6, cap: 'round', trim: drawOn(at + 7, 8) })] }));
+  const RP = S.add(nul('S09_REPORT', 'GRP – report', [960, 600], {
+    position: keys([K(0, [960, 600], 'HOLD'), K(110, [960, 600], 'EXPO_OUT'), K(128, [560, 610])]),
+    scale: keys([K(58, 88, 'EXPO_OUT'), K(70, 100, 'HOLD'), K(110, 100, 'EXPO_OUT'), K(128, 90)]),
+    opacity: keys([K(0, 0, 'HOLD'), K(58, 0, 'EXPO_OUT'), K(63, 100)]),
+  }, { mb: true }));
+  S.add(card({ id: 'S09_rp_bg', name: 'SHP – report card', parent: RP.id, w: 660, h: 720, r: 48 }));
+  S.add(text({ id: 'S09_rp_h', name: 'TXT – Báo cáo rà soát', parent: RP.id, str: 'Báo cáo rà soát', font: 'B', size: 38, color: C.ink, tf: { position: [-266, -272] } }));
+  S.add(text({ id: 'S09_rp_s', name: 'TXT – Công ty TNHH ABC · Kỳ 2025 (placeholder)', parent: RP.id, str: 'Công ty TNHH ABC · Kỳ 2025', font: 'M', size: 22, color: P.sub, tf: { position: [-266, -234] } }));
+  S.add(rect({ id: 'S09_rp_div', name: 'SHP – divider', parent: RP.id, size: [560, 2], fill: P.line, tf: { position: [0, -200] } }));
+  CRIT.forEach(([nm, lv, st], i) => {
+    const y = -134 + i * 96, t = 70 + i * 4;
+    S.add(circle({ id: `S09_rd${i}`, name: 'SHP – status dot', parent: RP.id, d: 22, fill: LV[lv][2], tf: { position: [-256, y], scale: keys(popScale(t, 120, 10)) } }));
+    const a = S.add(text({ id: `S09_rn${i}`, name: `TXT – ${nm}`, parent: RP.id, str: nm, font: 'SB', size: 28, color: C.ink, tf: { position: [-224, y + 10] } }));
+    reveal(a, { unit: 'line', at: t, x: 30, blur: 8, dur: 12 });
+    add(S, pill({ id: `S09_rs${i}`, parent: RP.id, x: 196, y, str: st, size: 22, fill: LV[lv][0], color: LV[lv][1], at: t + 14 }));
   });
-  // right column copy
-  const T1 = S.add(title({ id: 'S09_T1', name: 'TXT – BÁO CÁO ĐÁNH GIÁ 5 TIÊU CHÍ', str: 'BÁO CÁO ĐÁNH GIÁ\n5 TIÊU CHÍ', font: 'XB', size: 68, color: C.ink, tracking: -10, leading: 86, at: 14, seed: 92, tf: { position: [1064, 380] } }));
-  accent(T1, 4, 4, C.brand);
-  const T2 = S.add(title({ id: 'S09_T2', name: 'TXT – PHÂN LOẠI RỦI RO', str: 'PHÂN LOẠI RỦI RO', font: 'XB', size: 52, color: C.ink, tracking: -5, at: 104, seed: 93, tf: { position: [1064, 620] } }));
-  // locked copy "🟢 Xanh – 🟡 Vàng – 🔴 Đỏ": emoji discs are drawn as shapes (font has no emoji)
-  const parts = [['Xanh –', GREEN, C.green], ['Vàng –', AMBER_T, C.amber], ['Đỏ', RED, C.red]];
-  let x = 1064; const tl = [T1, T2];
-  parts.forEach(([s, tc, dc], i) => {
-    S.add(circle({ id: `S09_dot${i + 1}`, name: `SHP – ${s.split(' ')[0]} dot`, d: 30, fill: dc, tf: { position: [x + 15, 700], scale: keys(popScale(LIT[i], 116, 10)) } }));
-    const t = S.add(text({ id: `S09_L${i + 1}`, name: `TXT – ${s}`, str: s, font: 'B', size: 46, color: C.ink, tf: { position: [x + 42, 716] } }));
-    reveal(t, { unit: 'word', at: LIT[i] + 2, gap: 5, y: 16, blur: 10, dur: 12 }); accent(t, 0, 0, tc); tl.push(t);
-    x += 42 + measure(s, 'B', 46) + 26;
+  // three level widgets rise together, then fan out (measured on research B)
+  const L3 = [['Xanh', 'An toàn', '2', 'g', -300, 170], ['Đỏ', 'Rủi ro cao', '1', 'r', 300, 194], ['Vàng', 'Cần lưu ý', '2', 'a', 0, 182]];
+  L3.forEach(([w, d, nb, lv, dx, hit], i) => {
+    const X = 1340;
+    const G = S.add(nul(`S09_lv${i}`, `GRP – level ${w}`, [X + dx, 610], {
+      position: [X + dx, 610], py: keys([K(124, 1160, 'PUNCHY_ENTER_15_85'), K(152, 610)]), px: dx ? keys([K(142, X, 'PRO75'), K(164, X + dx)]) : X,
+      rotation: keys([K(124, [-5, 5, 0][i], 'EXPO_OUT'), K(150, [-3, 3, 0][i], 'IOS'), K(166, 0)]),
+      scale: keys([K(124, 100, 'HOLD'), K(hit, 100, 'EXTREME_SNAP_90_90'), K(hit + 6, 106, 'PRO75'), K(hit + 14, 100)]),
+      opacity: keys([K(0, 0, 'HOLD'), K(124, 0, 'EXPO_OUT'), K(129, 100)]),
+    }, { mb: true }));
+    S.add(card({ id: `S09_lv${i}_bg`, name: `SHP – level card ${w}`, parent: G.id, w: 276, h: 400, r: 40, fill: LV[lv][0], shadow: { opacity: 0.14, dist: 16, soft: 44 } }));
+    S.add(circle({ id: `S09_lv${i}_dot`, name: 'SHP – level dot', parent: G.id, d: 30, fill: LV[lv][2], tf: { position: [-96, -142] } }));
+    const tw_ = S.add(text({ id: `S09_lv${i}_w`, name: `TXT – ${w}`, parent: G.id, str: w, font: 'B', size: 46, color: LV[lv][1], tracking: -10, tf: { position: [-112, -66] } }));
+    tw_.accents = [{ from: 0, to: 0, color: LV[lv][2], at: hit, dur: 6 }];
+    S.add(text({ id: `S09_lv${i}_d`, name: `TXT – ${d}`, parent: G.id, str: d, font: 'M', size: 24, color: LV[lv][1], tf: { position: [-112, -26] } }));
+    S.add(text({ id: `S09_lv${i}_n`, name: `TXT – ${nb} tiêu chí (placeholder)`, parent: G.id, str: nb, font: 'XB', size: 128, color: LV[lv][1], tracking: -20, tf: { position: [-118, 124] } }));
+    S.add(text({ id: `S09_lv${i}_u`, name: 'TXT – tiêu chí', parent: G.id, str: 'tiêu chí', font: 'M', size: 24, color: LV[lv][1], tf: { position: [-112, 164] } }));
   });
-  for (const t of tl) exitText(t, { at: 202, dur: 8, y: -16, blur: 8 });
-  for (let i = 1; i <= 3; i++) S.layers.find((l) => l.id === `S09_dot${i}`).tf.opacity = keys([K(0, 100, 'HOLD'), K(202, 100, 'EXIT'), K(210, 0)]);
   return S;
 }
 
-// ───────────────────────── S10 Priority list + proposed timeline ─────────────────────────
+// ───────────────────────── S10 Time + priority (A: pills with rolling labels re-sort themselves) ─────────────────────────
 export function S10() {
-  const S = scene('S10', 'S10 Recommendations – ưu tiên & thời gian', 180, 'light');
+  const S = scene('S10', 'S10 Thời gian xử lý & khuyến nghị ưu tiên', 180);
   S.mark(0, 'VO: Đi kèm là thời gian xử lý đề xuất và danh sách khuyến nghị theo thứ tự ưu tiên, giúp xác định vấn đề cần giải quyết trước.');
-  S.sfx = [[2, 'swoosh', -12], [22, 'pop_c', -10], [72, 'whoosh_a', -14], [132, 'tick', -8]];
-  const Wd = S.add(exitWorld('S10_WORLD', 164, 12, 0));
-  const CX = 560, CY = 600;
-  const Cd = S.add(nul('S10_CARD', 'GRP – action plan', [CX, CY], { position: keys(tw([600, 560], [CX, CY], 0, 24, 'PRO75')) }, { parent: Wd.id }));
-  const cb = S.add(card({ id: 'S10_card_bg', name: 'SHP – dashboard → action plan card', parent: Cd.id, w: 760, h: 600, r: 26 }));
-  cb.items[0].size = keys(tw([760, 600], [740, 660], 0, 24, 'PRO75'));
-  // the dashboard's level bars collapse (morph out)
-  S.add(shape({ id: 'S10_old', name: 'SHP – previous level bars', parent: Cd.id, tf: { opacity: keys(tw(100, 0, 2, 10, 'EXIT')), scale: keys(tw([100, 100], [100, 0], 2, 12, 'EXIT')) },
-    items: [C.green, C.amber, C.red].map((c, i) => rectItem({ pos: [-236 + 566 * [0.4, 0.4, 0.2][i] / 2, -78 + i * 132], size: [566 * [0.4, 0.4, 0.2][i], 20], radius: 10, fill: c })) }));
-  const hd = S.add(nul('S10_HEAD', 'GRP – plan header', [0, 0], { opacity: keys(tw(0, 100, 14, 8)) }, { parent: Cd.id }));
-  S.add(label({ id: 'S10_hh', name: 'TXT – KẾ HOẠCH XỬ LÝ', parent: hd.id, str: 'KẾ HOẠCH XỬ LÝ', font: 'XB', size: 26, color: C.ink, x: -330, y: -278 }));
-  S.add(label({ id: 'S10_hs', name: 'TXT – 4 khuyến nghị (placeholder)', parent: hd.id, str: '4 khuyến nghị · sắp xếp theo mức ưu tiên', font: 'M', size: 16, color: C.ink3, x: -330, y: -250 }));
-  // tasks start unsorted, then sort by priority (red, amber, amber, green). Rest-to-rest moves: 75/75.
-  const slotY = (k) => -164 + k * 126;
-  const tasks = [
-    { c: C.amber, tc: AMBER_T, from: 0, to: 1, t: 'Điều chỉnh hóa đơn sai MST', s: 'Hóa đơn điện tử · Cần lưu ý', d: '15 ngày' },
-    { c: C.green, tc: GREEN, from: 1, to: 3, t: 'Duy trì đối chiếu lương – BHXH', s: 'Lao động & BHXH · An toàn', d: '30 ngày' },
-    { c: C.amber, tc: AMBER_T, from: 3, to: 2, t: 'Đánh giá nghĩa vụ truy thu tiềm ẩn', s: 'Rủi ro truy thu · Cần lưu ý', d: '15 ngày' },
-    { c: C.red, tc: RED, from: 2, to: 0, t: 'Bổ sung chứng từ chi phí quảng cáo', s: 'Chi phí hợp lệ · Rủi ro cao', d: '7 ngày' },
-  ];
-  const ap = stagger(4, 101, 2, 4), mv = stagger(4, 102, 3, 6);
-  tasks.forEach((t, i) => {
-    const y0 = slotY(t.from), y1 = slotY(t.to), a = 16 + ap[i], m = 74 + mv[i];
-    const G = S.add(nul(`S10_T${i + 1}`, `GRP – task: ${t.t}`, [0, y1], {
-      position: keys([K(a, [-30, y0], 'EXPO_OUT'), K(a + 16, [0, y0], 'HOLD'), K(m, [0, y0], 'PRO75'), K(m + 22, [0, y1])]), opacity: keys(tw(0, 100, a, 8)),
-    }, { parent: Cd.id }));
-    S.add(rect({ id: `S10_T${i + 1}_bg`, name: 'SHP – task row', parent: G.id, size: [676, 106], radius: 18, fill: C.paper }));
-    S.add(rect({ id: `S10_T${i + 1}_tag`, name: 'SHP – priority tag', parent: G.id, size: [14, 64], radius: 7, fill: t.c, tf: { position: [-314, 0] } }));
-    S.add(label({ id: `S10_T${i + 1}_t`, name: `TXT – ${t.t} (placeholder)`, parent: G.id, str: t.t, font: 'B', size: 22, color: C.ink, x: -286, y: -4 }));
-    S.add(label({ id: `S10_T${i + 1}_s`, name: `TXT – ${t.s}`, parent: G.id, str: t.s, font: 'M', size: 16, color: C.ink3, x: -286, y: 24 }));
-    for (const l of pill({ id: `S10_T${i + 1}_d`, parent: G.id, x: 262, y: 0, str: t.d, size: 18, font: 'B', fill: C.white, color: t.tc })) if (typeof l === 'object') S.add(l);
+  S.sfx = [[4, 'click_a', -12], [16, 'whoosh_b', -12], [40, 'tick', -12], [66, 'swoosh', -12], [86, 'whoosh_a', -10], [106, 'pop_a', -11], [140, 'click_b', -8], [166, 'whoosh_b', -11]];
+  add(S, wordLine({ id: 'S10_t1', y: 232, size: 76, font: 'B', exit: { at: 64, y: 40 }, words: words('Thời gian xử lý đề xuất', 4, 4) }));
+  add(S, wordLine({ id: 'S10_t2', y: 232, size: 76, font: 'B', exit: { at: 160 }, words: words('Khuyến nghị theo ưu tiên', 70, 6, { 'ưu': C.brand, 'tiên': C.brand }) }));
+  const TASKS = [['Điều chỉnh hóa đơn sai MST', 'a', '15 ngày', 1], ['Duy trì đối chiếu lương – BHXH', 'g', '30 ngày', 3], ['Bổ sung chứng từ chi phí quảng cáo', 'r', '7 ngày', 0], ['Đánh giá nghĩa vụ truy thu tiềm ẩn', 'a', '15 ngày', 2]];
+  const Y = (r) => 388 + r * 138;
+  TASKS.forEach(([s, lv, d, fin], i) => {
+    const at = 14 + i * 4, y0 = Y(i), y1 = Y(fin), top = fin === 0, up = fin < i;
+    const pos = [K(at, [960, y0 + 220], 'M3_DECEL'), K(at + 16, [960, y0], 'HOLD'), K(86, [960, y0], 'PRO75'), K(104, [960, y1], 'HOLD')];
+    pos.push(...(top ? [K(166, [960, y1], 'PRO75'), K(180, [960, 540])] : [K(166, [960, y1], 'FAST_EXIT_80_20'), K(178, [960, y1 + 120])]));
+    const op = [K(0, 0, 'HOLD'), K(at, 0, 'EXPO_OUT'), K(at + 5, 100, 'HOLD')];
+    if (!top) op.push(K(134, 100, 'EXPO_OUT'), K(144, 55, 'HOLD'), K(166, 55, 'FAST_EXIT_80_20'), K(176, 0));
+    const G = S.add(nul(`S10_p${i}`, `GRP – task pill: ${s}`, [960, y0], { position: keys(pos), opacity: keys(op), scale: up ? keys([K(86, 100, 'PRO75'), K(95, 103, 'PRO75'), K(104, 100)]) : 100 }, { mb: true }));
+    S.add(card({ id: `S10_p${i}_bg`, name: 'SHP – task pill', parent: G.id, r: 56, size: top ? keys([K(166, [1120, 112], 'PRO75'), K(180, [520, 112])]) : [1120, 112], shadow: { opacity: 0.1, dist: 12, soft: 36 } }));
+    const kids = top ? { opacity: fadeAt(158, 8) } : {};
+    S.add(circle({ id: `S10_p${i}_dot`, name: 'SHP – priority dot', parent: G.id, d: 26, fill: LV[lv][2], tf: { position: [-500, 0], ...kids } }));
+    S.add(text({ id: `S10_p${i}_t`, name: `TXT – ${s}`, parent: G.id, str: s, font: 'SB', size: 34, color: C.ink, tf: { position: [-468, 12], ...kids } }));
+    S.add(rect({ id: `S10_p${i}_chip`, name: 'SHP – time chip', parent: G.id, size: [176, 64], radius: 32, fill: LV[lv][0], tf: { position: [444, 0], ...kids } }));
+    const rl = roll({ id: `S10_p${i}_d`, parent: G.id, x: 444, y: 9, size: 26, items: [{ s: '—', at: at + 10, c: P.sub }, { s: d, at: 40 + i * 6, c: LV[lv][1] }] });
+    if (top) rl.forEach((t) => (t.tf.opacity = fadeAt(158, 8)));
+    add(S, rl);
   });
-  // the red task becomes the first thing to fix: focus frame
-  S.add(shape({ id: 'S10_FOCUS', name: 'SHP – focus frame (first to fix)', parent: Cd.id, tf: { position: [0, slotY(0)] }, fx: { glow: glow(8, 1) },
-    items: [pathItem({ ...rrectPath(696, 124, 24), stroke: C.brand, strokeW: 4, cap: 'round', trim: drawOn(130, 20) })] }));
-  // proposed handling timeline (right): bar length = days (14 px / day)
-  const TX = 1150;
-  S.add(shape({ id: 'S10_axis', name: 'SHP – timeline axis', parent: Wd.id, items: [pathItem({ pts: [[TX, 300], [TX, 880]], stroke: C.line, strokeW: 4, cap: 'round', trim: drawOn(12, 28) })] }));
-  const days = [7, 15, 15, 30], cols = [C.red, C.amber, C.amber, C.green], no = stagger(4, 103, 2, 4);
-  const SL = ['Chứng từ chi phí quảng cáo', 'Hóa đơn sai MST', 'Nghĩa vụ truy thu tiềm ẩn', 'Đối chiếu lương – BHXH'];
-  days.forEach((dd, i) => {
-    const y = 380 + i * 146, at = 20 + no[i] + i * 3, w = dd * 14;
-    S.add(circle({ id: `S10_n${i + 1}`, name: 'SHP – timeline node', parent: Wd.id, d: 26, fill: C.white, stroke: C.brand, strokeW: 4, tf: { position: [TX, y], scale: keys(popScale(at, 120, 10)) } }));
-    S.add(label({ id: `S10_l${i + 1}`, name: `TXT – ${SL[i]} (placeholder)`, parent: Wd.id, str: SL[i], font: 'SB', size: 20, color: C.ink2, x: TX + 40, y: y - 28, at: at + 4 }));
-    const b = S.add(rect({ id: `S10_b${i + 1}`, name: 'SHP – duration bar', parent: Wd.id, size: [w, 26], radius: 13, fill: cols[i], tf: { position: [TX + 40, y + 6], scale: keys([K(0, [0, 100], 'HOLD'), K(at + 4, [0, 100], 'EXPO_OUT'), K(at + 22, [100, 100])]) } }));
-    b.items[0].pos = [w / 2, 0];
-    S.add(label({ id: `S10_dl${i + 1}`, name: `TXT – ${dd} ngày`, parent: Wd.id, str: `${dd} ngày`, font: 'B', size: 20, color: C.ink, x: TX + 56 + w, y: y + 13, at: at + 16 }));
-  });
-  S.add(icon({ id: 'S10_clock', name: 'ICON – clock', asset: 'icon_clock', w: 150, parent: Wd.id, tf: { position: [1680, 420], scale: keys(popScale(22, 116, 14)) } }));
-  const tR = S.add(title({ id: 'S10_TR', name: 'TXT – THỜI GIAN XỬ LÝ ĐỀ XUẤT', str: 'THỜI GIAN XỬ LÝ ĐỀ XUẤT', font: 'XB', size: 44, color: C.ink, tracking: -5, at: 8, seed: 104, tf: { position: [TX - 50, 210] } }));
-  const tL = S.add(title({ id: 'S10_TL', name: 'TXT – KHUYẾN NGHỊ THEO ƯU TIÊN', str: 'KHUYẾN NGHỊ THEO ƯU TIÊN', font: 'XB', size: 44, color: C.ink, tracking: -5, at: 62, seed: 105, tf: { position: [190, 210] } }));
-  accent(tL, 3, 4, C.brand); accent(tR, 0, 1, C.brand);
-  tR.parent = Wd.id; tL.parent = Wd.id;
+  for (let r = 0; r < 4; r++) {
+    S.add(circle({ id: `S10_rk${r}`, name: `SHP – rank ${r + 1}`, d: 60, fill: r ? '#B9C6F2' : C.brand, tf: { position: [336, Y(r)], scale: keys(popScale(106 + r * 4, 116, 12)), opacity: fadeAt(158, 8) } }));
+    const t = S.add(text({ id: `S10_rkn${r}`, name: `TXT – ${r + 1}`, str: `${r + 1}`, font: 'B', size: 30, color: C.white, align: 'center', tf: { position: [336, Y(r) + 11], opacity: fadeAt(158, 8) } }));
+    reveal(t, { unit: 'line', at: 110 + r * 4, y: 8, blur: 6, dur: 8 });
+  }
+  S.add(shape({ id: 'S10_focus', name: 'SHP – focus ring', tf: { position: [960, Y(0)], opacity: fadeAt(158, 8) }, items: [pathItem({ ...rrectPath(1140, 132, 66), stroke: C.brand, strokeW: 4, trim: drawOn(130, 16) })] }));
+  add(S, pill({ id: 'S10_first', x: 1390, y: Y(0) - 92, str: 'Giải quyết trước', size: 24, fill: P.orangeBg, color: P.orangeInk, at: 140, tf: { opacity: fadeAt(158, 8) } }));
   return S;
 }
 
-// ───────────────────────── S11 Expert session ─────────────────────────
+// ───────────────────────── S11 Expert session (A: pill expands into a player frame with captions) ─────────────────────────
 export function S11() {
-  const S = scene('S11', 'S11 Expert – trình bày với chuyên gia CFO', 240, 'light');
+  const S = scene('S11', 'S11 Buổi trình bày cùng chuyên gia', 240);
   S.mark(0, 'VO: Đặc biệt, một buổi trình bày trực tiếp cùng chuyên gia AIPOWER Finance giúp doanh nghiệp làm rõ kết quả và định hướng xử lý.');
-  S.sfx = [[2, 'whoosh_b', -10], [70, 'swoosh', -12], [88, 'pop_a', -11], [120, 'tick', -8], [160, 'tick', -9]];
-  const Wd = S.add(exitWorld('S11_WORLD', 226, 12, 0));
-  const SX = 704, SY = 668;
-  // the light page from S10 shrinks into the presentation screen
-  S.add(shape({ id: 'S11_PAGE', name: 'SHP – report page → screen', parent: Wd.id, items: [rectItem({ size: keys(tw([1920, 1080], [880, 496], 2, 28, 'IOS')), radius: keys(tw(0, 20, 2, 28, 'IOS')), fill: C.white })], fx: { shadow: { color: C.ink, opacity: 0.16, dist: 18, soft: 50, dir: 180 } },
-    tf: { position: keys(tw([960, 540], [SX, SY], 2, 28, 'IOS')) } }));
-  const Sc = S.add(nul('S11_SCREEN', 'GRP – screen content', [SX, SY], { opacity: keys([K(0, 0, 'HOLD'), K(20, 0), K(34, 100)]) }, { parent: Wd.id }));
-  S.add(label({ id: 'S11_sh', name: 'TXT – KẾT QUẢ RÀ SOÁT', parent: Sc.id, str: 'KẾT QUẢ RÀ SOÁT', font: 'XB', size: 24, color: C.ink, x: -396, y: -196 }));
-  S.add(label({ id: 'S11_ss', name: 'TXT – doanh nghiệp (placeholder)', parent: Sc.id, str: 'Công ty TNHH ABC · Kỳ 2025', font: 'M', size: 15, color: C.ink3, x: -396, y: -172 }));
-  add(S, pill({ id: 'S11_sp', parent: Sc.id, x: 330, y: -186, str: 'Buổi trình bày 01', size: 14, fill: '#E3E9FA', color: C.brand }));
-  const res = [[-112, C.red, 'Chi phí hợp lệ', 'Rủi ro cao', RED], [-36, C.amber, 'Hóa đơn điện tử', 'Cần điều chỉnh', AMBER_T], [40, C.green, 'Kê khai thuế', 'Đạt', GREEN]];
-  S.add(shape({ id: 'S11_rows_bg', name: 'SHP – result rows', parent: Sc.id, items: res.flatMap(([y, c]) => [rectItem({ pos: [0, y], size: [792, 58], radius: 12, fill: C.paper }), ellItem({ pos: [-370, y], size: [20, 20], fill: c })]) }));
-  for (const l of dataRows({ id: 'S11_res', name: 'results', parent: Sc.id, x0: -346, x1: 376, y0: res[0][0] + 7, step: 76, size: 19, lf: 'SB', vf: 'B', lc: C.ink, rows: res.map((r) => [r[2], r[3], r[4]]) })) S.add(l);
-  [60, 110, 80, 140, 120].forEach((h, i) => S.add(rect({ id: `S11_bar${i + 1}`, name: 'SHP – compliance bar', parent: Sc.id, size: [30, h * 0.6], radius: 4, fill: i === 3 ? C.brand : '#C9D4F5', tf: { position: [-381 + i * 44, 206 - h * 0.3] } })));
-  S.add(label({ id: 'S11_cap', name: 'TXT – chart caption (placeholder)', parent: Sc.id, str: 'Mức độ tuân thủ theo kỳ', font: 'M', size: 14, color: C.ink3, x: -396, y: 230 }));
-  S.add(label({ id: 'S11_nh', name: 'TXT – ĐỊNH HƯỚNG XỬ LÝ', parent: Sc.id, str: 'ĐỊNH HƯỚNG XỬ LÝ', font: 'B', size: 15, color: C.ink3, tracking: 80, x: -120, y: 118 }));
-  S.add(label({ id: 'S11_nl', name: 'TXT – next steps (placeholder)', parent: Sc.id, str: '1. Bổ sung chứng từ chi phí quảng cáo\n2. Điều chỉnh hóa đơn sai MST', font: 'SB', size: 17, color: C.ink, leading: 30, x: -120, y: 152, at: 166 }));
-  // highlight boxes on the key results (R6: box grows behind, frame draws on)
-  const hl = (k, y, c, at) => {
-    const b = S.add(rect({ id: `S11_HL${k}_box`, name: 'SHP – highlight box', parent: Sc.id, size: [800, 66], radius: 14, fill: c, fillOpacity: 14, tf: { position: [-400, y], scale: keys([K(0, [0, 100], 'HOLD'), K(at, [0, 100], 'EXPO_OUT'), K(at + 14, [100, 100])]) } }));
-    b.items[0].pos = [400, 0];
-    S.add(shape({ id: `S11_HL${k}_ring`, name: 'SHP – highlight frame', parent: Sc.id, tf: { position: [0, y] }, fx: { glow: glow(8, 1.2) }, items: [pathItem({ ...rrectPath(808, 76, 16), stroke: c, strokeW: 4, cap: 'round', trim: drawOn(at + 2, 18) })] }));
-  };
-  hl(1, res[0][0], C.orange, 120); hl(2, res[1][0], C.brand400, 160);
-  S.add(shape({ id: 'S11_BEZEL', name: 'SHP – screen frame (emissive)', parent: Wd.id, tf: { position: [SX, SY] }, fx: { glow: glow(10, 1) }, items: [pathItem({ ...rrectPath(916, 532, 28), stroke: C.brand400, strokeW: 4, cap: 'round', trim: drawOn(26, 26) })] }));
-  S.add(rect({ id: 'S11_stand', name: 'SHP – screen stand', parent: Wd.id, size: [240, 12], radius: 6, fill: C.line, tf: { position: [SX, SY + 296], opacity: keys(tw(0, 100, 40, 10)) } }));
-  // expert + conversation
-  const E = S.add(nul('S11_EXPERT', 'GRP – CFO expert', [1480, 660], { position: keys(tw([1700, 660], [1480, 660], 66, 20, 'IOS')), opacity: keys(tw(0, 100, 66, 8)) }, { parent: Wd.id }));
-  S.add(circle({ id: 'S11_exp_disc', name: 'SHP – expert disc', parent: E.id, d: 320, fill: C.white, stroke: C.line, strokeW: 2, fx: { shadow: { color: C.ink, opacity: 0.14, dist: 16, soft: 44, dir: 180 } } }));
-  S.add(icon({ id: 'S11_exp', name: 'ICON – expert', asset: 'icon_expert', w: 268, parent: E.id, tf: { position: [0, -12] } }));
-  S.add(rect({ id: 'S11_tag', name: 'SHP – CFO tag', parent: E.id, size: [150, 48], radius: 24, fill: C.brand, tf: { position: [0, 178] } }));
-  S.add(text({ id: 'S11_tag_t', name: 'TXT – CFO', str: 'CFO', font: 'B', size: 26, color: C.white, align: 'center', tracking: 80, parent: E.id, tf: { position: [0, 187] } }));
-  S.add(label({ id: 'S11_exp_n', name: 'TXT – Chuyên gia AIPOWER Finance', parent: E.id, str: 'Chuyên gia AIPOWER Finance', font: 'B', size: 22, color: C.ink, align: 'center', x: 0, y: 252, at: 80 }));
-  S.add(icon({ id: 'S11_chat', name: 'ICON – chat bubble', asset: 'icon_chat', w: 140, parent: Wd.id, tf: { position: keys([K(0, [1716, 424], 'HOLD'), ...bob(100, 226, 6, [1716, 424])]), scale: keys(popScale(86, 116, 14)) } }));
-  S.add(icon({ id: 'S11_chat2', name: 'ICON – chat text', asset: 'icon_chat_text', w: 118, parent: Wd.id, tf: { position: keys([K(0, [1262, 440], 'HOLD'), ...bob(112, 226, 5, [1262, 440])]), scale: keys(popScale(98, 116, 14)) } }));
-  // copy
-  const T = S.add(title({ id: 'S11_T', name: 'TXT – 01 BUỔI TRÌNH BÀY VỚI CHUYÊN GIA CFO AIPOWER', str: '01 BUỔI TRÌNH BÀY\nVỚI CHUYÊN GIA CFO AIPOWER', font: 'XB', size: 56, color: C.ink, tracking: -10, leading: 70, at: 34, seed: 111, tf: { position: [160, 184] } }));
-  accent(T, 0, 0, C.brand); accent(T, 7, 8, C.brand);
-  const sub = S.add(text({ id: 'S11_SUB', name: 'TXT – Làm rõ kết quả – Định hướng xử lý', str: 'Làm rõ kết quả – Định hướng xử lý', font: 'M', size: 34, color: C.ink2, tf: { position: [162, 318] } }));
-  reveal(sub, { unit: 'word', at: 120, gap: 3, y: 14, blur: 8, dur: 12 });
-  sub.reveal.starts = sub.reveal.starts.map((s, i) => (i >= 4 ? s + 28 : s)); // second phrase waits for the second highlight
-  T.parent = Wd.id; sub.parent = Wd.id;
+  S.sfx = [[18, 'click_a', -10], [36, 'swoosh', -10], [60, 'impact_soft', -10], [74, 'pop_a', -11], [150, 'click_b', -12], [192, 'click_b', -12], [224, 'whoosh_a', -10]];
+  S.add(bloom('S11_bloom', [960, 500], [1700, 860], '#DFE7FF', { tf: { opacity: keys([K(30, 0, 'SINE'), K(70, 100, 'HOLD'), K(214, 100, 'FAST_EXIT_80_20'), K(226, 0)]) } }));
+  const PL = S.add(nul('S11_P', 'GRP – player', [960, 540], {
+    position: keys([K(0, [960, 540], 'HOLD'), K(36, [960, 540], 'PRO75'), K(58, [960, 470], 'HOLD'), K(222, [960, 470], 'PRO75'), K(240, [960, 540])]),
+    scale: keys([K(0, 100, 'HOLD'), K(222, 100, 'PRO75'), K(240, 42)]),
+  }, { mb: true }));
+  S.add(card({ id: 'S11_bg', name: 'SHP – pill → player frame', parent: PL.id, r: 36,
+    size: keys([K(0, [520, 112], 'HOLD'), K(16, [520, 112], 'EXPO_OUT'), K(28, [780, 112], 'HOLD'), K(36, [780, 112], 'PRO75'), K(58, [1240, 700])]) }));
+  add(S, roll({ id: 'S11_pl', parent: PL.id, y: 17, size: 46, font: 'B', items: [{ s: 'Đặc biệt', at: 0, c: C.ink }, { s: 'Buổi trình bày trực tiếp', at: 18, c: C.ink, out: 36 }] }));
+  // screen content
+  const show = (t) => keys([K(0, 0, 'HOLD'), K(t, 0, 'EXPO_OUT'), K(t + 8, 100)]);
+  S.add(shape({ id: 'S11_dots', name: 'SHP – window dots', parent: PL.id, tf: { opacity: show(56) }, items: [0, 1, 2].map((i) => ({ kind: 'ellipse', pos: [-584 + i * 24, -316], size: [12, 12], fill: P.line })) }));
+  const wt = S.add(text({ id: 'S11_wt', name: 'TXT – tiêu đề phiên (placeholder)', parent: PL.id, str: 'Trình bày kết quả rà soát · Công ty TNHH ABC', font: 'SB', size: 22, color: P.sub, tf: { position: [-520, -308] } }));
+  reveal(wt, { unit: 'line', at: 60, y: 8, blur: 6, dur: 10 });
+  add(S, pill({ id: 'S11_live', parent: PL.id, x: 548, y: -316, str: 'TRỰC TIẾP', size: 18, fill: P.redBg, color: P.redInk, dot: LV.r[2], at: 62 }));
+  S.add(rect({ id: 'S11_slide', name: 'SHP – slide panel', parent: PL.id, size: [820, 540], radius: 28, fill: P.panel, tf: { position: [-170, 0], opacity: show(58) } }));
+  const sh = S.add(text({ id: 'S11_sh', name: 'TXT – Kết quả rà soát', parent: PL.id, str: 'Kết quả rà soát', font: 'B', size: 40, color: C.ink, tf: { position: [-540, -190] } }));
+  reveal(sh, { unit: 'line', at: 66, x: 30, blur: 10, dur: 12 });
+  [['Chi phí hợp lệ', 'r', 'Rủi ro cao'], ['Hóa đơn điện tử', 'a', 'Cần điều chỉnh'], ['Kê khai thuế', 'g', 'Đạt']].forEach(([nm, lv, st], i) => {
+    const y = -110 + i * 84, t = 72 + i * 4;
+    S.add(rect({ id: `S11_row${i}`, name: 'SHP – result row', parent: PL.id, size: [740, 68], radius: 20, fill: C.white, tf: { position: [-170, y], opacity: show(t) } }));
+    S.add(circle({ id: `S11_rd${i}`, name: 'SHP – status dot', parent: PL.id, d: 18, fill: LV[lv][2], tf: { position: [-512, y], opacity: show(t + 2) } }));
+    const a = S.add(text({ id: `S11_rn${i}`, name: `TXT – ${nm}`, parent: PL.id, str: nm, font: 'SB', size: 26, color: C.ink, tf: { position: [-488, y + 9] } }));
+    reveal(a, { unit: 'line', at: t + 2, x: 24, blur: 6, dur: 10 });
+    add(S, pill({ id: `S11_rs${i}`, parent: PL.id, x: 90, y, str: st, size: 20, fill: LV[lv][0], color: LV[lv][1], at: t + 8 }));
+  });
+  // expert tile, speaking
+  S.add(rect({ id: 'S11_ex', name: 'SHP – expert tile', parent: PL.id, size: [300, 540], radius: 28, fill: P.brandBg, tf: { position: [440, 0], opacity: show(60) } }));
+  S.add(circle({ id: 'S11_av', name: 'SHP – expert avatar', parent: PL.id, d: 150, fill: C.brand, stroke: C.white, strokeW: 6, tf: { position: [440, -96], scale: keys(popScale(70, 110, 14)) } }));
+  const ini = S.add(text({ id: 'S11_ini', name: 'TXT – CFO', parent: PL.id, str: 'CFO', font: 'XB', size: 40, color: C.white, align: 'center', tf: { position: [440, -82] } }));
+  reveal(ini, { unit: 'line', at: 74, y: 10, blur: 6, dur: 10 });
+  const en = S.add(text({ id: 'S11_en', name: 'TXT – Chuyên gia AIPOWER', parent: PL.id, str: 'Chuyên gia AIPOWER', font: 'SB', size: 24, color: C.ink, align: 'center', tf: { position: [440, 30] } }));
+  const er = S.add(text({ id: 'S11_er', name: 'TXT – CFO · Tư vấn thuế', parent: PL.id, str: 'CFO · Tư vấn thuế', font: 'M', size: 20, color: P.sub, align: 'center', tf: { position: [440, 62] } }));
+  reveal(en, { unit: 'line', at: 78, y: 10, blur: 6, dur: 10 }); reveal(er, { unit: 'line', at: 81, y: 10, blur: 6, dur: 10 });
+  const rr = rng(1101); // VAR-S11-VOICE: seeded speaking bars (decorative, never on text)
+  [0, 1, 2, 3, 4].forEach((i) => {
+    const sk = [K(0, [100, 30], 'HOLD')];
+    for (let f = 84 + i * 2; f < 218; f += 6 + Math.floor(rr() * 4)) sk.push(K(f, [100, 30 + Math.round(rr() * 100)], 'SINE'));
+    S.add(rect({ id: `S11_vb${i}`, name: 'SHP – voice bar', parent: PL.id, size: [10, 44], radius: 5, fill: C.brand, tf: { position: [400 + i * 20, 140], scale: keys(sk), opacity: show(84) } }));
+  });
+  // captions inside the frame (research A: text appearing inside the player)
+  S.add(rect({ id: 'S11_capbg', name: 'SHP – caption band', parent: PL.id, size: [520, 64], radius: 32, fill: C.white, tf: { position: [-170, 214], opacity: show(146) } }));
+  add(S, roll({ id: 'S11_cap', parent: PL.id, x: -170, y: 226, size: 32, font: 'M', items: [{ s: 'Làm rõ kết quả', at: 150, c: C.ink }, { s: 'Định hướng xử lý', at: 192, c: C.ink, out: 222 }] }));
+  S.add(rect({ id: 'S11_prog_tr', name: 'SHP – progress track', parent: PL.id, size: [1180, 6], radius: 3, fill: P.line, tf: { position: [0, 320], opacity: show(58) } }));
+  S.add(shape({ id: 'S11_prog', name: 'SHP – progress (placeholder)', parent: PL.id, items: [rectItem({ pos: [590, 0], size: [1180, 6], radius: 3, fill: C.brand })], tf: { position: [-590, 320], scale: keys(tw([2, 100], [47, 100], 58, 164, 'SINE')), opacity: show(58) } }));
+  // title row under the frame
+  add(S, wordLine({ id: 'S11_t', x: 340, y: 892, size: 46, font: 'B', align: 'left', exit: { at: 220 }, words: words('01 buổi trình bày với chuyên gia CFO AIPOWER', 76, 4, { 'CFO': C.brand, 'AIPOWER': C.brand }) }));
+  add(S, logo({ id: 'S11_LOGO', x: 364, y: 958, h: 36, variant: 'mark', at: 104, anim: 'none', tf: { opacity: keys([K(0, 0, 'HOLD'), K(104, 0, 'EXPO_OUT'), K(112, 100, 'HOLD'), K(220, 100, 'FAST_EXIT_80_20'), K(228, 0)]) } }));
+  const ch = S.add(text({ id: 'S11_ch', name: 'TXT – AIPOWER Finance', str: 'AIPOWER Finance', font: 'SB', size: 28, color: C.ink, tf: { position: [400, 968] } }));
+  reveal(ch, { unit: 'line', at: 106, x: 24, blur: 8, dur: 12 }); exitText(ch, { at: 220, dur: 8, y: -20, blur: 10 });
+  add(S, pill({ id: 'S11_badge', x: 400 + measure('AIPOWER Finance', 'SB', 28) + 120, y: 958, str: 'Chuyên gia CFO', size: 22, fill: P.brandBg, color: C.brand, at: 112, tf: { opacity: fadeAt(220, 8) } }));
+  // hand-off to S12: only the frame, slide, expert tile and avatar survive the shrink into the grid's centre cell
+  const KEEP = new Set(['S11_bg', 'S11_slide', 'S11_ex', 'S11_av']);
+  for (const l of S.layers) {
+    if (l.parent !== 'S11_P' || KEEP.has(l.id)) continue;
+    const o = l.tf.opacity;
+    l.tf.opacity = Array.isArray(o) && o.length && o[0].t != null
+      ? (o[o.length - 1].t < 214 ? keys([...o.map((k, i) => (i === o.length - 1 ? { ...k, e: 'HOLD' } : k)), K(214, o[o.length - 1].v, 'FAST_EXIT_80_20'), K(222, 0)]) : o)
+      : fadeAt(214, 8);
+  }
   return S;
 }
 
-// ───────────────────────── S12 Governance model (zoom-out) ─────────────────────────
+// ───────────────────────── S12 System (C: dashed grid of screens; A: cards land) ─────────────────────────
+const CELLS = [
+  ['Sổ cái', 'icon_docs', 'Bút toán tháng 08', '1.284'], ['Hóa đơn đầu vào', 'icon_invoice', 'Đã đối chiếu', '342'], ['Hóa đơn đầu ra', 'icon_invoice', 'Đã phát hành', '518'], ['Ngân hàng', 'icon_coin', 'Số dư cuối kỳ', '2,4 tỷ'], ['Hợp đồng', 'icon_contract', 'Đang hiệu lực', '36'],
+  ['Bảng lương', 'icon_calculator', 'Kỳ 08/2025', '48 NV'], ['Chứng từ', 'icon_folder', 'Đã lưu trữ', '1.920'], null, ['Báo cáo thuế', 'icon_chart', 'Quý III/2025', 'Đã nộp'], ['Công nợ', 'icon_coin', 'Phải thu', '860 tr'],
+  ['Tài sản', 'icon_lock', 'Khấu hao', '24 TS'], ['Dòng tiền', 'icon_chart', 'Tháng 08', '+320 tr'], ['BHXH', 'icon_shield', 'Đã đóng', '48 NV'], ['Lịch thuế', 'icon_calendar', 'Hạn nộp', '20/10'], ['Kiểm soát', 'icon_target', 'Rủi ro mở', '3'],
+];
 export function S12() {
-  const S = scene('S12', 'S12 Model – minh bạch, tuân thủ, kiểm soát', 210, 'light');
+  const S = scene('S12', 'S12 Hệ thống kế toán – thuế minh bạch', 210);
   S.mark(0, 'VO: AIPOWER Finance đồng hành xây dựng hệ thống kế toán – thuế minh bạch, chủ động tuân thủ và kiểm soát rủi ro ngay từ hoạt động thường ngày.');
-  const BEAT = [70, 108, 144];
-  S.sfx = [[0, 'whoosh_a', -10], [BEAT[0], 'pop_a', -9], [BEAT[1], 'pop_b', -9], [BEAT[2], 'pop_c', -9], [186, 'impact_soft', -12]];
-  const HX = 960, HY = 800;
-  const Wd = S.add(nul('S12_WORLD', 'GRP – model (camera zoom-out)', [HX, HY], { position: keys(tw([960, 540], [HX, HY], 0, 40, 'M3_DECEL')), scale: keys(tw(210, 100, 0, 40, 'M3_DECEL')) }));
-  // links: node row + three branches into the hub (drawn after the third beat)
-  const items = [pathItem({ pts: [[-520, -470], [520, -470]], stroke: C.brand400, strokeW: 3, cap: 'round', trim: drawOn(150, 24) })];
-  const ends = [[-70, -64], [0, -96], [70, -64]];
-  [-520, 0, 520].forEach((x, i) => {
-    const a = [x, -196], b = ends[i], at = 160 + i * 3;
-    items.push(pathItem({ pts: [a, b], outT: [[0, 120], [0, 0]], inT: [[0, 0], [x === 0 ? 0 : -Math.sign(x) * -160, x === 0 ? -40 : -30]], stroke: C.brand400, strokeW: 3, cap: 'round', trim: drawOn(at, 22) }));
-    items.push(ellItem({ pos: a, size: keys(tw([0, 0], [14, 14], at, 8)), fill: C.white, stroke: C.brand400, strokeW: 3 }));
+  S.sfx = [[2, 'whoosh_b', -12], [10, 'pop_c', -14], [44, 'click_a', -11], [84, 'impact_soft', -8], [120, 'impact_soft', -8], [152, 'impact_soft', -8], [160, 'click_b', -13]];
+  const G = S.add(nul('S12_GRID', 'GRP – grid of daily work', [0, 0], { position: keys(tw([0, 0], [-70, -36], 0, 210, 'SINE')) }));
+  // dashed cell boundaries with a slight barrel bow (research C)
+  const bow = 26, lines = [];
+  for (const x of [-540, 60, 660, 1260, 1860, 2460]) { const b = Math.sign(x - 960) * bow * 4 / 3; lines.push(pathItem({ pts: [[x, -120], [x, 1200]], outT: [[b, 440], [0, 0]], inT: [[0, 0], [b, -440]], stroke: '#C9D1DF', strokeW: 2, dash: [10, 12] })); }
+  for (const y of [0, 360, 720, 1080]) { const b = Math.sign(y - 540) * bow * 4 / 3; lines.push(pathItem({ pts: [[-560, y], [2480, y]], outT: [[1010, b], [0, 0]], inT: [[0, 0], [-1010, b]], stroke: '#C9D1DF', strokeW: 2, dash: [10, 12] })); }
+  S.add(shape({ id: 'S12_lines', name: 'SHP – dashed cell lines', parent: G.id, items: lines, tf: { opacity: keys(tw(0, 100, 0, 16)) } }));
+  const rr = rng(1201); // VAR-S12-BARS: seeded mini-chart heights
+  CELLS.forEach((c, k) => {
+    const i = (k % 5) - 2, j = Math.floor(k / 5) - 1, x = 960 + i * 600, y = 540 + j * 360, ring_ = Math.max(Math.abs(i), Math.abs(j));
+    const at = ring_ === 0 ? 0 : (ring_ === 1 ? 4 : 14) + Math.round(rr() * 6);
+    const CG = S.add(nul(`S12_c${k}`, `GRP – cell ${c ? c[0] : 'buổi trình bày'}`, [x, y], ring_ ? { scale: keys(tw(90, 100, at, 14)), opacity: keys([K(0, 0, 'HOLD'), K(at, 0, 'EXPO_OUT'), K(at + 6, 100)]) } : {}, { parent: G.id }));
+    S.add(card({ id: `S12_c${k}_bg`, name: 'SHP – cell card', parent: CG.id, w: 520, h: 294, r: 16, shadow: { opacity: 0.1, dist: 10, soft: 30 } }));
+    if (!c) { // continuity: the S11 player, shrunk into the centre cell
+      S.add(rect({ id: 'S12_mini_sl', name: 'SHP – mini slide', parent: CG.id, size: [344, 227], radius: 12, fill: P.panel, tf: { position: [-71, 0] } }));
+      S.add(rect({ id: 'S12_mini_ex', name: 'SHP – mini expert tile', parent: CG.id, size: [126, 227], radius: 12, fill: P.brandBg, tf: { position: [185, 0] } }));
+      S.add(circle({ id: 'S12_mini_av', name: 'SHP – mini avatar', parent: CG.id, d: 63, fill: C.brand, tf: { position: [185, -40] } }));
+      return;
+    }
+    S.add(icon({ id: `S12_c${k}_i`, name: `ICON – ${c[0]}`, parent: CG.id, asset: c[1], w: 72, tf: { position: [-196, -78] } }));
+    S.add(text({ id: `S12_c${k}_t`, name: `TXT – ${c[0]}`, parent: CG.id, str: c[0], font: 'B', size: 32, color: C.ink, tf: { position: [-146, -66] } }));
+    S.add(text({ id: `S12_c${k}_l`, name: `TXT – ${c[2]} (placeholder)`, parent: CG.id, str: c[2], font: 'M', size: 22, color: P.sub, tf: { position: [-220, 20] } }));
+    S.add(text({ id: `S12_c${k}_v`, name: `TXT – ${c[3]} (placeholder)`, parent: CG.id, str: c[3], font: 'B', size: 40, color: C.ink, tracking: -10, tf: { position: [-220, 76] } }));
+    S.add(shape({ id: `S12_c${k}_ch`, name: 'SHP – mini chart (placeholder)', parent: CG.id, items: [0, 1, 2, 3].map((b) => { const h = 30 + Math.round(rr() * 70); return rectItem({ pos: [110 + b * 34, 96 - h / 2], size: [22, h], radius: 6, fill: b === 3 ? C.brand : '#C9D4F5' }); }) }));
   });
-  S.add(shape({ id: 'S12_LINKS', name: 'SHP – governance links', parent: Wd.id, items }));
-  // hub with the logo mark
-  S.add(circle({ id: 'S12_hub_glow', name: 'SHP – hub ring (emissive)', parent: Wd.id, d: 214, fill: null, stroke: C.brand400, strokeW: 4, fx: { glow: glow(12, 1.4) }, tf: { opacity: keys([K(0, 0, 'HOLD'), K(184, 0, 'SINE'), K(194, 100, 'SINE'), K(210, 60)]) } }));
-  S.add(circle({ id: 'S12_hub', name: 'SHP – hub disc', parent: Wd.id, d: 196, fill: C.white, stroke: C.line, strokeW: 2, fx: { shadow: { color: C.ink, opacity: 0.14, dist: 14, soft: 40, dir: 180 } } }));
-  for (const l of logo({ id: 'S12_LOGO', x: 0, y: 0, h: 74, variant: 'mark', anim: 'none', parent: Wd.id, page: C.white })) S.add(l);
-  S.add(title({ id: 'S12_HUBCAP', name: 'TXT – HỆ THỐNG KẾ TOÁN – THUẾ', str: 'HỆ THỐNG KẾ TOÁN – THUẾ', font: 'B', size: 24, color: C.ink2, align: 'center', tracking: 120, at: 170, seed: 125, parent: Wd.id, tf: { position: [0, 156] } }));
-  const IC = ['icon_docs', 'icon_shield', 'icon_target'];
-  const LB = ['MINH BẠCH KẾ TOÁN – THUẾ', 'CHỦ ĐỘNG TUÂN THỦ', 'KIỂM SOÁT RỦI RO'];
-  [-520, 0, 520].forEach((x, i) => {
-    const at = BEAT[i];
-    S.add(circle({ id: `S12_O${i + 1}`, name: 'SHP – pillar slot (dashed)', parent: Wd.id, d: 204, fill: null, stroke: '#B9C4DD', strokeW: 2, tf: { position: [x, -470] } }));
-    S.layers[S.layers.length - 1].items[0].dash = [6, 8];
-    const G = S.add(nul(`S12_N${i + 1}`, `GRP – pillar ${i + 1}`, [x, -470], { scale: keys(popScale(at, 114, 14)) }, { parent: Wd.id }));
-    S.add(circle({ id: `S12_N${i + 1}_d`, name: 'SHP – pillar disc', parent: G.id, d: 176, fill: C.white, fx: { shadow: { color: C.ink, opacity: 0.13, dist: 14, soft: 38, dir: 180 } } }));
-    S.add(icon({ id: `S12_N${i + 1}_ico`, name: `ICON – ${IC[i]}`, asset: IC[i], w: 116, parent: G.id }));
-    const t = S.add(title({ id: `S12_L${i + 1}`, name: `TXT – ${LB[i]}`, str: LB[i], font: 'XB', size: 32, color: C.ink, align: 'center', tracking: -5, at: at + 5, seed: 121 + i, parent: Wd.id, tf: { position: [x, -318] } }));
-    accent(t, 0, 1, C.brand);
+  // dim the grid, then the system's three qualities land on it (research A card landing)
+  S.add(rect({ id: 'S12_dim', name: 'SHP – light veil', size: [1920, 1080], fill: '#F5F7FB', tf: { position: [960, 540], opacity: keys(tw(0, 86, 22, 16, 'SINE')) } })); // veil lands before any text sits on the grid
+  const ey = S.add(text({ id: 'S12_ey', name: 'TXT – AIPOWER Finance đồng hành', str: 'AIPOWER Finance đồng hành xây dựng', font: 'M', size: 34, color: P.sub, align: 'center', tf: { position: [960, 196] } }));
+  reveal(ey, { unit: 'word', at: 36, gap: 4, y: 12, blur: 8, dur: 12 });
+  add(S, wordLine({ id: 'S12_h', y: 284, size: 72, font: 'B', words: words('hệ thống kế toán – thuế', 50, 5) }));
+  [['Minh bạch kế toán – thuế', 'icon_chart', P.brandBg, 84], ['Chủ động tuân thủ', 'icon_shield', P.mint, 120], ['Kiểm soát rủi ro', 'icon_target', P.orangeBg, 152]].forEach(([s, ico, tint, at], i) => {
+    const y = 438 + i * 138;
+    const V = S.add(nul(`S12_v${i}`, `GRP – value ${s}`, [960, y], cardTf(at, [960, y], { s0: 60, dy: 180, dx: -20, rot: -4 }), { mb: true }));
+    S.add(card({ id: `S12_v${i}_bg`, name: 'SHP – value pill', parent: V.id, w: 880, h: 116, r: 58, shadow: { opacity: 0.16, dist: 16, soft: 44 } }));
+    S.add(circle({ id: `S12_v${i}_d`, name: 'SHP – icon disc', parent: V.id, d: 84, fill: tint, tf: { position: [-380, 0] } }));
+    S.add(icon({ id: `S12_v${i}_i`, name: `ICON – ${s}`, parent: V.id, asset: ico, w: 60, tf: { position: [-380, 0] } }));
+    S.add(text({ id: `S12_v${i}_t`, name: `TXT – ${s}`, parent: V.id, str: s, font: 'B', size: 46, color: C.ink, tracking: -10, tf: { position: [-312, 16] } }));
   });
+  add(S, wordLine({ id: 'S12_f', y: 892, size: 36, font: 'M', color: P.sub, tracking: 0, enter: { x: 40, blur: 12, dur: 12 }, words: words('Ngay từ hoạt động thường ngày', 156, 3) }));
   return S;
 }
 
-// ───────────────────────── S13 CTA (navy) ─────────────────────────
+// ───────────────────────── S13 CTA (A: timer card lands, morphs into a pill; A: mark → lockup) ─────────────────────────
 export function S13() {
-  const S = scene('S13', 'S13 CTA – tư vấn sơ bộ miễn phí 30 phút', 150, 'light');
+  const S = scene('S13', 'S13 CTA – Tư vấn sơ bộ miễn phí 30 phút', 150);
   S.mark(0, 'VO: Đăng ký tư vấn sơ bộ miễn phí ba mươi phút cùng AIPOWER Finance để tìm hiểu giải pháp phù hợp với doanh nghiệp.');
-  S.sfx = [[6, 'impact_soft', -9], [30, 'whoosh_b', -12], [52, 'pop_c', -11], [70, 'click_b', -13]];
-  for (const l of logo({ id: 'S13_LOGO', x: 960, y: 330, h: 128, variant: 'main', theme: 'light', at: 6, anim: 'fade', tf: { scale: keys(tw(96, 100, 6, 40, 'SINE')) } })) S.add(l);
-  const CTA = 'ĐĂNG KÝ TƯ VẤN SƠ BỘ MIỄN PHÍ 30 PHÚT', PW = Math.round(measure(CTA, 'XB', 50, -5) + 150), PH = 140;
-  const CT = S.add(nul('S13_CTA', 'GRP – CTA button', [960, 650], { position: keys(tw([960, 790], [960, 650], 30, 20, 'IOS')), opacity: keys(tw(0, 100, 30, 8)) }));
-  S.add(rect({ id: 'S13_btn', name: 'SHP – CTA pill', parent: CT.id, size: [PW, PH], radius: PH / 2, fill: C.brand, stroke: C.orange, strokeW: 3, fx: { shadow: { color: C.brand, opacity: 0.28, dist: 18, soft: 50, dir: 180 } } }));
-  const pulse = (a) => [K(a, 0, 'SINE'), K(a + 8, 100, 'SINE'), K(a + 18, 0, 'HOLD')];
-  S.add(shape({ id: 'S13_btn_glow', name: 'SHP – CTA border glow (×2)', parent: CT.id, fx: { glow: glow(12, 1.6) }, items: [rectItem({ size: [PW, PH], radius: PH / 2, fill: null, stroke: C.orange, strokeW: 6 })],
-    tf: { opacity: keys([K(0, 0, 'HOLD'), ...pulse(70), ...pulse(96)]) } }));
-  const t = S.add(text({ id: 'S13_CTA_T', name: 'TXT – ' + CTA, str: CTA, font: 'XB', size: 50, color: C.white, align: 'center', tracking: -5, parent: CT.id, tf: { position: [0, 18] } }));
-  reveal(t, { unit: 'word', at: 38, seed: 131, y: 16, blur: 10, dur: 12 }); accent(t, 8, 9, C.orange);
-  // VO payoff line under the button: the reason to book, in the script's words
-  const why = S.add(text({ id: 'S13_WHY', name: 'TXT – Tìm hiểu giải pháp phù hợp với doanh nghiệp', str: 'Tìm hiểu giải pháp phù hợp với doanh nghiệp', font: 'M', size: 34, color: C.ink2, align: 'center', tf: { position: [960, 812] } }));
-  reveal(why, { unit: 'word', at: 60, gap: 2, y: 14, blur: 8, dur: 12 });
-  const CX1 = 960 + PW / 2 - 20;
-  // calendar badge: pops, then two decaying bounces (decorative; settles before the static end)
-  S.add(icon({ id: 'S13_cal', name: 'ICON – calendar', asset: 'icon_calendar', w: 140, tf: {
-    position: keys([K(52, [CX1, 566], 'HOLD'), K(62, [CX1, 566], 'SINE'), K(72, [CX1, 548], 'SINE'), K(82, [CX1, 566], 'SINE'), K(90, [CX1, 557], 'SINE'), K(98, [CX1, 566])]),
-    scale: keys(popScale(52, 118, 14)), rotation: keys(tw(-12, 0, 52, 16)) } }));
+  S.sfx = [[0, 'whoosh_b', -10], [6, 'impact_soft', -8], [10, 'riser_short', -18], [46, 'swoosh', -10], [62, 'click_a', -8], [68, 'boom_logo', -9], [122, 'pop_c', -12]];
+  S.add(bloom('S13_bloom', [960, 640], [1500, 700], '#DCE5FF', { tf: { opacity: keys(tw(0, 100, 0, 40, 'SINE')) } }));
+  const CN = S.add(nul('S13_CARD', 'GRP – timer card → CTA', [960, 620], cardTf(0, [960, 620]), { mb: true }));
+  S.add(card({ id: 'S13_bg', name: 'SHP – timer card → CTA pill', parent: CN.id, r: 66, fill: keys([K(48, C.white, 'PRO75'), K(60, C.brand)]),
+    size: keys([K(0, [780, 300], 'HOLD'), K(46, [780, 300], 'PRO75'), K(64, [1280, 136])]), shadow: { opacity: 0.18, dist: 20, soft: 56 } }));
+  const RG = S.add(nul('S13_RING', 'GRP – ring timer', [-230, 0], { position: keys([K(46, [-230, 0], 'PRO75'), K(64, [-560, 0])]), scale: keys([K(46, 100, 'PRO75'), K(64, 42)]) }, { parent: CN.id }));
+  S.add(ring({ id: 'S13_ring', parent: RG.id, r: 96, w: 16, at: 8, dur: 34, track: P.line }));
+  S.layers[S.layers.length - 1].items[0].stroke = keys([K(48, P.line, 'PRO75'), K(60, '#5A72C8')]);
+  S.layers[S.layers.length - 1].items[1].stroke = keys([K(48, C.brand, 'PRO75'), K(60, C.white)]);
+  const n30 = S.add(text({ id: 'S13_30', name: 'TXT – 30', parent: RG.id, str: '30', font: 'B', size: 72, color: C.ink, align: 'center', tracking: -20, tf: { position: [0, 18], opacity: fadeAt(44, 6) } }));
+  reveal(n30, { unit: 'char', at: 10, gap: 3, y: 20, blur: 10, dur: 12 });
+  const ph = S.add(text({ id: 'S13_ph', name: 'TXT – phút', parent: RG.id, str: 'phút', font: 'M', size: 24, color: P.sub, align: 'center', tf: { position: [0, 54], opacity: fadeAt(44, 6) } }));
+  reveal(ph, { unit: 'line', at: 16, y: 10, blur: 6, dur: 10 });
+  const a = S.add(text({ id: 'S13_tv', name: 'TXT – Tư vấn sơ bộ', parent: CN.id, str: 'Tư vấn sơ bộ', font: 'B', size: 50, color: C.ink, tracking: -10, tf: { position: [-80, -6] } }));
+  reveal(a, { unit: 'word', at: 14, gap: 5, x: 50, blur: 14, dur: 14 }); exitText(a, { at: 44, dur: 8, y: -24, blur: 10 });
+  add(S, pill({ id: 'S13_free', parent: CN.id, x: -80 + 92, y: 60, str: 'Miễn phí', size: 26, fill: P.mint, color: P.mintInk, at: 26, tf: { opacity: fadeAt(44, 6) } }));
+  const cta = S.add(text({ id: 'S13_cta', name: 'TXT – Đăng ký tư vấn sơ bộ miễn phí 30 phút', parent: CN.id, str: 'Đăng ký tư vấn sơ bộ miễn phí 30 phút', font: 'B', size: 44, color: C.white, align: 'center', tracking: -5, tf: { position: [50, 16] } }));
+  reveal(cta, { unit: 'line', at: 58, y: 24, blur: 12, dur: 12 });
+  accent(cta, 8, 9, '#FFC88F');
+  S.add(shape({ id: 'S13_pulse', name: 'SHP – CTA pulse ring', parent: CN.id, items: [pathItem({ ...rrectPath(1300, 156, 78), stroke: '#8FA3E8', strokeW: 4 })],
+    tf: { scale: keys([K(118, 100, 'EXPO_OUT'), K(138, 108)]), opacity: keys([K(0, 0, 'HOLD'), K(118, 70, 'EXPO_OUT'), K(138, 0)]) } }));
+  add(S, logo({ id: 'S13_LOGO', x: 960, y: 360, h: 84, at: 68, slide: true, trace: true })); // recipe 2: Trim Paths trace, the fill is the untouched logo
+  add(S, wordLine({ id: 'S13_sub', y: 806, size: 38, font: 'M', color: P.sub, tracking: 0, enter: { x: 40, blur: 12, dur: 12 }, words: words('Tìm hiểu giải pháp phù hợp với doanh nghiệp', 86, 3) }));
   return S;
 }

@@ -6,10 +6,11 @@ import assert from 'node:assert';
 
 const SPATIAL = new Set(['ADBE Position', 'ADBE Anchor Point', 'ADBE Vector Rect Position', 'ADBE Vector Ellipse Position']);
 const PVT = { NO_VALUE: 0, ThreeD_SPATIAL: 1, ThreeD: 2, TwoD_SPATIAL: 3, TwoD: 4, OneD: 5, COLOR: 6, CUSTOM_VALUE: 7, MARKER: 8, LAYER_INDEX: 9, MASK_INDEX: 10, SHAPE: 11, TEXT_DOCUMENT: 12 };
+const ALL = [];
 const stats = { layers: 0, keys: 0, exprs: [], eases: 0, comps: 0, imports: 0, parents: 0 };
 
 class Prop {
-  constructor(mn, parent) { this.matchName = mn; this.name = mn; this.parentProperty = parent; this.kids = []; this.keys = []; this.value = undefined; this._expr = ''; this.dim3 = false; }
+  constructor(mn, parent) { this.matchName = mn; this.name = mn; this.parentProperty = parent; this.kids = []; this.keys = []; this.value = undefined; this._expr = ''; this.dim3 = false; ALL.push(this); }
   get propertyIndex() { return this.parentProperty.kids.indexOf(this) + 1; }
   get propertyValueType() {
     if (/Color|Ramp-000[24]|Drop Shadow-0001/.test(this.matchName)) return PVT.COLOR;
@@ -38,7 +39,7 @@ class Prop {
   setValueAtTime(t, v) { this.check(v); this.keys.push({ t, v }); this.keys.sort((a, b) => a.t - b.t); stats.keys++; }
   keyInTemporalEase() { const v = this.keys[0].v; const t = this.propertyValueType; return new Array(t === PVT.COLOR || this.isSpatial || !Array.isArray(v) ? 1 : v.length).fill(0); }
   setInterpolationTypeAtKey(k) { assert(k >= 1 && k <= this.keys.length); }
-  setTemporalContinuousAtKey() {} setTemporalAutoBezierAtKey() {} setSpatialContinuousAtKey() {} setSpatialAutoBezierAtKey() {}
+  setTemporalContinuousAtKey(k, b) { if (b) stats.continuous = (stats.continuous || 0) + 1; } setTemporalAutoBezierAtKey() {} setSpatialContinuousAtKey() {} setSpatialAutoBezierAtKey() {}
   setSpatialTangentsAtKey(k, a, b) { assert(a.length === (this.dim3 ? 3 : 2), 'tangent dims ' + this.matchName); }
   setTemporalEaseAtKey(k, i, o) {
     assert(k >= 1 && k <= this.keys.length, 'key index');
@@ -95,4 +96,10 @@ const f = (t, i) => vm.runInNewContext(rev, { time: t, textIndex: i, thisComp: {
 const S0 = +rev.match(/var S=\[(\d+)/)[1], dur = +rev.match(/S\[i\]\)\/(\d+);/)[1];
 assert.equal(f((S0 - 1) / 30, 1), 100); assert.equal(f((S0 + dur) / 30, 1), 0);
 assert(f((S0 + dur / 2) / 30, 1) < 20, 'EXPO_OUT should be past 80 % at mid-time');
+// curriculum features must be present in the build, not just compile
+const n = (mn, pred = () => true) => ALL.filter((p) => p.matchName === mn && pred(p)).length;
+const sep = n('ADBE Position_0', (p) => p.keys.length > 1), rangeSel = n('ADBE Text Selector'), amt = n('ADBE Text Selector Max Amount', (p) => p.keys.length > 0);
+const pal = stats.exprs.filter((s) => s.startsWith('comp("CTRL_Palette")')).length;
+console.log(`curriculum: separated-axis moves ${sep} · range selectors ${rangeSel} (keyed amount ${amt}) · continuous momentum keys ${stats.continuous || 0} · palette links ${pal}`);
+assert(sep > 10 && rangeSel > 50 && amt > 50 && stats.continuous > 0 && pal > 100, 'curriculum features missing from the build');
 console.log('mock AE: PASS');

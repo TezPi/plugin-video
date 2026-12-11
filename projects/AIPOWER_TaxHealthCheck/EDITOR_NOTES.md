@@ -1,67 +1,69 @@
-# Editor's notes: AIPOWER Finance, Rà soát sức khỏe thuế (75 s)
+# Editor's notes: AIPOWER Finance, Rà soát sức khỏe thuế (75 s), v2
 
-**Pre-flight:** piece = B2B finance explainer, VO-led · viewer/surface = owners, chief accountants and finance leads of Vietnamese SMEs, 16:9 (web, social, pitch screen), sound on · locked = script copy (VO and on-screen text), AIPOWER Finance logo lockup, CTA "30 phút" · scope = build, then three revisions (bright concept, placeholder data, layout density) · voice anchor = the user's three reference videos plus the AIPOWER brand · density = new build → **mixed pass**.
+**Pre-flight:**
+- **Piece:** B2B finance explainer, VO-led.
+- **Viewer and surface:** owners, chief accountants and finance leads of Vietnamese SMEs; 16:9 for web, social and pitch screens; sound on.
+- **Locked:** VO wording and on-screen copy from the script, the AIPOWER Finance logo lockup, the "30 phút" CTA.
+- **Scope:** v2 rebuild. The script's visual and motion columns are ignored; the motion comes from the three references only. Your AE curriculum is applied as binding craft rules.
+- **Voice anchor:** references A, B and C, read in full.
+- **Pass:** mixed.
 
 **The idea:** a complete tax filing is not the same as being safe; AIPOWER Finance checks the five risk groups and hands back a clear plan.
-**Feeling beats:** S01 "≠ HẾT RỦI RO THUẾ" (doubt) · S09 the traffic-light report (relief: the risk has a name and a colour).
+
+**Feeling beats:**
+- S01 "≠ hết rủi ro thuế" (doubt).
+- S09 the level card fanning into Xanh · Vàng · Đỏ (relief: the risk has a name and a colour).
 
 ## Structure
 
-| Scene | Frames | Beat | Join out |
-|---|---|---|---|
-| S01 | 0–90 | Hook: tax form, push into the warning badge | cut |
-| S02 | 90–240 | Three failure points on real-looking records | sweep |
-| S03 | 240–480 | Service named, three outcomes, 5-group dashboard | cut |
-| S04–S08 | 480–1260 | Groups 01–05, each a header, a tracker and one mockup | swipe (01→02), cuts, flash (04→05) |
-| S09 | 1260–1470 | 5-criteria report, three levels: 2 safe, 2 to watch, 1 high | cut (report → plan) |
-| S10 | 1470–1650 | Prioritised actions and suggested time | cut |
-| S11 | 1650–1890 | Session with the AIPOWER expert | cut |
-| S12 | 1890–2100 | System promise: three pillars around a hub | iris |
-| S13 | 2100–2250 | Logo, CTA, subline, held to the last frame | — |
+| Scene | Frames | Beat | Verb (curriculum §1) | Join out |
+|---|---|---|---|---|
+| S01 | 0–90 | Filed → "≠ hết rủi ro thuế" | transform → emphasize | cut |
+| S02 | 90–240 | Three failure points typed into fields | guide → emphasize | 3D tilt-away |
+| S03 | 240–480 | App tile → health widget, logo, three outcomes | appear → transform → group | light flash |
+| S04 | 480–680 | 3D stack of five groups → push into 01 | group → transform → compare | card toss |
+| S05–S07 | 680–1110 | Groups 02–04, one card grammar | transform · compare · group | card toss |
+| S08 | 1110–1260 | Group 05 gauge: the needle sweeps into "Cao" | grow → emphasize | light streak |
+| S09 | 1260–1470 | Cards gather into the report, levels fan out | group → compare | cut |
+| S10 | 1470–1650 | Timed actions re-sort by priority | transform → emphasize | match cut (pill) |
+| S11 | 1650–1890 | Pill → presentation frame with the expert | transform | match cut (frame → grid cell) |
+| S12 | 1890–2100 | A grid of daily work, three qualities land | group → emphasize | light flash |
+| S13 | 2100–2250 | Ring "30 phút" → CTA pill, logo traced | transform → appear | hold to end |
 
-Motion tokens, per-layer timing and geometry: `motion_plan.json` (generated from `timeline/timeline.json`). Reference research: `research/motion-research.md`.
+Research: `research/motion-research.md`. Curriculum application with evidence: `research/curriculum-application.md`. Per-layer plan: `motion_plan.json`.
 
-## Tells caught
+## Tells caught (v2)
 
-- **Tier 1**
-  - ME-08 leftovers: blank skeleton bars in the S02 cards (user note 3) → every card now holds labelled example data.
-  - ME-03: avoided from the start; no plain fade-ups. Entrances are by word, character or line, with offsets per role.
-  - ME-04: stagger is seeded at 2–4 f, never one fixed interval.
-  - ME-14: the SFX were pruned to hits with weight; 61 clips, the bed included.
-- **Tier 2**
-  - ME-10: wide empty areas (user note 4) → bigger mockups, a two-column grid, the section tracker, footers and pills.
-  - ME-16: each section has its own mockup: form pair, invoice fan, expense table, profile card, risk board.
-- **Concept:** the dark direction was replaced with a bright one (user note 2).
+- **ME-08 (Tier 1):** script-literal visuals, the user's note → every scene rebuilt from a reference mechanism.
+- **ME-04 (Tier 1):** fast word lines overlapped while re-centring → they now land in place, and only slow lines re-centre.
+- **ME-03 (Tier 1):** S03 labels moved like the headline → the labels now rise on 20/80.
+- **ME-14 (Tier 2):** 121 one-shot SFX → 92, kept on hits with weight.
+- **ME-10 (Tier 2):** reading holds too short (S01 0.4 s, S02 never settled) → retimed against the curriculum's "holds before curves".
 
 ## Kept on purpose
 
 | Lint / tell | Where | Reason |
 |---|---|---|
-| W-EXIT-STAGGER | S01, S02 | The two title lines leave 2 f apart, top line first. It reads as one exit and keeps the reading direction. |
-| W-ME03 | S09 copy column | The column is one spoken sentence, so it gets one grammar. The variation sits on the left, where the level fills and colour lights move. |
-| W-ME03 | S12 three pillars | A parallel list, so the same mechanism is used on purpose. |
-| Header numeral over title | S04–S08 | Stacked tighter than its own leading. The numeral has no descenders, and the title's highest diacritic sits 35 px below the numeral baseline. |
-| Centred, symmetric end card (ME-11) | S13 | CTA convention. The logo, pill and subline read top to bottom in about 1 s. |
-| Shared header grammar for five sections | S04–S08 | A series: the viewer learns the layout once, then reads only the new content. |
+| W-EXIT-STAGGER | S10, S11 | Title and caption **swaps** (research A phrase swap), not staggered exits |
+| Scale floor < 90 % on card and hero entrances | S01, S04–S08, S09, S12, S13 | Measured on reference A (cards land from ~50 %, the hero grows from ~40 %). Kept as a reference difference (motion-transfer ruling). |
+| Centred, symmetric end card | S13 | CTA convention |
+| Shared card grammar | S04–S08 | A series: learn once, then read the new content |
+| Sentence case instead of the script's all-caps | all | The references' typography. The words are unchanged. |
 
 ## Flagged, not fixed (client decisions)
 
-- **All figures are example data.** Revenue, VAT, tax codes, "Công ty TNHH ABC" and "Nguyễn Văn A" are placeholders. The AE layers are named `… (placeholder)`. Replace them with approved figures, or keep them as clearly fictional.
-- **The script's navy CTA background** was overridden by the bright concept. S13 uses a brand-blue pill on a light background.
-- **No VO file yet.** Scene lengths follow the 13 script rows (3.0 s to 8.0 s each). Once the VO is recorded, retime the scenes in `timeline/build.mjs` `PLAN` and regenerate.
-- **The repository's `mockiup/` and `button 3d/` stock** (hand-held devices, a memoji avatar named "Mathew Gore") were not used: they are generic third-party stock with foreign names (ME-08).
-
-## Self-audit (stills and final)
-
-- *What still looks template-made?* Data rows inside a card share one row step. That is acceptable for forms and tables, and the rows reveal by line with a seeded offset. The tracker repeats across five scenes, but that is its job.
-- *Fidelity:* no claim, number or feature was added beyond the script. The example data is labelled as example data in `motion_plan.json` claims.
-- *Survivors re-scanned:* ME-02 (S12 and S09 share one curve by design, see above), ME-03 (none), ME-04 (none), ME-07 (the end card adds the CTA and subline rather than restating the headline), ME-14 (bed plus about 3 hits per scene on average).
+- **All figures are example data.** The AE layers are named `… (placeholder)`; "Công ty TNHH ABC" is the visible marker.
+- **No VO file yet.** Timing follows the 13 script rows. When the VO arrives:
+  - retime `PLAN` in `timeline/build.mjs`;
+  - drive the S11 voice bars from the VO (recipe 7);
+  - mix to −14 LUFS.
+- **Range Selector matchNames** (`ADBE Text Selector`, `… Range Advanced`, `… Selector Max Amount`, `… Index Start/End`) are standard but were not verified on your AE build. If one differs, the script falls back to an Expression Selector for that animator and names it in the end alert.
 
 ## Real state
 
 | Item | State |
 |---|---|
-| Remotion preview | `preview_rendered`: `preview/AIPOWER_TaxHealth_preview.mp4`, 1920×1080, 30 fps, 2250 f, h264 + aac |
-| AE build script | Generated, `es3_lint` exit 0, mock-AE build 0 warnings. **Not yet run inside After Effects** (no AE in the cloud session). |
-| Foundation gates | `foundation_mix_lint.py --phase edit` exit 0, `--phase export` exit 0, 4 warnings (kept, above) |
-| Loudness | Preview mix −26.9 LUFS, −5.2 dBFS peak (SFX and bed only). The final −14 LUFS / −2 dBTP mix waits for the VO. |
+| Preview | `preview/AIPOWER_TaxHealth_preview_v2.mp4` (see README for ffprobe). The v1 preview is kept for comparison. |
+| AE script | Regenerated: `es3_lint` exit 0; mock-AE build 0 warnings with the curriculum features asserted. **Not run in After Effects** (no AE bridge from this cloud session). |
+| Foundation gates | `foundation_mix_lint.py` edit and export exit 0, 2 warnings (kept, above) |
+| Glyph test | 267 text layers + your Vietnamese sample in 5 weights, 0 missing |

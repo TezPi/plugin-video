@@ -46,7 +46,7 @@ function addP(group, name) {
 
 // cubic-bezier token -> KeyframeEase pair (Depth & Soul AE-4: explicit speed + influence, never 33 % default)
 function clampInf(x) { return Math.max(0.1, Math.min(100, x)); }
-function easeOf(name) { return D.ease[name]; }
+function easeOf(name) { return isArr(name) ? name : D.ease[name]; } // inline [x1,y1,x2,y2] = momentum segment
 
 function keyed(p, v, conv) {
     var i, k, n, t, dt, a, b, bez, avg, d, sum, inE, outE, dims, spatial, color, zero;
@@ -75,7 +75,7 @@ function keyed(p, v, conv) {
     }
     for (k = 1; k <= n; k++) {
         p.setInterpolationTypeAtKey(k, KeyframeInterpolationType.BEZIER, (k < n && v[k - 1].e === "HOLD") ? KeyframeInterpolationType.HOLD : KeyframeInterpolationType.BEZIER);
-        p.setTemporalContinuousAtKey(k, false);
+        p.setTemporalContinuousAtKey(k, !!v[k - 1].c); // curriculum: momentum through a raised middle key keeps continuous handles
         p.setTemporalAutoBezierAtKey(k, false);
         p.setTemporalEaseAtKey(k, inE[k - 1], outE[k - 1]);
         if (spatial) {
@@ -125,6 +125,30 @@ function animator(layer, nm, unit, expr) {
     mn(sel, "ADBE Text Expressible Amount").expression = expr;
     return idx;
 }
+// Range Selector (native, designer-editable): Amount carries the token; Units Index + Based On Words for word ranges.
+// Returns the animator index, or 0 after removing a half-built animator so the caller can fall back to an Expression Selector.
+function rangeAnimator(layer, nm, unit, cfg) {
+    var an = addP(mn(mn(layer, "ADBE Text Properties"), "ADBE Text Animators"), "ADBE Text Animator");
+    var idx = an.propertyIndex;
+    var sel = function () { return mn(animGroup(layer, idx), "ADBE Text Selectors").property(1); };
+    var adv = function () { return mn(sel(), "ADBE Text Range Advanced"); };
+    try {
+        an.name = nm;
+        addP(mn(animGroup(layer, idx), "ADBE Text Selectors"), "ADBE Text Selector");
+        mn(adv(), "ADBE Text Range Type2").setValue(basedOn(unit));
+        if (cfg.index) {
+            mn(adv(), "ADBE Text Range Units").setValue(2);
+            mn(sel(), "ADBE Text Index Start").setValue(cfg.index[0]);
+            mn(sel(), "ADBE Text Index End").setValue(cfg.index[1]);
+        }
+        keyed(mn(adv(), "ADBE Text Selector Max Amount"), cfg.amount);
+        return idx;
+    } catch (e) {
+        warn(layer.name + " range selector (falls back to expression selector)", e);
+        try { animGroup(layer, idx).remove(); } catch (e2) { warn(layer.name + " remove animator", e2); }
+        return 0;
+    }
+}
 function animSet(layer, idx, match, value) {
     addP(mn(animGroup(layer, idx), "ADBE Text Animator Properties"), match);
     mn(mn(animGroup(layer, idx), "ADBE Text Animator Properties"), match).setValue(value);
@@ -138,7 +162,7 @@ function textLayer(comp, L) {
     var lay = comp.layers.addText(L.str.split("\n").join("\r"));
     var sp = mn(mn(lay, "ADBE Text Properties"), "ADBE Text Document");
     var td = sp.value;
-    var i, idx;
+    var i, idx, a, nm;
     td.resetCharStyle();
     td.font = L.ps;
     td.fontSize = L.size;
@@ -149,12 +173,23 @@ function textLayer(comp, L) {
     td.justification = L.align === "center" ? ParagraphJustification.CENTER_JUSTIFY : (L.align === "right" ? ParagraphJustification.RIGHT_JUSTIFY : ParagraphJustification.LEFT_JUSTIFY);
     try { td.autoLeading = false; td.leading = L.leading; } catch (e1) { warn(L.id + " leading", e1); }
     sp.setValue(td);
-    if (L.reveal) { offsets(lay, animator(lay, "SFT Reveal (" + L.reveal.unit + ")", L.reveal.unit, revealExpr(L.reveal)), L.reveal); }
-    if (L.exit) { offsets(lay, animator(lay, "SFT Exit", "char", exitExpr(L.exit)), L.exit); }
+    if (L.reveal) {
+        idx = L.reveal.n === 1 ? rangeAnimator(lay, "SFT Reveal", L.reveal.unit, { amount: [{ t: L.reveal.starts[0], v: 100, e: L.reveal.e }, { t: L.reveal.starts[0] + L.reveal.dur, v: 0, e: L.reveal.e }] }) : 0;
+        if (!idx) { idx = animator(lay, "SFT Reveal (" + L.reveal.unit + ", seeded stagger)", L.reveal.unit, revealExpr(L.reveal)); }
+        offsets(lay, idx, L.reveal);
+    }
+    if (L.exit) {
+        idx = rangeAnimator(lay, "SFT Exit", "char", { amount: [{ t: L.exit.at, v: 0, e: L.exit.e }, { t: L.exit.at + L.exit.dur, v: 100, e: L.exit.e }] });
+        if (!idx) { idx = animator(lay, "SFT Exit", "char", exitExpr(L.exit)); }
+        offsets(lay, idx, L.exit);
+    }
     if (L.accents) {
         for (i = 0; i < L.accents.length; i++) {
-            idx = animator(lay, "SFT Accent " + (i + 1) + " (words " + L.accents[i].from + "-" + L.accents[i].to + ")", "word", accentExpr(L.accents[i]));
-            animSet(lay, idx, "ADBE Text Fill Color", rgba(L.accents[i].color));
+            a = L.accents[i];
+            nm = "SFT Accent " + (i + 1) + " (words " + a.from + "-" + a.to + ")";
+            idx = rangeAnimator(lay, nm, "word", { index: [a.from, a.to + 1], amount: a.at === undefined ? 100 : [{ t: a.at, v: 0, e: "PRO75" }, { t: a.at + (a.dur || 6), v: 100, e: "PRO75" }] });
+            if (!idx) { idx = animator(lay, nm, "word", accentExpr(a)); }
+            animSet(lay, idx, "ADBE Text Fill Color", rgba(a.color));
         }
     }
     return lay;
@@ -197,6 +232,7 @@ function shapeLayer(comp, L) {
         if (it.stroke && it.strokeW) {
             st = addP(c, "ADBE Vector Graphic - Stroke");
             keyed(mn(st, "ADBE Vector Stroke Color"), it.stroke, rgba);
+            linkPalette(mn(st, "ADBE Vector Stroke Color"), it.stroke);
             keyed(mn(st, "ADBE Vector Stroke Width"), it.strokeW);
             mn(st, "ADBE Vector Stroke Line Cap").setValue(it.cap === "round" ? 2 : 1);
             mn(st, "ADBE Vector Stroke Line Join").setValue(it.join === "round" ? 2 : 1);
@@ -209,6 +245,7 @@ function shapeLayer(comp, L) {
         if (it.fill) {
             f = addP(c, "ADBE Vector Graphic - Fill");
             keyed(mn(f, "ADBE Vector Fill Color"), it.fill, rgba);
+            linkPalette(mn(f, "ADBE Vector Fill Color"), it.fill);
             if (hasVal(it.fillOpacity)) { keyed(mn(f, "ADBE Vector Fill Opacity"), it.fillOpacity); }
         }
     }
@@ -264,6 +301,26 @@ function effects(lay, fx) {
 
 // ---- one IR layer -> one AE layer (parents are linked in a second pass: values stay in parent space)
 function hasVal(v) { return v !== undefined && v !== null; }
+// CTRL_Palette (curriculum recipe 8, creative-thinking s7): one Color Control per colour role; static shape colours that
+// match a role follow it by expression, so a rebrand is one edit. Keyed colours (state changes) keep their keys.
+var PAL = {};
+function buildPalette(folder) {
+    var comp = app.project.items.addComp("CTRL_Palette", 200, 200, 1, 1, FPS);
+    var lay = comp.layers.addNull(1), r, e;
+    comp.parentFolder = folder;
+    lay.name = "CTRL_Palette";
+    for (r in D.meta.palette) {
+        if (D.meta.palette.hasOwnProperty(r)) {
+            e = fxAdd(lay, "ADBE Color Control", r);
+            mn(e, "ADBE Color Control-0001").setValue(rgba(D.meta.palette[r]));
+            if (!PAL[D.meta.palette[r].toUpperCase()]) { PAL[D.meta.palette[r].toUpperCase()] = r; }
+        }
+    }
+}
+function linkPalette(p, v) {
+    var role = typeof v === "string" ? PAL[v.toUpperCase()] : null;
+    if (role) { p.expression = "comp(\"CTRL_Palette\").layer(\"CTRL_Palette\").effect(\"" + role + "\")(1)"; }
+}
 function buildLayer(comp, L) {
     var lay, tf, tg, n;
     if (L.type === "shape") { lay = shapeLayer(comp, L); }
@@ -279,7 +336,15 @@ function buildLayer(comp, L) {
     tf = L.tf;
     tg = mn(lay, "ADBE Transform Group");
     keyed(mn(tg, "ADBE Anchor Point"), tf.anchor, fit(n, 0));
-    keyed(mn(tg, "ADBE Position"), tf.position, fit(n, 0));
+    if (hasVal(tf.px)) { // curriculum: Separate Dimensions -> one Value Graph per axis, axes phase-offset on purpose
+        mn(tg, "ADBE Position").dimensionsSeparated = true;
+        keyed(mn(mn(lay, "ADBE Transform Group"), "ADBE Position_0"), tf.px);
+        keyed(mn(mn(lay, "ADBE Transform Group"), "ADBE Position_1"), tf.py);
+        if (L.threeD) { mn(mn(lay, "ADBE Transform Group"), "ADBE Position_2").setValue(tf.position[2] || 0); }
+    } else {
+        keyed(mn(tg, "ADBE Position"), tf.position, fit(n, 0));
+    }
+    tg = mn(lay, "ADBE Transform Group"); // re-acquire after the dimension switch (graph-editor: reacquire references)
     keyed(mn(tg, "ADBE Scale"), tf.scale, fit(n, 100));
     keyed(mn(tg, "ADBE Rotate Z"), tf.rotation);
     keyed(mn(tg, "ADBE Opacity"), tf.opacity);
@@ -372,6 +437,7 @@ function main() {
     fScenes = proj.items.addFolder("01_Scenes (S01-S13)"); fScenes.parentFolder = top;
     fImg = proj.items.addFolder("02_Assets_Images"); fImg.parentFolder = top;
     fAud = proj.items.addFolder("03_Assets_Audio"); fAud.parentFolder = top;
+    buildPalette(top);
     files = collectFiles();
     for (p in files) {
         if (files.hasOwnProperty(p)) {
