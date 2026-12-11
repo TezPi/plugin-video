@@ -234,12 +234,12 @@ export function S03(ctx) {
   const cy = 280;
   const logoLeft = 960 - (LOGO_W * u) / 2;
   const markX = logoLeft + MARK_CENTER[0] * u;
-  const sh = 28;
-  const mk = logoMark({id: 'mk', x: K([0, 960, 'HOLD'], [sh, 960, 'SYM_SNAPPY_75_75'], [sh + 18, markX]), y: K([0, 500, 'HOLD'], [sh, 500, 'SYM_SNAPPY_75_75'], [sh + 18, cy]), s: K([0, 300, 'HOLD'], [sh, 300, 'SYM_SNAPPY_75_75'], [sh + 18, 100]), u, color: C.brand, ringCore: C.brand, t: 3, from: 300});
+  const sh = 32; // the mark flies to the lockup as its node switches on (overlapping action)
+  const mk = logoMark({id: 'mk', x: K([0, 960, 'HOLD'], [sh, 960, 'SYM_SNAPPY_75_75'], [sh + 18, markX]), y: K([0, 500, 'HOLD'], [sh, 500, 'SYM_SNAPPY_75_75'], [sh + 18, cy]), s: K([0, 300, 'HOLD'], [sh, 300, 'SYM_SNAPPY_75_75'], [sh + 18, 100]), u, color: C.brand, ringCore: C.brand, t: 8}); // the stroke rises as the last light blade leaves
   L.push(...mk.layers);
   L.push(image('LOGO_Wordmark', {id: 'wm', src: 'wordmark_blue.png', w: WORD_BOX.w * u, h: WORD_BOX.h * u, x: logoLeft + (WORD_BOX.x + WORD_BOX.w / 2) * u, y: cy + (WORD_BOX.y + WORD_BOX.h / 2 - MARK_CENTER[1]) * u, mask: {kind: 'slant', cot: SLANT_COT}, rv: K([sh + 12, 0, 'EXPO_OUT'], [sh + 32, 1])}));
   L.push(chars('TXT_Subline', 'Kế toán thuế định kỳ', {id: 'sub', x: 960, y: 430, t: sh + 24, text: {weight: 'SemiBold', size: 46, color: C.brand, align: 'center', track: 30}}));
-  sfx.push({file: 'sfx_sub.wav', t: 6, db: -8}, {file: 'sfx_chime.wav', t: mk.tr + 2, db: -14});
+  sfx.push({file: 'sfx_sub.wav', t: 6, db: -8}, {file: 'sfx_swish_soft.wav', t: 8, db: -18}, {file: 'sfx_chime.wav', t: mk.tr + 2, db: -14});
   const W = [
     {k: 'SoSach', x: 410, head: 'SỔ SÁCH', touch: v(2.25)},
     {k: 'NghiaVu', x: 960, head: 'NGHĨA VỤ THUẾ', touch: v(3.95)},

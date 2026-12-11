@@ -76,6 +76,13 @@ const BZ = 'function bz(x,E){if(x<=0)return 0;if(x>=1)return 1;var cx=3*E[0],bx=
 const esc = (s) => s.replace(/[\u0080-\uffff]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
 const jstr = (s) => '"' + esc(s.replace(/\\/g, '\\\\').replace(/"/g, '\\"')) + '"';
 
+// keyed path -> expression on the Path property: same key table and bezier as the preview, so both match frame
+// for frame (AE's own path keyframes cannot carry a cubic-bezier speed). The static value is the final shape.
+function morphExpr(k) {
+  const K = k.map(([t, d, e]) => [t, verts(d).v, e]);
+  return [BZ, `var K=${JSON.stringify(K)};`, 'var f=time/thisComp.frameDuration,P=K[K.length-1][1];', 'if(f<=K[0][0]){P=K[0][1];}else{for(var i=0;i<K.length-1;i++){if(f>=K[i][0]&&f<K[i+1][0]){var E=K[i][2],p=E==="HOLD"?0:bz((f-K[i][0])/(K[i+1][0]-K[i][0]),E),A=K[i][1],B=K[i+1][1];P=[];for(var j=0;j<A.length;j++){P.push([A[j][0]+(B[j][0]-A[j][0])*p,A[j][1]+(B[j][1]-A[j][1])*p]);}break;}}}', 'createPath(P,[],[],true)'].join('\n');
+}
+
 function counterExpr(c) {
   return [BZ, `var E=${JSON.stringify(c.ease)},A=${c.from},B=${c.to},T0=${c.t0},T1=${c.t1},DEC=${c.dec};`, `var PRE=${jstr(c.prefix)},SUF=${jstr(c.suffix)};`, 'var f=time/thisComp.frameDuration,p=Math.min(1,Math.max(0,(f-T0)/Math.max(1,T1-T0))),v=A+(B-A)*bz(p,E);', 'var n=Math.abs(v).toFixed(DEC).split("."),s=n[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g,".");if(n.length>1)s+=","+n[1];', 'PRE+(v<0?"\\u2212":"")+s+SUF'].join('\n');
 }
@@ -134,7 +141,7 @@ function convert(scene) {
       if (l.trimS !== undefined) o.sh.ts = P(l.trimS);
       if (l.trimE !== undefined) o.sh.te = P(l.trimE);
     } else if (l.type === 'path') {
-      o.sh = {k: 'path', ...verts(l.d), fill: fill(l.fill), stroke: stroke(l.stroke)};
+      o.sh = Array.isArray(l.d) ? {k: 'path', ...verts(l.d[l.d.length - 1][1]), mx: morphExpr(l.d), fill: fill(l.fill), stroke: stroke(l.stroke)} : {k: 'path', ...verts(l.d), fill: fill(l.fill), stroke: stroke(l.stroke)};
       if (l.trimS !== undefined) o.sh.ts = P(l.trimS);
       if (l.trimE !== undefined) o.sh.te = P(l.trimE);
     } else if (l.type === 'grid') {

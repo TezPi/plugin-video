@@ -873,21 +873,21 @@
       ],
       "token": "PRO_STANDARD_75_75",
       "entry": [
-       28,
-       46
+       32,
+       50
       ],
       "hold": [
-       46,
+       50,
        210
       ],
       "keyframes": [
        {
-        "frame": 28,
+        "frame": 32,
         "property": "opacity",
         "value": 0
        },
        {
-        "frame": 46,
+        "frame": 50,
         "property": "opacity",
         "value": 100
        }
@@ -901,10 +901,10 @@
      "role": "brand",
      "z": 12,
      "bbox": [
-      605,
+      604,
       270,
-      889,
-      74
+      891,
+      73
      ],
      "essential": true,
      "meaning": "Wordmark AIPOWER FINANCE",
@@ -917,21 +917,21 @@
       ],
       "token": "EXPO_OUT_PREMIUM",
       "entry": [
-       40,
-       60
+       44,
+       64
       ],
       "hold": [
-       60,
+       64,
        210
       ],
       "keyframes": [
        {
-        "frame": 40,
+        "frame": 44,
         "property": "opacity",
         "value": 0
        },
        {
-        "frame": 60,
+        "frame": 64,
         "property": "opacity",
         "value": 100
        }
@@ -945,9 +945,9 @@
      "role": "content",
      "z": 13,
      "bbox": [
-      711,
+      710,
       382,
-      498,
+      500,
       60
      ],
      "essential": true,
@@ -962,21 +962,21 @@
       ],
       "token": "EXPO_OUT_PREMIUM",
       "entry": [
-       53,
-       84
+       57,
+       88
       ],
       "hold": [
-       84,
+       88,
        210
       ],
       "keyframes": [
        {
-        "frame": 53,
+        "frame": 57,
         "property": "opacity",
         "value": 0
        },
        {
-        "frame": 84,
+        "frame": 88,
         "property": "opacity",
         "value": 100
        }
@@ -1001,9 +1001,9 @@
      "role": "content",
      "z": 14,
      "bbox": [
-      152,
+      151,
       587,
-      505,
+      506,
       263
      ],
      "essential": false,
@@ -1018,21 +1018,21 @@
       ],
       "token": "EXPO_OUT_PREMIUM",
       "entry": [
-       58,
-       71
+       62,
+       75
       ],
       "hold": [
-       71,
+       75,
        210
       ],
       "keyframes": [
        {
-        "frame": 58,
+        "frame": 62,
         "property": "opacity",
         "value": 0
        },
        {
-        "frame": 71,
+        "frame": 75,
         "property": "opacity",
         "value": 100
        }
@@ -1062,50 +1062,6 @@
       ],
       "token": "EXPO_OUT_PREMIUM",
       "entry": [
-       61,
-       74
-      ],
-      "hold": [
-       74,
-       210
-      ],
-      "keyframes": [
-       {
-        "frame": 61,
-        "property": "opacity",
-        "value": 0
-       },
-       {
-        "frame": 74,
-        "property": "opacity",
-        "value": 100
-       }
-      ],
-      "easing": "DS-1 default arrival"
-     }
-    },
-    {
-     "id": "S03_wd2",
-     "kind": "shape",
-     "role": "content",
-     "z": 16,
-     "bbox": [
-      1263,
-      587,
-      506,
-      263
-     ],
-     "essential": false,
-     "meaning": "Widget: gauge 87 % -> 24 %",
-     "motion": {
-      "purpose": "Callback: pressure falls (giảm áp lực)",
-      "anchor_basis": "Group null at the element centre; children relative (AE parenting)",
-      "group": "S03_wd2",
-      "codes": [
-       "F01"
-      ],
-      "token": "EXPO_OUT_PREMIUM",
-      "entry": [
        65,
        78
       ],
@@ -1121,6 +1077,50 @@
        },
        {
         "frame": 78,
+        "property": "opacity",
+        "value": 100
+       }
+      ],
+      "easing": "DS-1 default arrival"
+     }
+    },
+    {
+     "id": "S03_wd2",
+     "kind": "shape",
+     "role": "content",
+     "z": 16,
+     "bbox": [
+      1264,
+      587,
+      506,
+      263
+     ],
+     "essential": false,
+     "meaning": "Widget: gauge 87 % -> 24 %",
+     "motion": {
+      "purpose": "Callback: pressure falls (giảm áp lực)",
+      "anchor_basis": "Group null at the element centre; children relative (AE parenting)",
+      "group": "S03_wd2",
+      "codes": [
+       "F01"
+      ],
+      "token": "EXPO_OUT_PREMIUM",
+      "entry": [
+       69,
+       82
+      ],
+      "hold": [
+       82,
+       210
+      ],
+      "keyframes": [
+       {
+        "frame": 69,
+        "property": "opacity",
+        "value": 0
+       },
+       {
+        "frame": 82,
         "property": "opacity",
         "value": 100
        }
@@ -3727,9 +3727,9 @@
      "role": "brand",
      "z": 52,
      "bbox": [
-      631,
+      630,
       291,
-      824,
+      826,
       69
      ],
      "essential": true,
@@ -3743,21 +3743,21 @@
       ],
       "token": "EXPO_OUT_PREMIUM",
       "entry": [
-       16,
-       40
+       26,
+       48
       ],
       "hold": [
-       40,
+       48,
        229
       ],
       "keyframes": [
        {
-        "frame": 16,
+        "frame": 26,
         "property": "opacity",
         "value": 0
        },
        {
-        "frame": 40,
+        "frame": 48,
         "property": "opacity",
         "value": 100
        }
@@ -3949,6 +3949,7 @@
     "Cut list from VO: S01 0, S02 226, S03 456, S04 666, S05 895, S06 1115, S07 1320, S08 1549, S09 1771, S10 1991, end 2220.",
     "Blade wipes S02->S03 and S09->S10: cover and reveal colours match blade for blade (brand / white / brand-bright / brand), so the cut frame is fully covered; verified on frames 440, 455, 456.",
     "S04-S07 canvas scroll: the rail stays screen-fixed across the cuts while the page and the scene camera move; ends fade to the light ground, never black (frames 2210, 2219).",
+    "Logo mark (S03, S10) draws itself in one gesture by vertex growth; the AE 'SFT Morph' path expressions were evaluated in Node against the preview interpolation: 8 paths, frames 0-60, max vertex difference 0.0000 px. Ping rings and the CTA ping stay invisible until they fire (whole-timeline scan: no layer visible before its own animation).",
     "S06 scanner and S07 OCR scan are clipped to their cards (track mattes; build validation enforces shared parent, no own rotation or scale); stills 1220/1226/1236 and 1392/1402/1414 reviewed, S10 sheen re-checked on frames 2140-2148 after the matte offset fix.",
     "Every scene carries the camera push (100 -> 103 %, DRIFT ease, still moving at the cut): check.py finds no frozen hold."
    ]

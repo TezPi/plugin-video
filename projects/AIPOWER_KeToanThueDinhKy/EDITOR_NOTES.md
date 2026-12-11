@@ -25,7 +25,7 @@
 |---|---|---|---|---|
 | S01 | 0–226 | Sổ sách thiếu đồng bộ… rủi ro không đáng có? | Three data fragments in one 3D space: whip, whip, dolly back, then the question | Push through the "o" |
 | S02 | 226–456 | Những sai sót… kiểm tra lại dữ liệu | Gauge 12 → 87 % (momentum needle), overflowing alert stack, selection box on "áp lực" | Brand blades |
-| S03 | 456–666 | AI Power Finance đồng hành… | Mark at 3× → lockup; the agent fixes the three problems on widgets (callbacks) | Cut |
+| S03 | 456–666 | AI Power Finance đồng hành… | Mark draws itself at 3× in one gesture → lockup; the agent fixes the three problems on widgets (callbacks) | Cut |
 | S04 | 666–895 | Thứ nhất, ghi nhận kế toán… | 3D journal, typed entry, Nợ = Có, agent scan with checks | Canvas scroll |
 | S05 | 895–1115 | Thứ hai, kê khai thuế… | Year track with the agent as playhead, VAT return computes, Đang nộp → Đã nộp | Canvas scroll |
 | S06 | 1115–1320 | Thứ ba, báo cáo tài chính… | KPIs count, area chart draws, a scanner crosses every card at 62.4° (checks fire as it reaches them), donut, report out | Canvas scroll |
@@ -88,3 +88,9 @@
 | S07: the scan is basic and stiff | Viewfinder corners now draw on around the invoice. The line reads the page on a sine curve over 41 f: a glowing 3 px line with a soft 118 px light trail, clipped to the paper. Each OCR box and tag fires as the line crosses its field (SỐ HĐ, MST, TỔNG TIỀN), and the read ends as the VO says "kiểm tra". |
 
 The preview's matte now clips in the shared parent's space, so it stays exact under the camera push and 3D tilts. Blur and glow also render inside the clip, as After Effects does with track mattes.
+
+## Review round 4
+
+| Your note | Fix |
+|---|---|
+| The logo motion feels disjointed | The four pieces used to fly in separately from off-screen, and the node's ping ring sat on screen as a stray hollow "o" before it fired (its opacity started at 90 %). Now the mark draws itself in one gesture: the main stroke rises up the 62.4° diagonal as the last light blade leaves, the A's shoulder unfolds from the apex, the second stroke follows, and the F bars run out of it without a stop. The node switches on last, where the bars meet, with one ping. The mark then flies to the lockup and the wordmark wipes out of it. The same build runs in S10. A whole-timeline scan confirms no other layer is visible before its own animation; the CTA ping had the same bug and is fixed. |

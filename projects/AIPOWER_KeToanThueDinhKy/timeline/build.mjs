@@ -95,7 +95,7 @@ audio.push({id: 'BED_Ambient', role: 'bed', file: 'sfx/bed_ambient.wav', start: 
 // ------------------------------------------------------------------ validation (fails the build)
 const EASES_OK = (e) => e === 'HOLD' || (Array.isArray(e) && e.length === 4);
 const isKeys = (v) => Array.isArray(v) && Array.isArray(v[0]) && v[0].length === 3;
-const ANIM = ['x', 'y', 's', 'sx', 'sy', 'rot', 'op', 'blur', 'w', 'h', 'r', 'trimS', 'trimE', 'fill', 'rv', 'gop', 'gblur'];
+const ANIM = ['x', 'y', 's', 'sx', 'sy', 'rot', 'op', 'blur', 'w', 'h', 'r', 'trimS', 'trimE', 'fill', 'rv', 'gop', 'gblur', 'd'];
 for (const sc of scenes) {
   const ids = new Set();
   for (const l of sc.layers) {
@@ -119,6 +119,7 @@ for (const sc of scenes) {
       });
     }
     if (l.text?.color && isKeys(l.text.color) && l.text.color.length !== 2) problems.push(`${sc.id}: ${l.id} text colour needs exactly 2 keys`);
+    if (isKeys(l.d) && new Set(l.d.map((k) => k[1].match(/-?\d+(\.\d+)?/g).length)).size !== 1) problems.push(`${sc.id}: ${l.id} path keys must keep the same vertex count`);
   }
 }
 // glyph coverage for every on-screen string (curriculum §8 Vietnamese test)

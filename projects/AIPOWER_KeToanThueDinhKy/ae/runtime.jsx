@@ -159,6 +159,7 @@
             sh.vertices = S.v;
             sh.closed = S.closed;
             r.property("ADBE Vector Shape").setValue(sh);
+            if (S.mx) { r.name = "SFT Morph"; expr(r.property("ADBE Vector Shape"), S.mx); }
         } else if (S.k === "grid") {
             r = contents(lay).addProperty("ADBE Vector Shape - Rect");
             W = S.cols * S.cw + (S.cols - 1) * S.gx;

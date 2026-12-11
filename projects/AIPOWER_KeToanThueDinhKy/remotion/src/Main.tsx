@@ -77,6 +77,25 @@ function trimDash(l: any, f: number) {
   return {s, e, on: l.trimS !== undefined || l.trimE !== undefined};
 }
 
+// keyed path: [[frame, "M x,y L ...", ease], ...] with the same vertex count; numbers interpolate on the key's bezier
+const NUM = /-?\d+(?:\.\d+)?/g;
+function pathAt(d: any, f: number): string {
+  if (!Array.isArray(d)) return d;
+  if (f <= d[0][0]) return d[0][1];
+  for (let i = 0; i < d.length - 1; i++) {
+    const [t0, a, e] = d[i];
+    const [t1, b] = d[i + 1];
+    if (f >= t0 && f < t1) {
+      if (e === 'HOLD') return a;
+      const p = bezier(e)((f - t0) / (t1 - t0));
+      const B = (b as string).match(NUM)!.map(Number);
+      let j = 0;
+      return (a as string).replace(NUM, (n) => (+n + (B[j++] - +n) * p).toFixed(2));
+    }
+  }
+  return d[d.length - 1][1];
+}
+
 function StrokeShape({l, f, d}: {l: any; f: number; d: string}) {
   const st = l.stroke;
   const fill = l.fill ? at<string>(l.fill, f) : 'none';
@@ -237,7 +256,7 @@ function Layer({l, byId, f, env}: {l: any; byId: Map<string, any>; f: number; en
   } else if (l.type === 'path') {
     el = (
       <svg width={1} height={1} style={{overflow: 'visible', display: 'block', filter: l.shadow ? `drop-shadow(${shadowCss(l.shadow)})` : undefined}}>
-        <StrokeShape l={l} f={f} d={l.d} />
+        <StrokeShape l={l} f={f} d={pathAt(l.d, f)} />
       </svg>
     );
   } else if (l.type === 'image') {

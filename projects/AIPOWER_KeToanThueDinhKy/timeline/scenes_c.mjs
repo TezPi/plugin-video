@@ -139,16 +139,16 @@ export function S10(ctx) {
   const u = 1.3;
   const logoLeft = 960 - (LOGO_W * u) / 2;
   const cy = 300;
-  const mk = logoMark({id: 'mk', x: logoLeft + MARK_CENTER[0] * u, y: cy, u, color: C.brand, ringCore: C.brand, t: 6, from: 380});
+  const mk = logoMark({id: 'mk', x: logoLeft + MARK_CENTER[0] * u, y: cy, u, color: C.brand, ringCore: C.brand, t: 6});
   L.push(...mk.layers);
-  L.push(image('LOGO_Wordmark', {id: 'wm', src: 'wordmark_blue.png', w: WORD_BOX.w * u, h: WORD_BOX.h * u, x: logoLeft + (WORD_BOX.x + WORD_BOX.w / 2) * u, y: cy + (WORD_BOX.y + WORD_BOX.h / 2 - MARK_CENTER[1]) * u, mask: {kind: 'slant', cot: SLANT_COT}, rv: K([16, 0, 'EXPO_OUT'], [40, 1])}));
-  sfx.push({file: 'sfx_sub.wav', t: 8, db: -9});
+  L.push(image('LOGO_Wordmark', {id: 'wm', src: 'wordmark_blue.png', w: WORD_BOX.w * u, h: WORD_BOX.h * u, x: logoLeft + (WORD_BOX.x + WORD_BOX.w / 2) * u, y: cy + (WORD_BOX.y + WORD_BOX.h / 2 - MARK_CENTER[1]) * u, mask: {kind: 'slant', cot: SLANT_COT}, rv: K([26, 0, 'EXPO_OUT'], [48, 1])}));
+  sfx.push({file: 'sfx_sub.wav', t: 8, db: -9}, {file: 'sfx_swish_soft.wav', t: 6, db: -19});
   L.push(words('TXT_CTA_Headline', 'Đặt lịch tư vấn ngay!', {id: 'cth', x: 960, y: 560, t: v(2.67), seed: 303, text: {weight: 'ExtraBold', size: 96, color: C.ink, align: 'center', track: -20}}));
   const pT = v(1.25);
   const pw = 780;
   L.push(
     nul('GRP_CTA', {id: 'cta', x: 960, y: K([pT, 760 + 80, 'EXPLOSIVE_OUT_15_85'], [pT + 18, 720]), gop: K([pT, 0, 'EXPO_OUT'], [pT + 8, 100])}),
-    ellipse('FX_CTA_Ping1', {id: 'cp1', parent: 'cta', x: 0, y: 0, w: pw, h: 116, stroke: {color: C.brandHi, width: 2}, s: K([pT + 16, 100, 'EXPO_OUT'], [pT + 46, 135]), op: K([pT + 16, 70, 'EXPO_OUT'], [pT + 46, 0])}),
+    ellipse('FX_CTA_Ping1', {id: 'cp1', parent: 'cta', x: 0, y: 0, w: pw, h: 116, stroke: {color: C.brandHi, width: 2}, s: K([pT + 16, 100, 'EXPO_OUT'], [pT + 46, 135]), op: K([pT + 15, 0, 'HOLD'], [pT + 16, 70, 'EXPO_OUT'], [pT + 46, 0])}),
     rect('SHP_CTA_Pill', {id: 'ctp', parent: 'cta', x: 0, y: 0, w: pw, h: 116, r: 58, fill: C.brand, shadow: {y: 24, blur: 60, color: '#253F9E', op: 30}}),
     ellipse('SHP_CTA_IconDisc', {id: 'ctd', parent: 'cta', x: -pw / 2 + 72, y: 0, w: 82, h: 82, fill: C.white, s: K([pT + 4, 0, 'OVERSHOOT'], [pT + 14, 100])}),
     image('IMG_CTA_Icon', {id: 'cti', parent: 'cta', src: 'icon_chatbubbles.png', w: 66, h: 66, x: -pw / 2 + 72, y: 0, s: K([pT + 6, 0, 'OVERSHOOT'], [pT + 16, 100])}),

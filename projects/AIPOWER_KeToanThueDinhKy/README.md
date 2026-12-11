@@ -39,6 +39,7 @@ CTRL_Palette                one Color Control per brand role: change a role, eve
   - Accents and colour shifts use Range Selectors.
   - Numbers are Source Text counters.
 - **Groups:** `GRP_` nulls pass opacity and blur to their children through `SFT Group Opacity` / `SFT Group Blur` sliders.
+- **Logo mark:** each piece (`LOGO_Mark_slash`, `_fTop`, `_roof`, `_fMid`) grows by moving its vertices. The path carries an `SFT Morph` expression with its key table (frame, vertices, bezier) on the first line; the static path is the final logo. Edit the table, or delete the expression to keep the static mark.
 - **Scene camera:** each scene has `GRP_CameraDrift` (a slow 100 → 103 % push) over `GRP_CameraPivot`; every layer except backgrounds, the rail and the footnote hangs under it. Set its scale keys to 100 to lock a scene.
 - **3D:**
   - S01 and the service heroes use 3D planes with `CAM_Main` (zoom 2400, matched to the preview's perspective).

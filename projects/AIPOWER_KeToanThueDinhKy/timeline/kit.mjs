@@ -40,23 +40,36 @@ export const LOGO_W = 755.25;
 export const WORD_BOX = {x: 126, y: 40, w: 630, h: 52};
 const poly = (pts, u, c = MARK_CENTER) => 'M' + pts.map(([x, y]) => `${((x - c[0]) * u).toFixed(2)},${((y - c[1]) * u).toFixed(2)}`).join(' L') + ' Z';
 
-// Mark rebuilt from vector pieces that arrive along the brand diagonal; unit u = px per logo unit.
-// Pieces live in unit space under the null, so scaling the null rescales the whole mark.
-export function logoMark({id, x, y, s, u, color, ringCore, t, from = 520, parent}) {
+// The mark draws itself in one gesture (each piece grows by moving its vertices, no piece flies in):
+// the main stroke shoots up the 62.4 deg diagonal, the second stroke follows it, the A's shoulder unfolds from the
+// apex, the F bars extend out of the second stroke, and the node switches on where the bars meet.
+// Unit u = px per logo unit; pieces live in unit space under the null, so scaling the null rescales the mark.
+export function logoMark({id, x, y, s, u, color, ringCore, t, parent}) {
   const L = [nul('GRP_LogoMark', {id, x, y, s, parent})];
-  const st = stagger(t, 4, 11, 2, 3);
-  ['slash', 'fTop', 'roof', 'fMid'].forEach((k, i) => {
-    const d = from * (1 - i * 0.12);
-    L.push(path(`LOGO_Mark_${k}`, {id: `${id}_${k}`, parent: id, d: poly(MARK[k], u), fill: color, x: enter(st[i], 15, -SLANT_DIR[0] * d, 0), y: enter(st[i] + 1, 15, -SLANT_DIR[1] * d, 0), op: enter(st[i], 5, 0, 100, 'EXPO_OUT'), mb: true}));
-  });
+  const P = (pts) => poly(pts, u);
+  const [a, b, c, d, e, f] = MARK.fTop;
+  const [s0, s1, s2, s3] = MARK.slash;
+  const [r0, r1, r2, r3] = MARK.roof;
+  const [m0, m1, m2, m3] = MARK.fMid;
+  const grow = {
+    // main stroke: the top edge rises from the bottom edge (cut ends stay horizontal)
+    slash: K([t, P([s0, s1, s1, s0]), 'EXPLOSIVE_OUT_15_85'], [t + 12, P(MARK.slash)]),
+    // second stroke rises, then the top bar runs out of it without stopping (ARC_X leaves with speed)
+    fTop: K([t + 4, P([a, a, a, f, f, f]), 'ARC_X'], [t + 13, P([a, b, b, e, e, f]), 'EXPO_OUT'], [t + 24, P(MARK.fTop)]),
+    // shoulder unfolds from the main stroke's edge, hinged at the apex
+    roof: K([t + 9, P([r0, r0, r3, r3]), 'EXPO_OUT'], [t + 20, P(MARK.roof)]),
+    // lower bar extends to the right
+    fMid: K([t + 14, P([m0, m0, m3, m3]), 'EXPO_OUT'], [t + 25, P(MARK.fMid)]),
+  };
+  ['slash', 'fTop', 'roof', 'fMid'].forEach((k) => L.push(path(`LOGO_Mark_${k}`, {id: `${id}_${k}`, parent: id, d: grow[k], fill: color})));
   const rx = (RING.cx - MARK_CENTER[0]) * u;
   const ry = (RING.cy - MARK_CENTER[1]) * u;
-  const tr = st[3] + 8;
+  const tr = t + 23;
   L.push(
-    ellipse('LOGO_Mark_RingOuter', {id: `${id}_ro`, parent: id, w: RING.ro * 2 * u, h: RING.ro * 2 * u, fill: ringCore === C.white ? color : C.white, x: rx, y: ry, s: K([tr, 0, 'OVERSHOOT'], [tr + 10, 100])}),
-    ellipse('LOGO_Mark_RingCore', {id: `${id}_ri`, parent: id, w: RING.ri * 2 * u, h: RING.ri * 2 * u, fill: ringCore, x: rx, y: ry, s: K([tr + 2, 0, 'OVERSHOOT'], [tr + 11, 100])}),
-    // ping: one shockwave ring from the node the moment it lands (the node "switches on")
-    ellipse('FX_Mark_Ping', {id: `${id}_pg`, parent: id, w: RING.ro * 2 * u, h: RING.ro * 2 * u, stroke: {color: ringCore === C.white ? C.white : C.brandHi, width: 2.5}, x: rx, y: ry, s: K([tr + 4, 100, 'EXPO_OUT'], [tr + 34, 900]), op: K([tr + 4, 90, 'EXPO_OUT'], [tr + 34, 0])}),
+    ellipse('LOGO_Mark_RingOuter', {id: `${id}_ro`, parent: id, w: RING.ro * 2 * u, h: RING.ro * 2 * u, fill: ringCore === C.white ? color : C.white, x: rx, y: ry, s: K([tr - 2, 0, 'EXPO_OUT'], [tr + 5, 100])}),
+    ellipse('LOGO_Mark_RingCore', {id: `${id}_ri`, parent: id, w: RING.ri * 2 * u, h: RING.ri * 2 * u, fill: ringCore, x: rx, y: ry, s: K([tr, 0, 'OVERSHOOT'], [tr + 9, 100])}),
+    // one shockwave from the node the moment it switches on
+    ellipse('FX_Mark_Ping', {id: `${id}_pg`, parent: id, w: RING.ro * 2 * u, h: RING.ro * 2 * u, stroke: {color: ringCore === C.white ? C.white : C.brandHi, width: 2.5}, x: rx, y: ry, s: K([tr + 3, 100, 'EXPO_OUT'], [tr + 33, 900]), op: K([tr + 2, 0, 'HOLD'], [tr + 3, 90, 'EXPO_OUT'], [tr + 33, 0])}), // invisible until it fires
   );
   return {layers: L, ring: [rx, ry], tr};
 }
