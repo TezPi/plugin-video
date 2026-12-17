@@ -230,15 +230,17 @@ export const Floaters: React.FC<{a: number; seed: string; n?: number; palette?: 
     <div style={{...fill, pointerEvents: 'none'}}>
       {Array.from({length: n}).map((_, i) => {
         const z = 0.5 + Math.abs(vr(`${seed}z${i}`, 0.7));
-        let x = 960 + vr(`${seed}x${i}`, 900);
-        let y = 540 + vr(`${seed}y${i}`, 470);
-        if (area === 'edges' && Math.abs(x - 960) < 560 && Math.abs(y - 540) < 300) x = x < 960 ? x - 560 : x + 560;
+        const side = Math.floor(Math.abs(vr(`${seed}s${i}`, 3.999)));
+        const along = Math.abs(vr(`${seed}a${i}`, 1));
+        let x = side === 0 ? 30 + along * 40 : side === 1 ? 1840 + along * 40 : 140 + along * 1640;
+        let y = side === 2 ? 22 + along * 30 : side === 3 ? 1006 + along * 30 : 140 + along * 800;
+        if (area === 'all') { x = 960 + vr(`${seed}x${i}`, 900); y = 540 + vr(`${seed}y${i}`, 470); }
         const t = a / 30;
-        x += Math.sin(t * 0.4 * z + i) * 24 * z;
-        y += Math.cos(t * 0.33 * z + i * 2) * 18 * z - t * 6 * z;
+        x += Math.sin(t * 0.4 * z + i) * 12 * z;
+        y += Math.cos(t * 0.33 * z + i * 2) * 10 * z;
         const col = palette[i % palette.length];
         const kind = kinds[Math.floor(Math.abs(vr(`${seed}k${i}`, 1)) * kinds.length) % kinds.length];
-        const s = 26 + 34 * z;
+        const s = area === 'all' ? 26 + 34 * z : 18 + 14 * z;
         const rot = t * 12 * (i % 2 ? 1 : -1) + i * 30;
         let el: React.ReactNode;
         if (kind === 'ring') el = <div style={{width: s, height: s, borderRadius: 999, border: `${Math.max(3, s * 0.12)}px solid ${col}`}} />;

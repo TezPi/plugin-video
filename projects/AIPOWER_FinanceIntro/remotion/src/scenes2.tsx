@@ -127,7 +127,7 @@ export const S17: React.FC<SP> = ({r, a0}) => {
       <BrightWorld a={a} tone="cool" />
       <Floaters a={a} seed="s3b" n={7} palette={[C.violet, C.blue, C.cyan, C.magenta]} />
       <div style={{...abs, left: 120, top: 110}}><Kicker text="03 · CHỨNG TỪ PHÂN TÁN – THIẾU MINH BẠCH" at={-30} color={C.violet} /></div>
-      <div style={{...abs, left: 120, top: 182}}><Words text={'TỰ ĐỘNG THU THẬP\nCHỨNG TỪ'} at={v + 2} size={64} mode="rise" seed="s17" accent={{'TỰ': GRAD.brand, 'ĐỘNG': GRAD.brand}} /></div>
+      <div style={{...abs, left: 120, top: 182}}><Words text={'TỰ ĐỘNG\nTHU THẬP\nCHỨNG TỪ'} at={v + 2} size={60} mode="rise" seed="s17" accent={{'TỰ': GRAD.brand, 'ĐỘNG': GRAD.brand}} /></div>
       <div style={{...abs, left: 650, top: 630}}><Robot at={v + 6} /></div>
       {sources.map(([l, g, c, y], i) => (
         <div key={l} style={{...abs, left: 120, top: y + 160}}>
@@ -181,8 +181,8 @@ export const S18: React.FC<SP> = ({r, a0}) => {
           {/* AI reading line over the statement */}
           <div style={{...abs, left: 270, top: 90 + 760 * scan, width: 540, height: 6, borderRadius: 3, background: C.violet, boxShadow: `0 0 20px ${C.violet}, 0 0 60px ${C.violet}88`, opacity: scan > 0 && scan < 1 ? 1 : 0}} />
           <div style={{...abs, left: 270, top: 90, width: 540, height: 760 * scan, background: `linear-gradient(180deg, ${C.violet}00, ${C.violet}14)`}} />
-          <SelBox x={850} y={268} w={570} h={210} at={v + 44} color={C.violet} sw={4} />
-          <SelBox x={852} y={268} w={566} h={210} at={v + 72} color={C.mint} sw={5} />
+          <SelBox x={850} y={272} w={568} h={212} at={v + 44} until={v + 72} color={C.violet} sw={4} />
+          <SelBox x={850} y={272} w={568} h={212} at={v + 72} color={C.mint} sw={5} />
         </Shot>
       </div>
     </AbsoluteFill>
@@ -221,7 +221,7 @@ export const S19: React.FC<SP> = ({r, a0}) => {
       </div>
       <div style={{...abs, left: 860, top: 200, width: 960, height: 720, transform: `translateX(${(1 - card) * 300}px)`, opacity: tw(f, v, 6)}}>
         <Shot src="shots/ktt-16-luu-tru.jpg" iw={1440} ih={900} w={960} h={720} views={[[v, 820, 420, 1.25], [v + 80, 840, 440, 1.32]]}>
-          <SelBox x={560} y={290} w={862} h={340} at={v + 30} color={C.mint} sw={5} />
+          <SelBox x={258} y={262} w={1150} h={52} at={v + 30} color={C.mint} sw={4} r={10} />
         </Shot>
       </div>
     </AbsoluteFill>
@@ -245,7 +245,7 @@ export const S20: React.FC<SP> = ({r, a0}) => {
       <div style={{...abs, left: 260, top: 230, width: 1400, height: 560, perspective: 1800}}>
         <div style={{...abs, inset: 0, transform: `translateY(${(1 - card) * 300}px) rotateX(${(1 - card) * 45}deg)`, transformOrigin: '50% 100%'}}>
           <Shot src="shots/cs-05-bao-cao.jpg" iw={1440} ih={900} w={1400} h={560} views={[[v, 720, 290, 1.0], [v + 70, 600, 250, 1.3]]}>
-            <SelBox x={168} y={184} w={176} h={50} at={v + 30} color={C.blue} sw={5} r={10} />
+            <SelBox x={164} y={186} w={176} h={50} at={v + 30} color={C.blue} sw={5} r={10} />
           </Shot>
         </div>
       </div>
@@ -335,7 +335,7 @@ export const S22: React.FC<SP> = ({r, a0}) => {
       </div>
       <div style={{...abs, left: 100, top: 230, width: 960, height: 640, transform: `translateX(${(1 - card) * -300}px)`, opacity: tw(f, v, 6)}}>
         <Shot src="shots/ktt-03-ky-thang.jpg" iw={1440} ih={3000} w={960} h={640} views={[[v, 790, 300, 1.4], [v + 90, 820, 330, 1.5]]}>
-          <SelBox x={922} y={392} w={150} h={84} at={v + 50} color={C.coral} sw={5} r={10} />
+          <SelBox x={924} y={390} w={146} h={84} at={v + 50} color={C.coral} sw={5} r={10} />
         </Shot>
       </div>
     </AbsoluteFill>
@@ -357,11 +357,11 @@ export const S23: React.FC<SP> = ({r, a0}) => {
       <Floaters a={a} seed="s4b" n={7} palette={[C.coral, C.amber, C.blue, C.mint]} />
       <div style={{...abs, left: 1120, top: 120}}><Kicker text="04 · RỦI RO THUẾ, SAI SỐ VÀ BẢO MẬT" at={-30} color={C.coral} /></div>
       <div style={{...abs, left: 1120, top: 184}}><Words text={'THEO DÕI HẠN\nVÀ CÔNG VIỆC'} at={v + 2} size={80} mode="rise" seed="s23" accent={{'HẠN': GRAD.warm}} /></div>
-      <div style={{...abs, left: 1160, top: 520, width: mix(600, 400, morph), height: mix(250, 110, morph), borderRadius: mix(40, 60, morph), background: morph > 0.6 ? `linear-gradient(0deg, ${C.mint}30, ${C.mint}30), #fff` : '#fff', boxShadow: '0 40px 80px -30px rgba(16,28,90,0.45)',
-        transform: `translateY(${(1 - land) * 380}px) rotate(${(1 - land) * 7}deg)`, opacity: tw(f, v + 10, 6), display: 'flex', alignItems: 'center', gap: 28, padding: `0 ${mix(40, 24, morph)}px`, overflow: 'hidden'}}>
+      <div style={{...abs, left: 1160, top: 520, width: mix(640, 410, morph), height: mix(250, 110, morph), borderRadius: mix(40, 60, morph), background: morph > 0.6 ? `linear-gradient(0deg, ${C.mint}30, ${C.mint}30), #fff` : '#fff', boxShadow: '0 40px 80px -30px rgba(16,28,90,0.45)',
+        transform: `translateY(${(1 - land) * 380}px) rotate(${(1 - land) * 7}deg)`, opacity: tw(f, v + 10, 6), display: 'flex', alignItems: 'center', gap: mix(52, 30, morph), padding: `0 ${mix(40, 24, morph)}px`, overflow: 'hidden'}}>
         <div style={{position: 'relative', width: mix(170, 70, morph), height: mix(170, 70, morph), flex: 'none'}}>
           <div style={{...abs, left: 0, top: 0, transform: `scale(${mix(1, 0.41, morph)})`, transformOrigin: '0 0'}}>
-            <div style={{...abs, left: -20, top: -20}}><Ring r={75} sw={12} p={sweep} grad={[C.amber, C.coral]} ticks={30} /></div>
+            <Ring r={75} sw={12} p={sweep} grad={[C.amber, C.coral]} ticks={30} at={[85, 85]} />
             <div style={{...abs, left: 52, top: 52}}><Glyph name="calendar" size={66} color={C.navy} /></div>
           </div>
         </div>
@@ -374,7 +374,7 @@ export const S23: React.FC<SP> = ({r, a0}) => {
       </div>
       <div style={{...abs, left: 100, top: 160, width: 960, height: 800, transform: `translateX(${(1 - card) * -300}px)`, opacity: tw(f, v, 6)}}>
         <Shot src="shots/ktt-12-lam-so.jpg" iw={1440} ih={900} w={960} h={800} views={[[v, 880, 330, 1.3], [v + 80, 920, 300, 1.4]]}>
-          <SelBox x={1180} y={300} w={240} h={120} at={v + 36} color={C.amber} sw={5} />
+          <SelBox x={1110} y={210} w={186} h={396} at={v + 36} color={C.amber} sw={5} />
         </Shot>
       </div>
     </AbsoluteFill>
@@ -398,7 +398,7 @@ export const S24: React.FC<SP> = ({r, a0}) => {
       <div style={{...abs, left: 100, top: 160, width: 960, height: 800, transform: `translateX(${(1 - card) * -300}px)`, opacity: tw(f, v, 6)}}>
         <div style={{...abs, inset: 0, opacity: 1 - grow}}>
           <Shot src="shots/ktt-13-bao-cao-ds.jpg" iw={1440} ih={900} w={960} h={800} views={[[v, 650, 300, 1.4]]}>
-            <SelBox x={268} y={206} w={760} h={34} at={v + 14} color={C.blue} sw={4} r={8} />
+            <SelBox x={266} y={202} w={772} h={42} at={v + 14} color={C.blue} sw={4} r={8} />
           </Shot>
         </div>
         <div style={{...abs, left: mix(150, 0, grow), top: mix(110, 0, grow), width: mix(660, 960, grow), height: mix(40, 800, grow), opacity: grow > 0 ? 1 : 0, borderRadius: 22, overflow: 'hidden'}}>
@@ -443,7 +443,7 @@ export const S25: React.FC<SP> = ({r, a0}) => {
       <div style={{...abs, left: 100, top: 150, width: 960, height: 820, perspective: 1800}}>
         <div style={{...abs, inset: 0, transform: `translateY(${(1 - card) * 300}px) rotateY(${(1 - card) * 20}deg)`, transformOrigin: '0% 50%'}}>
           <Shot src="shots/ktt-17-phap-ly.jpg" iw={1440} ih={900} w={960} h={820} views={[[v, 870, 330, 1.45], [v + 100, 870, 420, 1.45]]}>
-            <SelBox x={555} y={322} w={865} h={88} at={v + 30} color={C.mint} sw={4} r={10} />
+            <SelBox x={256} y={226} w={1038} h={120} at={v + 30} color={C.mint} sw={4} r={12} />
           </Shot>
         </div>
       </div>
@@ -486,7 +486,7 @@ export const S26: React.FC<SP> = ({r, a0}) => {
           <path d="M120 8 L228 70 L228 196 L120 262 L12 196 L12 70 Z" fill="url(#shg)" />
           <path d="M120 8 L228 70 L228 196 L120 262 L12 196 L12 70 Z" fill="none" stroke={C.cyan} strokeWidth={6} strokeDasharray={800} strokeDashoffset={800 * (1 - shield)} strokeLinejoin="round" />
         </svg>
-        <div style={{...abs, left: 70, top: 80}}><Glyph name="lock" size={100} color="#fff" sw={2.4} /></div>
+        <div style={{...abs, left: 70, top: 85}}><Glyph name="lock" size={100} color="#fff" sw={2.4} /></div>
       </div>
     </AbsoluteFill>
   );

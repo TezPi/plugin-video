@@ -69,7 +69,7 @@ export const S28: React.FC<SP> = ({r, a0}) => {
         {[2, 1].map((d) => <div key={d} style={{...abs, inset: 0, borderRadius: 24, background: '#fff', opacity: 0.5 * card, transform: `translateZ(${-d * 120}px) translateY(${-d * 40}px) rotateY(-10deg)`, boxShadow: '0 30px 60px -30px rgba(16,28,90,0.3)'}} />)}
         <div style={{...abs, inset: 0, transform: `translateY(${(1 - card) * 300}px) rotateY(${-10 + (1 - card) * -20}deg)`, transformOrigin: '0% 50%'}}>
           <Shot src="shots/cfo-01-tu-van.jpg" iw={1440} ih={900} w={960} h={720} views={[[v, 840, 260, 1.65], [v + 120, 840, 240, 1.75]]}>
-            <SelBox x={265} y={95} w={1145} h={290} at={v + 60} color={C.mint} sw={5} />
+            <SelBox x={258} y={102} w={1150} h={244} at={v + 60} color={C.mint} sw={5} />
           </Shot>
         </div>
       </div>
@@ -123,16 +123,13 @@ export const S30: React.FC<SP> = ({r, a0}) => {
       <BrightWorld a={a} tone="cool" />
       <Floaters a={a} seed="s5b" n={8} palette={[C.violet, C.cyan, C.blue, C.mint]} />
       <div style={{...abs, left: 120, top: 110}}><Kicker text="05 · THIẾU NGUỒN LỰC QUẢN TRỊ TÀI CHÍNH" at={-30} color={C.mint} /></div>
-      <div style={{...abs, left: 120, top: 182}}><Words text={'AI HỖ TRỢ\nPHÂN TÍCH'} at={v + 2} size={96} mode="drop" seed="s30" accent={{AI: GRAD.brand}} /></div>
-      {/* sparkles orbit the AI word */}
-      {[0, 1, 2].map((i) => {
-        const th = (f - v) / 14 + (i * Math.PI * 2) / 3;
-        return <Sparkle key={i} r={20 - i * 4} a={C.violet} b={C.cyan} style={{left: 200 + Math.cos(th) * 130, top: 210 + Math.sin(th) * 50, opacity: tw(f, v + 10, 10)}} />;
-      })}
+      <div style={{...abs, left: 120, top: 182}}><Words text={'AI HỖ TRỢ\nPHÂN TÍCH'} at={v + 2} size={88} mode="drop" seed="s30" accent={{AI: GRAD.brand}} /></div>
+      {/* one sparkle beside the AI word (never over the letters), twinkles */}
+      <Sparkle r={20} a={C.blue} b={C.cyan} style={{left: 268, top: 166, opacity: tw(f, v + 10, 10), transform: `scale(${0.8 + 0.2 * Math.sin((f - v) / 7)}) rotate(${(f - v) * 1.5}deg)`}} />
       <div style={{...abs, left: 700, top: 230, width: 1100, height: 760, transform: `translateY(${(1 - inK) * 200}px)`, opacity: tw(f, v, 6)}}>
         <div style={{...abs, left: 0, top: 60, width: 900, height: 640, ...cardStyle(1 - swap)}}>
-          <Shot src="shots/cfo-02-du-an-tro-chuyen.jpg" iw={1440} ih={984} w={900} h={640} views={[[v, 1000, 400, 1.35], [v + 50, 1000, 420, 1.4]]}>
-            <SelBox x={890} y={335} w={530} h={65} at={v + 24} color={C.violet} sw={4} r={10} />
+          <Shot src="shots/cfo-02-du-an-tro-chuyen.jpg" iw={1440} ih={984} w={900} h={640} views={[[v, 830, 600, 1.35], [v + 50, 830, 640, 1.4]]}>
+            <SelBox x={456} y={656} w={754} h={232} at={v + 24} color={C.violet} sw={4} r={12} />
           </Shot>
         </div>
         <div style={{...abs, left: 0, top: 60, width: 900, height: 640, ...cardStyle(swap)}}>
@@ -203,7 +200,7 @@ export const S32: React.FC<SP> = ({r, a0}) => {
       <div style={{...abs, left: 860, top: 180, width: 960, height: 780, perspective: 1800}}>
         <div style={{...abs, inset: 0, transform: `translateY(${(1 - card) * 300}px) rotateX(${(1 - card) * 40}deg)`, transformOrigin: '50% 100%'}}>
           <Shot src="shots/nd-07-quyet-dinh.jpg" iw={1440} ih={1462} w={960} h={780} views={[[v, 845, 420, 1.2], [v + 100, 845, 470, 1.3]]}>
-            <SelBox x={285} y={240} w={1135} h={380} at={v + 40} color={C.blue} sw={5} />
+            <SelBox x={288} y={348} w={1120} h={274} at={v + 40} color={C.blue} sw={5} />
           </Shot>
         </div>
       </div>
@@ -270,9 +267,7 @@ export const S34: React.FC<SP> = ({r, a0}) => {
       <BrightWorld a={a} tone="fresh" />
       <Floaters a={a} seed="fin2" n={8} />
       {layers.map(([, , c, at, rr], i) => (
-        <div key={i} style={{...abs, left: cx - (rr * 2 + 40 + 24) / 2, top: cy - (rr * 2 + 40 + 24) / 2}}>
-          <Ring r={rr} sw={22 - i * 4} p={tw(f, at, 28, E.punchy)} color={c} track="rgba(37,63,158,0.06)" rot={-90 + i * 40} />
-        </div>
+        <Ring key={i} r={rr} sw={22 - i * 4} p={tw(f, at, 28, E.punchy)} color={c} track="rgba(37,63,158,0.06)" rot={-90 + i * 40} at={[cx, cy]} />
       ))}
       <div style={{...abs, left: cx - 60, top: cy - 60, width: 120, height: 120, borderRadius: 999, background: GRAD.brand, display: 'grid', placeItems: 'center', transform: `scale(${sp(f, v + 2, SPR.pop)})`, boxShadow: `0 20px 50px -16px ${C.violet}`}}>
         <svg width={70} height={70} viewBox="-12 -12 24 24"><path d={sparklePath(11)} fill="#fff" /></svg>
@@ -309,7 +304,7 @@ export const S35: React.FC<SP> = ({r}) => {
         {rise > 0.98 && <circle cx={1180 + Math.cos(ang) * 760} cy={1000 - Math.sin(ang) * 760} r={26 * sp(f, v + 46, SPR.pop)} fill={C.cyan} />}
       </svg>
       <div style={{...abs, left: 140, top: 380}}>
-        <Words text={'TẬP TRUNG\nPHÁT TRIỂN\nKINH DOANH'} at={v + 6} size={120} color="#fff" mode="rise" seed="s35" lh={1.02} accent={{'PHÁT': C.cyan, 'TRIỂN': C.cyan}} />
+        <Words text={'TẬP TRUNG\nPHÁT TRIỂN\nKINH DOANH'} at={v + 6} size={120} color="#fff" mode="rise" seed="s35" lh={1.16} accent={{'PHÁT': C.cyan, 'TRIỂN': C.cyan}} />
       </div>
     </AbsoluteFill>
   );
@@ -358,12 +353,13 @@ export const S37: React.FC<SP> = ({r, a0}) => {
   const sheen = tw(f, v + 54, 26, E.snappy);
   const fadeOut = tw(f, end - 16, 16, E.exit);
   const carry = tw(f, v, 18, E.snappy);
+  const push = 1 + 0.012 * tw(f, v + 20, end - v - 20, E.sine); // slow camera push on the end card (DS-3)
   return (
-    <AbsoluteFill style={{background: `radial-gradient(120% 100% at 50% 45%, ${C.navyHi} 0%, ${C.navy} 45%, ${C.navyDeep} 100%)`, overflow: 'hidden'}}>
+    <AbsoluteFill style={{background: `radial-gradient(120% 100% at 50% 45%, ${C.navyHi} 0%, ${C.navy} 45%, ${C.navyDeep} 100%)`, overflow: 'hidden', transform: `scale(${push})`}}>
       <Floaters a={f + a0} seed="cta" n={12} palette={[C.cyan, C.mint, C.violet, C.amber, C.magenta, '#ffffff']} area="all" />
       {[0, 1, 2].map((i) => {
         const k = tw(f, click + i * 6, 40, E.expo);
-        return k > 0 && k < 1 ? <div key={i} style={{...abs, left: 960 - 360 * k - 230, top: 650 - 140 * k - 30, width: 460 + 720 * k, height: 120 + 280 * k, borderRadius: 999, border: `3px solid ${['#ffffff', C.cyan, '#ffffff'][i]}`, opacity: 1 - k}} /> : null;
+        return k > 0 && k < 1 ? <div key={i} style={{...abs, left: 960 - 360 * k - 230, top: 650 - 140 * k - 60, width: 460 + 720 * k, height: 120 + 280 * k, borderRadius: 999, border: `3px solid ${['#ffffff', C.cyan, '#ffffff'][i]}`, opacity: 1 - k}} /> : null;
       })}
       {/* the lockup carries over from the claim (match on the logo), it does not rebuild */}
       <div style={{...abs, left: mix(580, 490, carry), top: mix(250, 290, carry)}}>

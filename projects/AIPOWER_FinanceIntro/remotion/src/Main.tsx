@@ -21,7 +21,7 @@ const SCENES: {rows: number[]; C: React.FC<SP>; tr: Tr}[] = [
   {rows: [1], C: S01, tr: {type: 'cut'}},
   {rows: [2, 3], C: S02, tr: {type: 'cut'}},
   {rows: [4], C: S04, tr: {type: 'sparkle'}},
-  {rows: [5], C: P(1, 5, ['BÁO CÁO KHÓ HIỂU'], 'footage/laptop_calc.mp4', (r) => <MotifDigits at={r[5].from + 10} />), tr: {type: 'blade', color: ACCENT[1]}},
+  {rows: [5], C: P(1, 5, ['BÁO CÁO', 'KHÓ HIỂU'], 'footage/laptop_calc.mp4', (r) => <MotifDigits at={r[5].from + 10} />), tr: {type: 'blade', color: ACCENT[1]}},
   {rows: [6, 7], C: S06, tr: {type: 'iris', cx: 300, cy: 450}},
   {rows: [8], C: S08, tr: {type: 'cut'}},
   {rows: [9], C: S09, tr: {type: 'cut'}},

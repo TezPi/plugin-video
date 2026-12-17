@@ -15,6 +15,13 @@ You said v1 overused colour. v1 had five per-problem accents, rainbow tiles, war
 - **Shape still varies** (rings, pills, sparkles, hexagon shield, folders, stairs, org chart, calendar grid, signature stroke), colour doesn't.
 - **No empty frames on transitions:** content now lands while the blade/iris/sheet opens (picture leads the VO by the transition lead, ≤ 10 f).
 
+## Round 3 fixes (text overlap, highlight boxes)
+
+- **Overlapping text:** titles were set at 1.04–1.08 line height, so Vietnamese stacked marks (dot below on Ậ/Ệ, accents on Ứ/Ấ) collided between lines. All titles now use 1.22–1.24, and the rising-title mask has room above and below the glyphs. Row 5's title moved to two lines (it ran into the digit rain), and row 30's sparkle now sits beside "AI" instead of orbiting over the letters. The faint decorative shapes are confined to the frame margins.
+- **Highlight boxes:** every box was re-measured on the screenshots at 1:1, and several were off target (row 30's box pointed at empty space; rows 19, 23 and 25 were offset). The card camera now frames whatever is highlighted with a margin, zooming out if a box is wider than the view, so no box can sit outside its card. A box can also exit, so an old box no longer holds the camera.
+- **cs-05:** the leftover red callout trace beside the first tab is painted out.
+- **Icons in rings:** rings were placed by guessed offsets, and their drawing box (stroke + tick room) is larger than 2r, so icons sat 11-19 px off centre and the row 34 rings did not share a centre. `Ring` now takes its true centre (`at`), and every ring/icon pair uses it. The CTA click pulse was also re-centred on the button, and the lock on the row 26 hexagon.
+
 ## Structure (VO-driven)
 
 | Rows | Time | World | Mechanism (from the references, transformed) |
@@ -40,7 +47,7 @@ Easing is named per role: entrances Explosive Out 15/85 (`E.punchy`) or `EXPO_OU
 3. **CTA contact:** the script asks for official contact info; none exists in the repo, so the CTA shows only "ĐĂNG KÝ TƯ VẤN NGAY". Send the hotline / website and it goes under the button.
 4. **Length:** 2:32.6 against the script's 2:30 (VO speech alone is 2:13; the rest is breathing room at section turns). Tightening the section gaps can save ~2 s.
 5. **Row 21** ("Hình ảnh Báo cáo lỗi"): no file was provided, so the error report is built in code.
-6. **Screenshots:** the red numbered documentation callouts on 8 screens were painted out; a faint trace remains on `cs-05` beside the first tab (covered by the selection box while it is on screen).
+6. **Screenshots:** the red numbered documentation callouts on 8 screens were painted out.
 
 ## Not done
 

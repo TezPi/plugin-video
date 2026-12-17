@@ -49,7 +49,7 @@ export const S01: React.FC<SP> = ({r}) => {
         <div style={{...abs, left: 150, top: 640, display: 'flex', alignItems: 'center', gap: 26}}>
           <Words text="TÀI CHÍNH" at={v + 68} size={128} weight={800} color="#fff" mode="drop" seed="hook3" />
           <div style={{position: 'relative', width: 150, height: 150, marginLeft: -30}}>
-            <div style={{...abs, left: -40, top: -40}}><Ring r={72} sw={6} p={qRing} color="#ffffff" track="none" /></div>
+            <Ring r={72} sw={6} p={qRing} color="#ffffff" track="none" at={[75, 75]} />
             <div style={{...abs, left: 0, top: -2, width: 150, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 128, lineHeight: '150px', color: '#fff', opacity: tw(f, v + 78, 10, E.expo), transform: `scale(${mix(1.6, 1, sp(f, v + 78, SPR.pop))})`}}>?</div>
           </div>
         </div>
@@ -199,7 +199,7 @@ export const ProblemCard: React.FC<SP & {n: number; row: number; lines: string[]
         <circle cx={430 + (n === 1 ? -40 : 0)} cy={278} r={16 * sp(f, v + 16, SPR.pop)} fill={acc} />
       </svg>
       <div style={{...abs, left: 120, top: 520}}>
-        <Words text={lines.join('\n')} at={t0} size={lines.length > 1 ? 88 : 104} weight={800} color="#fff" mode="rise" seed={`pc${n}`} lh={1.04} />
+        <Words text={lines.join('\n')} at={t0} size={lines.length > 1 ? 80 : 104} weight={800} color="#fff" mode="rise" seed={`pc${n}`} lh={1.22} />
         <div style={{height: 10, width: 260 * bar, marginTop: 26, borderRadius: 5, background: `linear-gradient(90deg, ${acc}, ${acc}00)`}} />
       </div>
       <div style={{...abs, left: 0, top: 0, width: 1920, height: 1080}}>{motif}</div>
@@ -287,8 +287,8 @@ export const S06: React.FC<SP> = ({r, a0}) => {
           <div style={{...abs, left: 120, top: 210}}>
             <Words text={'NHẬN ĐỊNH\nTÀI CHÍNH'} at={v6 + 8} size={84} mode="drop" seed="s6" exitAt={v7 - 8} />
           </div>
-          <div style={{...abs, left: 120, top: 420, width: 330, height: 330, opacity: 1 - tw(f, v7 - 8, 8, E.exit)}}>
-            <div style={{...abs, left: -21, top: -21}}><Ring r={140} sw={12} p={ring} grad={[C.navy, C.cyan]} ticks={72} track="rgba(37,63,158,0.08)" /></div>
+          <div style={{...abs, left: 120, top: 450, width: 330, height: 330, opacity: 1 - tw(f, v7 - 8, 8, E.exit)}}>
+            <Ring r={140} sw={12} p={ring} grad={[C.navy, C.cyan]} ticks={72} track="rgba(37,63,158,0.08)" at={[165, 165]} />
             <div style={{...abs, left: 0, top: 0, width: 330, height: 330, display: 'grid', placeItems: 'center'}}>
               <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 96, letterSpacing: '-0.03em', backgroundImage: GRAD.cool, WebkitBackgroundClip: 'text', color: 'transparent', transform: `scale(${mix(0.6, 1, sp(f, v6 + 20, SPR.card))})`, opacity: tw(f, v6 + 20, 8)}}>360°</div>
             </div>
@@ -321,10 +321,10 @@ export const S06: React.FC<SP> = ({r, a0}) => {
       <div style={{...abs, left: 820, top: 120, width: 1000, height: 840, perspective: 1600, opacity: 1 - swap}}>
         <div style={{...abs, inset: 0, transform: `translateY(${(1 - card) * 260}px) rotateX(${(1 - card) * 58}deg) translateX(${-swap * 200}px)`, transformOrigin: '50% 100%'}}>
           <Shot {...ND01} w={1000} h={840} views={[[v6, 720, 600, 1.0], [v6 + 90, 820, 505, 1.2], [v7 - 2, 820, 505, 1.2], [v7 + 16, 500, 730, 2.0], [v8, 500, 740, 2.05]]}>
-            <SelBox x={262} y={92} w={1152} h={118} at={v6 + 100} color={C.blue} sw={5} />
+            <SelBox x={278} y={96} w={640} h={124} at={v6 + 100} until={v7 - 10} color={C.blue} sw={5} />
             {/* radar: positive and to-fix points (labels are the page's own) */}
-            <SelBox x={420} y={595} w={180} h={70} at={v7 + 40} color={C.mint} sw={5} />
-            <SelBox x={262} y={775} w={190} h={70} at={v7 + 92} color={C.coral} sw={5} />
+            <SelBox x={460} y={588} w={86} h={62} at={v7 + 40} color={C.mint} sw={4} r={10} />
+            <SelBox x={296} y={780} w={110} h={50} at={v7 + 92} color={C.coral} sw={4} r={10} />
           </Shot>
         </div>
       </div>
@@ -353,7 +353,7 @@ export const S08: React.FC<SP> = ({r, a0}) => {
       <div style={{...abs, left: 470, top: 282}}><Bracket w={980} h={60} p={br} color={C.navy} sw={4} /></div>
       <div style={{...abs, left: 260, top: 340, width: 1400, height: 660, transform: `translateX(${(1 - card) * 500}px) scale(${mix(0.94, 1, card)})`, opacity: tw(f, v, 6)}}>
         <Shot src="shots/nd-07-quyet-dinh.jpg" iw={1440} ih={1462} w={1400} h={660} views={[[v, 845, 930, 1.25], [v + 60, 845, 950, 1.3]]}>
-          <SelBox x={288} y={758} w={556} h={398} at={v + 30} color={C.blue} sw={5} />
+          <SelBox x={286} y={726} w={562} h={436} at={v + 30} color={C.blue} sw={5} />
         </Shot>
       </div>
     </AbsoluteFill>
@@ -380,7 +380,7 @@ export const S09: React.FC<SP> = ({r, a0}) => {
       <div style={{...abs, left: 260, top: 210, width: 1400, height: 800, perspective: 1800}}>
         <div style={{...abs, inset: 0, transform: `translateY(${(1 - card) * 300}px) rotateX(${(1 - card) * 40}deg)`, transformOrigin: '50% 100%'}}>
           <Shot src="shots/cs-06-hoi-ai.jpg" iw={1440} ih={900} w={1400} h={800} views={[[v, 720, 450, 1.0], [typeAt, 715, 520, 1.45], [sent + 10, 715, 520, 1.45], [sent + 40, 640, 600, 1.35]]}>
-            <SelBox x={325} y={690} w={385} h={70} at={sent + 6} color={C.violet} sw={4} />
+            <SelBox x={318} y={696} w={398} h={66} at={sent + 6} color={C.violet} sw={4} />
           </Shot>
         </div>
       </div>
@@ -431,9 +431,9 @@ export const S11: React.FC<SP> = ({r, a0}) => {
       <div style={{...abs, left: x, top: y, width: w, height: h, transform: `translateY(${(1 - card) * 200}px) scale(${mix(0.9, 1, card)})`, opacity: tw(f, v11, 8)}}>
         <Shot src="shots/nd-03-dong-tien.jpg" iw={1440} ih={2042} w={w} h={h} views={[[v11, 840, 690, 1.12], [v12, 830, 690, 1.15], [v12 + 30, 760, 520, 1.0]]}>
           {/* forecast scan: the playhead reveals week by week; the future side waits, desaturated */}
-          <div style={{...abs, left: 300 + 960 * scan, top: 540, width: 1130 - 960 * scan, height: 330, background: 'rgba(243,246,255,0.72)', backdropFilter: 'grayscale(1)'}} />
-          <div style={{...abs, left: 300 + 960 * scan, top: 520, width: 6, height: 370, borderRadius: 3, background: C.blue, boxShadow: `0 0 18px ${C.blue}`}} />
-          <div style={{...abs, left: 300 + 960 * scan - 14, top: 500, width: 34, height: 34, borderRadius: 999, background: C.blue, border: '5px solid #fff', boxShadow: `0 0 0 4px ${C.blue}44`}} />
+          <div style={{...abs, left: 340 + 900 * scan, top: 530, width: 900 * (1 - scan), height: 322, background: 'rgba(243,246,255,0.72)'}} />
+          <div style={{...abs, left: 337 + 900 * scan, top: 520, width: 6, height: 340, borderRadius: 3, background: C.blue, boxShadow: `0 0 18px ${C.blue}`}} />
+          <div style={{...abs, left: 340 + 900 * scan - 17, top: 500, width: 34, height: 34, borderRadius: 999, background: C.blue, border: '5px solid #fff', boxShadow: `0 0 0 4px ${C.blue}44`}} />
         </Shot>
       </div>
       {f >= v12 - 4 && (
@@ -492,8 +492,8 @@ export const S13: React.FC<SP> = ({r, a0}) => {
       })}
       <div style={{...abs, left: 860, top: 150, width: 940, height: 820, transform: `translateX(${(1 - card) * 300}px)`, opacity: tw(f, v, 6)}}>
         <Shot src="shots/nd-04-von-luu-dong.jpg" iw={1440} ih={2260} w={940} h={820} views={[[v, 840, 300, 1.25], [v + 70, 840, 330, 1.35]]}>
-          <SelBox x={268} y={238} w={274} h={176} at={v + 30} color={C.coral} sw={5} />
-          <SelBox x={268} y={92} w={1148} h={118} at={v + 62} color={C.amber} sw={5} />
+          <SelBox x={264} y={236} w={282} h={180} at={v + 30} until={v + 58} color={C.coral} sw={5} />
+          <SelBox x={284} y={100} w={852} h={114} at={v + 62} color={C.amber} sw={5} />
         </Shot>
       </div>
     </AbsoluteFill>
@@ -512,7 +512,7 @@ export const S14: React.FC<SP> = ({r}) => {
       <div style={{...fill, background: `linear-gradient(0deg, ${C.navy}CC 0%, ${C.navy}00 55%)`}} />
       <div style={{...abs, left: 120, top: 690, padding: '30px 44px 34px', borderRadius: 34, background: 'rgba(255,255,255,0.92)', boxShadow: '0 40px 80px -30px rgba(0,0,30,0.6)', transform: `translateY(${(1 - panel) * 120}px)`, display: 'flex', alignItems: 'center', gap: 34}}>
         <div style={{position: 'relative', width: 150, height: 150}}>
-          <div style={{...abs, left: -18, top: -18}}><Ring r={68} sw={12} p={loop * 0.86} grad={[C.navy, C.cyan]} track="rgba(37,63,158,0.08)" rot={-60} /></div>
+          <Ring r={68} sw={12} p={loop * 0.86} grad={[C.navy, C.cyan]} track="rgba(37,63,158,0.08)" rot={-60} at={[75, 75]} />
           {/* arrow head at the end of the cycle */}
           <div style={{...abs, left: 75 + Math.cos(((-60 + 310 * loop) * Math.PI) / 180) * 68 - 14, top: 75 + Math.sin(((-60 + 310 * loop) * Math.PI) / 180) * 68 - 14, width: 28, height: 28, opacity: loop > 0.05 ? 1 : 0, transform: `rotate(${-60 + 310 * loop + 90}deg)`}}>
             <svg width={28} height={28} viewBox="0 0 10 10"><path d="M1 8L5 1L9 8z" fill={C.cyan} /></svg>

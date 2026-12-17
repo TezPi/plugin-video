@@ -151,9 +151,33 @@ export const viewAt = (f: number, views: View[]) => {
 
 export const Shot: React.FC<{src: string; iw: number; ih: number; w: number; h: number; views: View[]; radius?: number; children?: React.ReactNode; style?: React.CSSProperties; dim?: number}> = ({src, iw, ih, w, h, views, radius = 22, children, style, dim = 0}) => {
   const f = useCurrentFrame();
-  const [, vx, vy, z0] = viewAt(f, views);
+  const [, vx0, vy0, z0] = viewAt(f, views);
   // DS-3: continuous camera Z drift, 0.4 %/s, under the threshold of a readable move, so no card ever sits dead
-  const z = z0 * (1 + 0.004 * (f / FPS));
+  let z = z0;
+  let vx = vx0;
+  let vy = vy0;
+  // Follow focus: while a selection box is live, ease the camera (Symmetric Snappy) so the box sits inside the card
+  // with a margin; zoom out if the box is wider/taller than the view. Released when the box exits.
+  const boxes = React.Children.toArray(children)
+    .filter((c): c is React.ReactElement<SelBoxProps> => React.isValidElement(c) && c.type === SelBox)
+    .map((c) => c.props)
+    .sort((p, q) => p.at - q.at);
+  const M = 46; // image px around the box: handles + glow + air
+  for (const b of boxes) {
+    const k = tw(f, b.at - 16, 18, E.snappy) * (b.until === undefined ? 1 : 1 - tw(f, b.until, 16, E.snappy));
+    if (k <= 0) continue;
+    const zFit = Math.min(iw / (b.w + 2 * M), (h * iw) / (w * (b.h + 2 * M)));
+    const zt = Math.min(z, zFit);
+    const visW = iw / zt;
+    const visH = (h * iw) / (w * zt);
+    const cxt = Math.min(Math.max(vx, b.x + b.w + M - visW / 2), b.x - M + visW / 2);
+    const cyt = Math.min(Math.max(vy, b.y + b.h + M - visH / 2), b.y - M + visH / 2);
+    vx = mix(vx, cxt, k);
+    vy = mix(vy, cyt, k);
+    z = mix(z, zt, k);
+  }
+  // drift applied after framing (the 46 px margin absorbs its <= 2 %), so a framed card never freezes
+  z *= 1 + 0.004 * (f / FPS);
   const s = (w / iw) * z;
   // keep the viewport inside the screenshot (centre it when the page is smaller than the card)
   const hw = w / (2 * s);
@@ -174,11 +198,12 @@ export const Shot: React.FC<{src: string; iw: number; ih: number; w: number; h: 
 };
 
 // Selection box with corner handles (R3 M10), in the coordinate space it is placed in.
-export const SelBox: React.FC<{x: number; y: number; w: number; h: number; at: number; color?: string; sw?: number; r?: number}> = ({x, y, w, h, at, color = C.blue, sw = 4, r = 14}) => {
+export type SelBoxProps = {x: number; y: number; w: number; h: number; at: number; until?: number; color?: string; sw?: number; r?: number};
+export const SelBox: React.FC<SelBoxProps> = ({x, y, w, h, at, until, color = C.blue, sw = 4, r = 14}) => {
   const f = useCurrentFrame();
   const k = sp(f, at, SPR.ios);
-  const o = tw(f, at, 6, E.expo);
-  if (f < at) return null;
+  const o = tw(f, at, 6, E.expo) * (until === undefined ? 1 : 1 - tw(f, until, 7, E.exit));
+  if (f < at || o <= 0) return null;
   const hs = sw * 3.2;
   const corners = [[0, 0], [1, 0], [0, 1], [1, 1]];
   return (
@@ -197,7 +222,7 @@ type WordsProps = {
   seed?: string; accent?: Record<string, string>; lh?: number; ls?: number; align?: 'left' | 'center' | 'right'; maxW?: number; style?: React.CSSProperties; exitAt?: number; gap?: number;
 };
 // Words: per-word activation, 2-4 f seeded gaps (no single interval), accent words take a gradient/colour.
-export const Words: React.FC<WordsProps> = ({text, at, size, weight = 800, color = C.text, mode = 'drop', seed = text, accent = {}, lh = 1.08, ls = -0.02, align = 'left', maxW, style, exitAt, gap}) => {
+export const Words: React.FC<WordsProps> = ({text, at, size, weight = 800, color = C.text, mode = 'drop', seed = text, accent = {}, lh = 1.24, ls = -0.02, align = 'left', maxW, style, exitAt, gap}) => {
   const f = useCurrentFrame();
   const lines = text.split('\n');
   let idx = 0;
@@ -205,7 +230,7 @@ export const Words: React.FC<WordsProps> = ({text, at, size, weight = 800, color
   return (
     <div style={{fontFamily: FONT, fontSize: size, fontWeight: weight, lineHeight: lh, letterSpacing: `${ls}em`, color, textAlign: align, maxWidth: maxW, opacity: 1 - ex, transform: `translateY(${-ex * 18}px)`, filter: ex > 0 ? `blur(${ex * 8}px)` : undefined, ...style}}>
       {lines.map((ln, li) => (
-        <div key={li} style={{whiteSpace: 'nowrap', overflow: mode === 'rise' ? 'hidden' : 'visible', paddingBottom: mode === 'rise' ? size * 0.12 : 0, paddingTop: mode === 'rise' ? size * 0.12 : 0, marginTop: mode === 'rise' ? -size * 0.12 : 0}}>
+        <div key={li} style={{whiteSpace: 'nowrap', overflow: mode === 'rise' ? 'hidden' : 'visible', paddingTop: mode === 'rise' ? size * 0.32 : 0, paddingBottom: mode === 'rise' ? size * 0.22 : 0, marginTop: mode === 'rise' ? -size * 0.32 : 0, marginBottom: mode === 'rise' ? -size * 0.22 : 0}}>
           {ln.split(' ').map((w, wi) => {
             const i = idx++;
             const s = at + (gap !== undefined ? i * gap : cum(seed, i + 1)[i]);
@@ -283,12 +308,13 @@ export const Pill: React.FC<{label: string; at: number; color?: string; icon?: R
 };
 
 // Ring progress (trim path on a circle). Optional ticks (repeater).
-export const Ring: React.FC<{r: number; sw?: number; p: number; color?: string; track?: string; ticks?: number; tickColor?: string; rot?: number; glow?: boolean; grad?: [string, string]}> = ({r, sw = 8, p, color = C.blue, track = 'rgba(37,63,158,0.12)', ticks = 0, tickColor = 'rgba(37,63,158,0.35)', rot = -90, glow, grad}) => {
+// `at`: the ring's centre in the parent's coordinates (the drawing box is larger than 2r: stroke + tick room).
+export const Ring: React.FC<{r: number; sw?: number; p: number; color?: string; track?: string; ticks?: number; tickColor?: string; rot?: number; glow?: boolean; grad?: [string, string]; at?: [number, number]}> = ({r, sw = 8, p, color = C.blue, track = 'rgba(37,63,158,0.12)', ticks = 0, tickColor = 'rgba(37,63,158,0.35)', rot = -90, glow, grad, at}) => {
   const L = 2 * Math.PI * r;
   const id = `g${r}${sw}${color.slice(1)}`;
   const S = r * 2 + sw * 4 + 40;
   return (
-    <svg width={S} height={S} viewBox={`${-S / 2} ${-S / 2} ${S} ${S}`} style={{overflow: 'visible', filter: glow ? `drop-shadow(0 0 10px ${color}AA) drop-shadow(0 0 28px ${color}55)` : undefined}}>
+    <svg width={S} height={S} viewBox={`${-S / 2} ${-S / 2} ${S} ${S}`} style={{overflow: 'visible', display: 'block', ...(at ? {position: 'absolute', left: at[0] - S / 2, top: at[1] - S / 2} : {}), filter: glow ? `drop-shadow(0 0 10px ${color}AA) drop-shadow(0 0 28px ${color}55)` : undefined}}>
       {grad && (
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
