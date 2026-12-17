@@ -35,7 +35,7 @@ Easing is named per role: entrances Explosive Out 15/85 (`E.punchy`) or `EXPO_OU
 
 ## Flagged, not fixed (your call)
 
-1. **Voice:** "Anh Tú Pro (Beta)" refused after 2 clips with `VOICE_TRIAL_LIMIT` on this Vbee account, so the whole VO uses your fallback **HN – Minh Quân** (one voice throughout; the 2 Anh Tú test clips are not used). Upgrade the plan and I can regenerate all 35 clips in Anh Tú; the timeline rebuilds from the new durations.
+1. **Voice:** "Anh Tú Pro (Beta)" refused after 2 clips with `VOICE_TRIAL_LIMIT` on this Vbee account, so the whole VO uses your fallback **HN – Minh Quân** (one voice throughout; the 2 Anh Tú test clips are not used). Upgrade the plan and I can regenerate all 34 clips in Anh Tú; the timeline rebuilds from the new durations.
 2. **Pronunciation:** the brand is written "AI Power Finance" for TTS (as in the previous project). Please listen to how "AI" and "CFO" are read.
 3. **CTA contact:** the script asks for official contact info; none exists in the repo, so the CTA shows only "ĐĂNG KÝ TƯ VẤN NGAY". Send the hotline / website and it goes under the button.
 4. **Length:** 2:32.6 against the script's 2:30 (VO speech alone is 2:13; the rest is breathing room at section turns). Tightening the section gaps can save ~2 s.
