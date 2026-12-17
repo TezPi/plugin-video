@@ -176,10 +176,11 @@ export const RingPill: React.FC<{value: number; dec?: number; unit?: string; lab
 export const BracketUp: React.FC<{w: number; h: number; at: number; color?: string}> = ({w, h, at, color = 'rgba(255,255,255,0.7)'}) => {
   const f = useCurrentFrame();
   const p = tw(f, at, 10, E.expo);
-  const d = `M0 ${h} L0 ${h * 0.5} Q0 ${h * 0.3} 18 ${h * 0.3} L${w / 2 - 12} ${h * 0.3} Q${w / 2} ${h * 0.3} ${w / 2} 0 Q${w / 2} ${h * 0.3} ${w / 2 + 12} ${h * 0.3} L${w - 18} ${h * 0.3} Q${w} ${h * 0.3} ${w} ${h * 0.5} L${w} ${h}`;
+  // two halves, each from its outer end to the stem, so both arms meet at the centre together
+  const half = (x0: number, sx: number) => `M${x0} ${h} L${x0} ${h * 0.5} Q${x0} ${h * 0.3} ${x0 + sx * 18} ${h * 0.3} L${w / 2 - sx * 12} ${h * 0.3} Q${w / 2} ${h * 0.3} ${w / 2} 0`;
   return (
     <svg width={w} height={h} style={{overflow: 'visible', display: 'block'}}>
-      <path d={d} fill="none" stroke={color} strokeWidth={3} strokeLinecap="round" pathLength={1} strokeDasharray={`${p} 1`} />
+      {[half(0, 1), half(w, -1)].map((d) => <path key={d} d={d} fill="none" stroke={color} strokeWidth={3} strokeLinecap="round" pathLength={1} strokeDasharray={`${p} 1`} />)}
     </svg>
   );
 };
