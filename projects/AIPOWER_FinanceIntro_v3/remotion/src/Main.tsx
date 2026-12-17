@@ -1,7 +1,10 @@
 // v3 film: scenes on the VO timeline. Joins are cuts on the VO (R3 cuts between light and dark beats), the problem
 // player cards push in at their end, and the R2 sparkle sweeps across the cut wherever AI enters.
 import React from 'react';
-import {AbsoluteFill, Audio, interpolate, Sequence, staticFile} from 'remotion';
+import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
+
+// DS-3 camera Z drift: a slow push across every scene (0.4 %/s, as in v2), so a settled widget never sits frozen while the VO finishes.
+const Drift: React.FC<{children: React.ReactNode}> = ({children}) => <AbsoluteFill style={{transform: `scale(${1 + useCurrentFrame() * 0.004 / 30})`}}>{children}</AbsoluteFill>;
 import timeline from './timeline.json';
 import {K, SparkleWipe} from './k';
 import {Problem, Row, SP3, V01, V02, V04, V06, V08, V09, V11, V13, V14} from './s1';
@@ -70,7 +73,7 @@ export const Main: React.FC = () => {
         void last;
         return (
           <Sequence key={i} from={from} durationInFrames={Math.max(1, to - from)} name={`R${rows.join('-')}`}>
-            <C r={loc} r0={loc0} a0={from} dur={to - from} />
+            <Drift><C r={loc} r0={loc0} a0={from} dur={to - from} /></Drift>
           </Sequence>
         );
       })}

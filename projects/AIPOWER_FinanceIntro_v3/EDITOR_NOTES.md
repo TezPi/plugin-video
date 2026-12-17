@@ -25,6 +25,7 @@ Measured with `motion-transfer` (`transfer.py analyze`, ROI + camera tracks, spr
 - **R2 caret pan:** the camera follows the typing caret, X −1154 px over 59 f (rows 9, 29); R2 sparkle wipe at the AI turns (rows 4, 9, 18, 30); R2 icon inside a sentence that becomes the panel (row 16).
 - **R3 hero word:** scale 0.69 → 1 over 15 f out of blur, recedes as the next phrase grows (titles, row 34 cycle); R3 card → pill morph with label roll (rows 12, 18, 23, 31); R3 grid drift on the walls (rows 19, 36).
 - **R1 mosaic → lock** (row 26).
+- **Addition (not in the references):** a 0.4 %/s camera push across every scene. Without it, 7 rows (4, 7, 11, 20, 25, 34, 36) froze for 1–1.5 s after their widget settled while the VO finished; the push keeps those holds alive without new motion.
 
 ## Data on screen (demo figures, consistent with the screenshots)
 
