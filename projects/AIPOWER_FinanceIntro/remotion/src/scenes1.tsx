@@ -3,6 +3,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {abs, ACCENT, BrightWorld, C, clamp01, DarkWorld, E, fill, FONT, Footage, FPS, GRAD, Kicker, mix, Photo, Pill, Ring, SelBox, Shot, sp, SPR, tw, TypeOn, vr, Words} from './kit';
 import {Bracket, Check, Cursor, Dot, Floaters, Glyph, GlyphName, Label, Logo, Sparkle, Tile} from './shapes';
+import {CashWeeks, HELD, HeldCard} from './data';
 
 export type Row = {from: number; to: number; speechEnd: number; pauses: [number, number][]};
 export type SP = {r: Record<number, Row>; r0: Record<number, Row>; a0: number; dur: number};
@@ -437,24 +438,8 @@ export const S11: React.FC<SP> = ({r, a0}) => {
         </Shot>
       </div>
       {f >= v12 - 4 && (
-        <div style={{...abs, left: 140, top: 440, opacity: move}}>
-          <div style={{width: 600, padding: 26, borderRadius: 28, background: '#fff', boxShadow: '0 30px 70px -30px rgba(16,28,90,0.45)', transform: `translateY(${(1 - move) * 60}px)`}}>
-            <div style={{display: 'flex', alignItems: 'center', gap: 14, marginBottom: 18}}>
-              <Dot name="calendar" color={C.amber} size={52} />
-              <Label size={30}>Theo từng tuần</Label>
-            </div>
-            {Array.from({length: weeks}).map((_, wk) => {
-              const on = tw(f, v12 + 16 + wk * 9, 10, E.expo);
-              return (
-                <div key={wk} style={{display: 'flex', gap: 10, marginBottom: 10, alignItems: 'center'}}>
-                  {Array.from({length: 7}).map((__, d) => (
-                    <div key={d} style={{width: 60, height: 40, borderRadius: 10, background: on > 0 ? `rgba(47,91,234,${0.14 + 0.42 * on * (d < 5 ? 1 : 0.4)})` : 'rgba(37,63,158,0.07)'}} />
-                  ))}
-                  <div style={{marginLeft: 6, transform: `scale(${on})`}}><Check p={on} size={40} color="#fff" disc={C.mint} sw={6} /></div>
-                </div>
-              );
-            })}
-          </div>
+        <div style={{...abs, left: 120, top: 420, opacity: move, transform: `translateY(${(1 - move) * 60}px)`}}>
+          <CashWeeks at={v12} />
         </div>
       )}
     </AbsoluteFill>
@@ -474,22 +459,12 @@ export const S13: React.FC<SP> = ({r, a0}) => {
       <Floaters a={a} seed="s2b" n={8} palette={[C.amber, C.coral, C.blue, C.violet, C.mint]} />
       <div style={{...abs, left: 120, top: 120}}><Kicker text="02 · CÓ LỢI NHUẬN – THIẾU DÒNG TIỀN" at={-30} color={C.amber} /></div>
       <div style={{...abs, left: 120, top: 184}}><Words text={'NHẬN DIỆN VỐN\nBỊ Ứ ĐỌNG'} at={v + 2} size={82} mode="drop" seed="s13" accent={{'Ứ': GRAD.warm, 'ĐỌNG': GRAD.warm}} /></div>
-      {/* two containers holding cash: stock and receivables */}
-      {[['Hàng tồn kho', 'layers', C.navy, 26], ['Công nợ', 'doc', C.navy, 46]].map(([l, g, c, at], i) => {
-        const k = sp(f, v + (at as number), SPR.card);
-        return (
-          <div key={i} style={{...abs, left: 130 + i * 330, top: 480, width: 290, height: 360, borderRadius: 30, background: '#fff', boxShadow: '0 30px 70px -30px rgba(16,28,90,0.4)', transform: `translateY(${(1 - k) * 80}px) rotate(${(1 - k) * (i ? 6 : -6)}deg)`, opacity: tw(f, v + (at as number), 6)}}>
-            <div style={{...abs, left: 30, top: 30}}><Dot name={g as GlyphName} color={c as string} size={64} /></div>
-            <Label size={30} style={{...abs, left: 30, top: 112}}>{l}</Label>
-            {/* coins stacked inside, ringed by a dashed lock line */}
-            {[0, 1, 2, 3].map((j) => (
-              <div key={j} style={{...abs, left: 60 + (j % 2) * 26, top: 290 - j * 34, width: 150, height: 34, borderRadius: 999, background: `linear-gradient(180deg, #FFFFFF, ${C.tint})`, border: `3px solid ${C.navy}`, opacity: tw(f, v + (at as number) + 8 + j * 3, 6)}} />
-            ))}
-            <div style={{...abs, left: 36, top: 168, width: 218, height: 168, borderRadius: 22, border: `4px dashed ${C.cyan}`, opacity: lock, transform: `scale(${mix(1.2, 1, lock)})`}} />
-            <div style={{...abs, left: 206, top: 150, opacity: lock, transform: `scale(${mix(1.6, 1, lock)})`}}><Dot name="lock" color={C.cyan} size={56} /></div>
-          </div>
-        );
-      })}
+      {/* capital held in stock and receivables: line items add up to nd-04's figures */}
+      {HELD.map((h, i) => (
+        <div key={h.title} style={{...abs, left: 120 + i * 330, top: 450}}>
+          <HeldCard h={h} at={v + (i ? 46 : 26)} lockAt={v + 56 + i * 6} tilt={i ? 6 : -6} />
+        </div>
+      ))}
       <div style={{...abs, left: 860, top: 150, width: 940, height: 820, transform: `translateX(${(1 - card) * 300}px)`, opacity: tw(f, v, 6)}}>
         <Shot src="shots/nd-04-von-luu-dong.jpg" iw={1440} ih={2260} w={940} h={820} views={[[v, 840, 300, 1.25], [v + 70, 840, 330, 1.35]]}>
           <SelBox x={264} y={236} w={282} h={180} at={v + 30} until={v + 58} color={C.coral} sw={5} />

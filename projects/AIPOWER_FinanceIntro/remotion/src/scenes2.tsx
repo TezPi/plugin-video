@@ -4,6 +4,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {abs, BrightWorld, C, clamp01, E, fill, FONT, FPS, GRAD, Kicker, mix, Pill, Ring, SelBox, Shot, sp, SPR, tw, vr, Words} from './kit';
 import {Check, Cursor, Dot, Floaters, Glyph, GlyphName, Label, Sparkle, Tile} from './shapes';
 import type {SP} from './scenes1';
+import {DOCS, ERR_LINES, Reconcile, STAGES} from './data';
 
 // Motif 03: scattered documents drift apart, some fade out (lost).
 export const MotifScatter: React.FC<{at: number}> = ({at}) => {
@@ -23,8 +24,10 @@ export const MotifScatter: React.FC<{at: number}> = ({at}) => {
         return (
           <div key={i} style={{...abs, left: x, top: y, width: 130, height: 168, borderRadius: 14, border: `4px ${i % 2 ? 'dashed' : 'solid'} ${i % 3 === 1 ? C.cyan : 'rgba(255,255,255,0.55)'}`, background: i % 2 ? 'transparent' : 'rgba(255,255,255,0.06)',
             transform: `rotate(${vr(`sr${i}`, 24) + t * 0.15 * (i % 2 ? 1 : -1)}deg) scale(${k})`, opacity: (1 - lost) * k}}>
-            {[0, 1, 2].map((j) => <div key={j} style={{...abs, left: 20, top: 40 + j * 30, width: 90 - j * 18, height: 6, borderRadius: 3, background: 'rgba(255,255,255,0.45)'}} />)}
-            {i % 3 === 1 && <div style={{...abs, left: 38, top: 100, fontFamily: FONT, fontWeight: 800, fontSize: 52, color: C.violet}}>?</div>}
+            <div style={{...abs, left: 14, top: 16, right: 10, fontFamily: FONT, fontWeight: 800, fontSize: 17, color: '#fff', whiteSpace: 'nowrap'}}>{DOCS[i][0]}</div>
+            <div style={{...abs, left: 14, top: 42, fontFamily: FONT, fontWeight: 600, fontSize: 14, color: 'rgba(255,255,255,0.7)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap'}}>{DOCS[i][1]}</div>
+            {[0, 1].map((j) => <div key={j} style={{...abs, left: 14, top: 74 + j * 16, width: 86 - j * 26, height: 4, borderRadius: 2, background: 'rgba(255,255,255,0.3)'}} />)}
+            {i % 3 === 1 && <div style={{...abs, left: 0, right: 0, top: 96, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 48, color: C.cyan}}>?</div>}
           </div>
         );
       })}
@@ -105,16 +108,17 @@ const Robot: React.FC<{at: number}> = ({at}) => {
     </div>
   );
 };
-// point on the two-segment flow path (cubic + smooth cubic), t in 0..1
-const cub = (a: number, b: number, c: number, d: number, t: number) => (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * d;
-const flowPt = (p0: [number, number], t: number): [number, number] => {
-  const y0 = p0[1];
-  if (t < 0.5) {
-    const u = t * 2;
-    return [cub(p0[0], 600, 620, 760, u), cub(y0, y0, 760, 760, u)];
-  }
-  const u = (t - 0.5) * 2;
-  return [cub(760, 900, 900, 1000, u), cub(760, 760, 560, 560, u)];
+// flow curves (cubic beziers): two inputs end inside the robot's body edge, one output starts at its right edge
+type P2 = [number, number];
+const FLOWS: [P2, P2, P2, P2][] = [
+  [[372, 500], [520, 500], [560, 712], [664, 712]],
+  [[348, 760], [470, 760], [560, 772], [664, 772]],
+  [[856, 742], [930, 742], [930, 560], [1000, 560]],
+];
+const bez = (c: [P2, P2, P2, P2], t: number): P2 => {
+  const u = 1 - t;
+  const w = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+  return [w[0] * c[0][0] + w[1] * c[1][0] + w[2] * c[2][0] + w[3] * c[3][0], w[0] * c[0][1] + w[1] * c[1][1] + w[2] * c[2][1] + w[3] * c[3][1]];
 };
 export const S17: React.FC<SP> = ({r, a0}) => {
   const f = useCurrentFrame();
@@ -128,24 +132,25 @@ export const S17: React.FC<SP> = ({r, a0}) => {
       <Floaters a={a} seed="s3b" n={7} palette={[C.violet, C.blue, C.cyan, C.magenta]} />
       <div style={{...abs, left: 120, top: 110}}><Kicker text="03 · CHỨNG TỪ PHÂN TÁN – THIẾU MINH BẠCH" at={-30} color={C.violet} /></div>
       <div style={{...abs, left: 120, top: 182}}><Words text={'TỰ ĐỘNG\nTHU THẬP\nCHỨNG TỪ'} at={v + 2} size={60} mode="rise" seed="s17" accent={{'TỰ': GRAD.brand, 'ĐỘNG': GRAD.brand}} /></div>
-      <div style={{...abs, left: 650, top: 630}}><Robot at={v + 6} /></div>
+      <div style={{...abs, left: 650, top: 630, zIndex: 5}}><Robot at={v + 6} /></div>
       {sources.map(([l, g, c, y], i) => (
         <div key={l} style={{...abs, left: 120, top: y + 160}}>
           <Pill label={l} at={v + 14 + i * 14} color={c} size={34} icon={<Dot name={g} color={c} size={48} />} from={{x: -60, y: 0, r: 0}} />
         </div>
       ))}
-      {/* flow paths: dashed beziers, dots travel source -> robot -> card */}
-      <svg width={1920} height={1080} style={{...abs, left: 0, top: 0}}>
-        {[0, 1].map((i) => {
-          const y0 = i ? 760 : 500;
-          const d = `M ${i ? 380 : 420} ${y0} C 600 ${y0}, 620 760, 760 760 S 900 560, 1000 560`;
+      {/* flow: sources plug into the robot's left side; the robot's output leaves from its right side to the list */}
+      <svg width={1920} height={1080} style={{...abs, left: 0, top: 0, zIndex: 1}}>
+        {FLOWS.map((fl, i) => {
+          const d = `M ${fl[0][0]} ${fl[0][1]} C ${fl[1][0]} ${fl[1][1]}, ${fl[2][0]} ${fl[2][1]}, ${fl[3][0]} ${fl[3][1]}`;
+          const col = i === 1 ? C.mint : C.blue;
           return (
-            <g key={i} opacity={tw(f, v + 20 + i * 10, 12)}>
-              <path d={d} fill="none" stroke={i ? C.mint : C.blue} strokeWidth={4} strokeDasharray="10 12" strokeDashoffset={-(f - v) * 2} />
+            <g key={i} opacity={tw(f, v + 20 + i * 8, 12)}>
+              <path d={d} fill="none" stroke={col} strokeWidth={4} strokeDasharray="10 12" strokeDashoffset={-(f - v) * 2} />
               {[0, 1, 2].map((k) => {
-                const p = (((f - v - 24 - i * 8 - k * 14) / 40) % 1 + 1) % 1;
-                const [px, py] = flowPt(i ? [380, 760] : [420, 500], p);
-                return f - v - 24 - i * 8 - k * 14 > 0 ? <circle key={k} cx={px} cy={py} r={10} fill={i ? C.mint : C.blue} /> : null;
+                const t0 = f - v - 24 - i * 8 - k * 13;
+                if (t0 <= 0) return null;
+                const [px, py] = bez(fl, ((t0 / 34) % 1 + 1) % 1);
+                return <circle key={k} cx={px} cy={py} r={9} fill={col} />;
               })}
             </g>
           );
@@ -214,6 +219,8 @@ export const S19: React.FC<SP> = ({r, a0}) => {
                 <path d="M1 3.2A2 2 0 0 1 3 1.2h5.6l2.2 2.4H21a2 2 0 0 1 2 2V16.8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill={c} />
                 <path d="M1 6.5h22v10.3a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#fff" opacity={0.22} />
               </svg>
+              <div style={{...abs, left: 16, top: 62, fontFamily: FONT, fontWeight: 800, fontSize: i === 5 ? 21 : 17, color: '#fff', whiteSpace: 'nowrap'}}>{i === 5 ? 'Tháng 12/2026' : `T${7 + i}`}</div>
+              <div style={{...abs, left: 16, top: 90, fontFamily: FONT, fontWeight: 600, fontSize: 15, color: 'rgba(255,255,255,0.8)', whiteSpace: 'nowrap'}}>{i === 5 ? '23 file · 11/12' : ''}</div>
             </div>
           );
         })}
@@ -249,19 +256,28 @@ export const S20: React.FC<SP> = ({r, a0}) => {
           </Shot>
         </div>
       </div>
-      {/* progress track */}
-      <div style={{...abs, left: 360, top: 850, width: 1200, height: 120, padding: '0 50px', borderRadius: 60, background: '#fff', boxShadow: '0 30px 60px -30px rgba(16,28,90,0.4)', display: 'flex', alignItems: 'center', opacity: tw(f, v + 36, 10), transform: `translateY(${(1 - sp(f, v + 36)) * 60}px)`}}>
-        <div style={{position: 'relative', flex: 1, height: 70}}>
-          <div style={{...abs, left: 35, right: 35, top: 31, height: 8, borderRadius: 4, background: 'rgba(37,63,158,0.1)'}} />
-          <div style={{...abs, left: 35, top: 31, height: 8, borderRadius: 4, width: `calc(${tw(f, v + 48, 80, E.snappy) * 100}% - ${70 * tw(f, v + 48, 80, E.snappy)}px)`, background: GRAD.cool}} />
-          {Array.from({length: stages}).map((_, i) => {
+      {/* progress track: four named stages with dates */}
+      <div style={{...abs, left: 330, top: 812, width: 1260, height: 200, padding: '0 70px', boxSizing: 'border-box', borderRadius: 40, background: '#fff', boxShadow: '0 30px 60px -30px rgba(16,28,90,0.4)', opacity: tw(f, v + 36, 10), transform: `translateY(${(1 - sp(f, v + 36)) * 60}px)`}}>
+        <div style={{position: 'relative', height: 200}}>
+          <div style={{...abs, left: 28, right: 28, top: 52, height: 8, borderRadius: 4, background: 'rgba(37,63,158,0.1)'}} />
+          <div style={{...abs, left: 28, top: 52, height: 8, borderRadius: 4, width: `calc(${tw(f, v + 48, 80, E.snappy) * 100}% - ${56 * tw(f, v + 48, 80, E.snappy)}px)`, background: GRAD.cool}} />
+          {STAGES.map(([name, date], i) => {
             const at = v + 48 + (i / (stages - 1)) * 80;
             const on = tw(f, at - 2, 10, E.expo);
+            const left = `calc(${(i / (stages - 1)) * 100}% - ${(i / (stages - 1)) * 56}px)`;
             return (
-              <div key={i} style={{...abs, left: `calc(${(i / (stages - 1)) * 100}% - ${(i / (stages - 1)) * 70}px)`, top: 0, width: 70, height: 70}}>
-                <div style={{...abs, inset: 0, borderRadius: 999, background: '#fff', border: `5px solid ${on > 0.5 ? C.blue : 'rgba(37,63,158,0.18)'}`}} />
-                <div style={{...abs, left: 5, top: 5}}><Check p={on} size={60} color="#fff" disc={C.blue} sw={6} /></div>
-              </div>
+              <React.Fragment key={name}>
+                <div style={{...abs, left, top: 28, width: 56, height: 56}}>
+                  <div style={{...abs, inset: 0, borderRadius: 999, background: '#fff', border: `5px solid ${on > 0.5 ? C.blue : 'rgba(37,63,158,0.18)'}`}} />
+                  <div style={{...abs, left: 3, top: 3}}><Check p={on} size={50} color="#fff" disc={C.blue} sw={6} /></div>
+                </div>
+                <div style={{...abs, left, top: 100, width: 56, display: 'flex', justifyContent: 'center'}}>
+                  <div style={{textAlign: 'center', whiteSpace: 'nowrap', fontFamily: FONT}}>
+                    <div style={{fontWeight: 800, fontSize: 22, color: on > 0.5 ? C.text : C.sub}}>{name}</div>
+                    <div style={{fontWeight: 600, fontSize: 16, color: C.sub, fontVariantNumeric: 'tabular-nums'}}>{on > 0.5 ? `Xong · ${date}` : `Dự kiến ${date}`}</div>
+                  </div>
+                </div>
+              </React.Fragment>
             );
           })}
         </div>
@@ -282,7 +298,11 @@ export const MotifErrors: React.FC<{at: number; times: number[]}> = ({at, times}
           <Dot name="warn" color={C.coral} size={52} />
           <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 30, color: '#fff'}}>Báo cáo lỗi</div>
         </div>
-        {[0, 1, 2, 3, 4, 5].map((j) => <div key={j} style={{margin: '0 34px 22px', height: 16, borderRadius: 8, width: 380 + vr(`el${j}`, 120), background: 'rgba(255,255,255,0.1)'}} />)}
+        {ERR_LINES.map((l, j) => (
+          <div key={l} style={{display: 'flex', alignItems: 'center', gap: 12, margin: '0 34px 14px', fontFamily: FONT, fontSize: 18, color: 'rgba(255,255,255,0.72)', whiteSpace: 'nowrap', opacity: tw(f, at + 8 + j * 3, 8)}}>
+            <div style={{width: 9, height: 9, borderRadius: 999, background: C.cyan, flex: 'none'}} />{l}
+          </div>
+        ))}
       </div>
       {items.map(([l, g], i) => {
         const s = times[i];
@@ -319,19 +339,9 @@ export const S22: React.FC<SP> = ({r, a0}) => {
       <Floaters a={a} seed="s4" n={8} palette={[C.coral, C.amber, C.blue, C.mint]} />
       <div style={{...abs, left: 1120, top: 120}}><Kicker text="04 · RỦI RO THUẾ, SAI SỐ VÀ BẢO MẬT" at={v + 4} color={C.coral} /></div>
       <div style={{...abs, left: 1120, top: 184}}><Words text={'TỰ ĐỘNG\nĐỐI CHIẾU'} at={v + 2} size={92} mode="drop" seed="s22" accent={{'ĐỐI': GRAD.warm, 'CHIẾU': GRAD.warm}} /></div>
-      {/* two ledgers slide together; matching rows lock mint, one mismatch flags */}
-      <div style={{...abs, left: 1120, top: 440, width: 640, height: 520}}>
-        {[0, 1].map((side) => (
-          <div key={side} style={{...abs, left: side ? mix(420, 330, zip) : mix(0, 90, zip), top: 0, width: 220}}>
-            {Array.from({length: rows}).map((_, i) => {
-              const ok = i !== bad;
-              const res = tw(f, v + 46 + i * 3, 8, E.expo);
-              const col = res > 0.5 ? (ok ? C.mint : C.coral) : C.navy;
-              return <div key={i} style={{height: 46, marginBottom: 22, borderRadius: 12, background: `${col}${res > 0.5 ? '33' : '14'}`, border: `3px solid ${col}${res > 0.5 ? '' : '44'}`, transform: !ok && res > 0.5 ? `translateX(${(side ? 1 : -1) * 8 * Math.sin((f - v) / 2)}px)` : undefined}} />;
-            })}
-          </div>
-        ))}
-        <div style={{...abs, left: 290, top: bad * 68 - 18, opacity: tw(f, v + 56, 8), transform: `scale(${sp(f, v + 56, SPR.pop)})`}}><Dot name="warn" color={C.coral} size={82} /></div>
+      {/* books vs bank statement: rows match one by one, one amount was keyed wrong (9.270.000 vs 9.720.000) */}
+      <div style={{...abs, left: 1120, top: 440}}>
+        <Reconcile at={v + 4} />
       </div>
       <div style={{...abs, left: 100, top: 230, width: 960, height: 640, transform: `translateX(${(1 - card) * -300}px)`, opacity: tw(f, v, 6)}}>
         <Shot src="shots/ktt-03-ky-thang.jpg" iw={1440} ih={3000} w={960} h={640} views={[[v, 790, 300, 1.4], [v + 90, 820, 330, 1.5]]}>
