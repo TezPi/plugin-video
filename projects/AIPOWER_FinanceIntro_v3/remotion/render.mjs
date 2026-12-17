@@ -1,5 +1,6 @@
 // Renders the film. Usage:
 //   node remotion/render.mjs out/raw.mp4                 full film
+//   node remotion/render.mjs out/mix.wav                 sound only (VO + SFX + score), to re-mux onto a picture render
 //   RANGE=100-200 node remotion/render.mjs part.mp4      frames 100..200
 //   node remotion/render.mjs --stills 30,120 out/stills  PNG stills (SCALE=0.5 default)
 import path from 'node:path';
@@ -24,11 +25,12 @@ if (args[0] === '--stills') {
   const out = path.resolve(args[0] ?? path.join(ROOT, 'out/raw.mp4'));
   let last = -1;
   const t0 = Date.now();
+  const audioOnly = out.endsWith('.wav');
   await renderMedia({
-    serveUrl, composition, codec: 'h264', outputLocation: out, browserExecutable, chromiumOptions,
+    serveUrl, composition, codec: audioOnly ? 'wav' : 'h264', outputLocation: out, browserExecutable, chromiumOptions,
     // One tab: on Linux Remotion runs Chrome --single-process; 2+ tabs leaked frames into each other in the previous project.
-    concurrency: Number(process.env.CONC ?? 1), crf: 17, pixelFormat: 'yuv420p', audioCodec: 'aac', audioBitrate: '256k',
-    colorSpace: 'bt709', frameRange: process.env.RANGE ? process.env.RANGE.split('-').map(Number) : null,
+    concurrency: Number(process.env.CONC ?? 1), ...(audioOnly ? {} : {crf: 17, pixelFormat: 'yuv420p', audioCodec: 'aac', audioBitrate: '256k', colorSpace: 'bt709'}),
+    frameRange: process.env.RANGE ? process.env.RANGE.split('-').map(Number) : null,
     onProgress: ({progress, renderedFrames}) => { const p = Math.floor(progress * 50); if (p !== last) { last = p; process.stdout.write(`render ${Math.round(progress * 100)}% (${renderedFrames} f, ${((Date.now() - t0) / 1000).toFixed(0)} s)\n`); } },
   });
   console.log('rendered', out);

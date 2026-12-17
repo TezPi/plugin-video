@@ -13,3 +13,9 @@
 - **Tells caught:** hard cuts everywhere read as "stiff" even when each scene moved well; one mechanism (pill row + bracket) used 8 times; one title entrance used ~30 times; entrance pops (70 % → 100 % in 6 f); fast morphs (8 f); a stack that stepped; a panel growing over its own sentence; badge text overflowing tiles; an empty dashed outline; empty-state product screens shown whole.
 - **Fix that generalises:** count mechanism uses across the whole film before building (cap 2); joins are a first-class system (overlap + kinds, never the same twice in a row); every entrance gets blur + a gentle spring, never a scale pop; any outline/ghost shape must carry a label or number.
 - **Next time:** build a mechanism-count table and a join table alongside the row plan, and render transition midpoints in the first stills pass.
+
+## 2026-12-17: same piece, round 3 of v3 (user: drop the stock bed, write a score that fits the SFX)
+
+- **Done:** original score synthesised in code, keyed to the SFX (A major / F# minor), sections on the scene cuts, ducked under the VO.
+- **Caught on the way:** the first level (19 dB under speech, −38 LUFS) was inaudible as music; the old bed was too loud (−24.5 LUFS, 4 dB under the mix). 13 dB under speech with 7 dB ducking lands between. Instant-onset hats and kick clicks made the AAC overshoot to +1.2 dBTP; a 1 ms onset and a 1 ms limiter attack fixed it (−1.4 dBTP).
+- **Next time:** measure the SFX pitches before choosing a key, and give every synthetic transient a 1 ms onset from the start.

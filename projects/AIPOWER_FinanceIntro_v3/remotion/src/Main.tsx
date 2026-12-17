@@ -95,7 +95,7 @@ const SCENES: [number[], React.FC<SP3>, number, TK, [number, number]?][] = [
   [[33], V33, 0, 'zoom'], [[34], V34, 0, 'rack'], [[35], V35, 0, 'whipU'], [[36, 37], V36, 0, 'pull'],
 ];
 
-// sound: weight only where something lands; whips and zooms get air, the sparkle gets its swoosh
+// sound: weight only where something lands; whips and zooms get air, the sparkle gets its swoosh (SFX kept as they were)
 type Cue = [number, string, number];
 const r = (n: number) => R[n].from;
 const TCUE: Partial<Record<TK, [string, number]>> = {whipL: ['sfx_swoosh_sharp', 0.35], whipR: ['sfx_swoosh_sharp', 0.35], whipU: ['sfx_swish_fast', 0.35], zoom: ['sfx_whoosh_a', 0.3], pull: ['sfx_whoosh_b', 0.3], iris: ['sfx_sweep', 0.25], spark: ['sfx_swoosh', 0.4], rise: ['sfx_whoosh_a', 0.22], wipe: ['sfx_sweep', 0.2], rack: ['sfx_whoosh_b', 0.2]};
@@ -162,7 +162,8 @@ export const Main: React.FC = () => {
           <Audio src={staticFile(`sfx/${name}.wav`)} volume={(f) => (name === 'sfx_type' ? vol * interpolate(f, [45, 60], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : vol)} />
         </Sequence>
       ))}
-      <Audio src={staticFile('sfx/bed_ambient.wav')} loop volume={(f) => 0.3 * interpolate(f, [0, 30, total - 60, total], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
+      {/* original score (tools/compose_score.py): A major / F# minor, 100 BPM, scored to the cuts, pre-ducked under the VO */}
+      <Audio src={staticFile('music/score.wav')} />
     </AbsoluteFill>
   );
 };

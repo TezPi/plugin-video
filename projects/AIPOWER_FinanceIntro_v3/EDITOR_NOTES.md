@@ -24,6 +24,15 @@
 - **White grounds.** 27 of 33 scenes now stand on your footage or photos (dimmed, frosted or full); white remains only for the logo, the archive drum and the three-roles line, dark for the lock, the process line and the closing wall.
 - **3D icons** from `icon tổng hợp/icon 3d` (folder, file, chart, bulb, calendar, lock, notebook, chat) are used as focal objects only, in 6 scenes.
 
+## Round 3: the score
+
+The stock ambient bed is gone; the motion SFX are unchanged. In its place an original score, synthesised in code (`tools/compose_score.py`, no samples):
+
+- **Key and tempo:** A major for the answers, F# minor for the hook and the problems, because the tonal SFX already sit in A major (chime E/G#, confirm D/A, select A, pops C#/D). 100 BPM.
+- **Scored to the cut:** each section starts on its scene's first frame. Hook: low drone + heartbeat, riser into the logo. Logo: open Dmaj9 → E with a bright 16th sparkle. Each problem drops to a drone with a faint C#/D shimmer (the cut's impact SFX carries the hit, the music adds none). Answers: pad, plucked arpeggio, sub bass, then soft kick, hats and snaps as the film builds. Rows 34–35 lift into the brand close with a reverse swell; the outro resolves Dmaj9 → E → A and thins out under the CTA.
+- **Under the voice:** ducked 7 dB wherever the VO speaks (120 ms look-ahead), sitting 13 dB under the speech; it rises in the pauses. The old bed sat only ~4 dB under the whole mix.
+- **Delivery:** −14.2 LUFS, −1.4 dBTP (the limiter now reacts in 1 ms; the score's hats and kicks have a 1 ms onset so the AAC cannot overshoot).
+
 ## Motion transferred from the references
 
 Measured with `motion-transfer` (`transfer.py analyze`, ROI + camera tracks, spring/bezier fits); specs in `research/.reanimate/`. Cloned rows keep the measured values:

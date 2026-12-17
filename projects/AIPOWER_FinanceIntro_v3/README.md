@@ -6,7 +6,8 @@ A new edit of the same script, VO and source media. v2 (`../AIPOWER_FinanceIntro
 
 | Output | File |
 |---|---|
-| Film (VO + SFX + bed, −14 LUFS) | `preview/AIPOWER_Finance_Intro_v3.mp4` |
+| Film (VO + SFX + original score, −14 LUFS) | `preview/AIPOWER_Finance_Intro_v3.mp4` |
+| Original score (synthesised, no samples) | `assets/music/score.wav`, built by `tools/compose_score.py` |
 | Motion measured from your 3 reference videos | `research/.reanimate/*/spec.md` (one per mechanism), summary in `research/v3-plan.md` |
 | Row → mechanism → data plan | `research/v3-plan.md` |
 | Editor's notes | `EDITOR_NOTES.md`, `editor-runbook.md` |
@@ -25,12 +26,16 @@ A new edit of the same script, VO and source media. v2 (`../AIPOWER_FinanceIntro
 |---|---|
 | `remotion/src/k.tsx` | Tokens: colours `K`, measured curves `M`, measured springs `SP`; components `Hero`, `Sub`, `Land`, `Card`, `Screen`, `Player`, `RingPill`, `BracketUp`, `pillPose`, `typed`/`Caret`, `SparkleWipe`, `MosaicBox`, `Select`, `LogoMark`, `Ico`, `Chip` |
 | `remotion/src/s1.tsx`, `s2.tsx`, `s3.tsx` | One component per script row (rows 1–14, 16–26, 28–37); problem rows share `Problem` |
-| `remotion/src/Main.tsx` | Scene table (rows, component, lead), sparkle wipes at the AI turns, VO, SFX cues, ambient bed |
+| `remotion/src/Main.tsx` | Scene table (rows, component, lead, transition), transitions, VO, SFX cues, score |
 | `assets/` | Same VO (Vbee **HN – Minh Quân**), footage proxies, inpainted screenshots and SFX as v2 |
 
 ## Rebuild
 
 From this folder (`node_modules` is a symlink to v2's install; run `npm install` if it is missing):
+
+```bash
+python3 tools/compose_score.py
+```
 
 ```bash
 node remotion/render.mjs out/raw.mp4
