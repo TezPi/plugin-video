@@ -1,0 +1,191 @@
+{
+ "name": "r2_caret_pan",
+ "fps": 30,
+ "frameSize": [
+  960,
+  540
+ ],
+ "rois": {},
+ "rows": [
+  {
+   "element": "camera",
+   "property": "translateX",
+   "seg": 1,
+   "startFrame": 0,
+   "endFrame": 59,
+   "unit": "px",
+   "fit": {
+    "kind": "transition",
+    "from": 0.0,
+    "to": -577.259,
+    "overshootPct": 0.0,
+    "family": "in-out",
+    "bezier": {
+     "cubicBezier": [
+      0.521,
+      0.233,
+      0.644,
+      1.035
+     ],
+     "rmse": 0.0371,
+     "nearestNamed": "ease-in-out",
+     "namedRmse": 0.044
+    },
+    "spring": {
+     "damping": 8.42,
+     "stiffness": 4.4,
+     "mass": 1,
+     "rmse": 0.0793,
+     "zeta": 2.01,
+     "overshoot_pct": 0.0,
+     "time_offset_frames": 2.0
+    },
+    "use": "bezier"
+   }
+  },
+  {
+   "element": "camera",
+   "property": "translateY",
+   "seg": 1,
+   "startFrame": 10,
+   "endFrame": 11,
+   "unit": "px",
+   "fit": {
+    "kind": "transition",
+    "from": -0.04,
+    "to": -6.251,
+    "overshootPct": 0.0,
+    "family": "linear",
+    "bezier": {
+     "cubicBezier": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "rmse": 0.0,
+     "nearestNamed": "linear",
+     "namedRmse": 0.0
+    },
+    "spring": {
+     "damping": 1.74,
+     "stiffness": 2273.5,
+     "mass": 1,
+     "rmse": 0.0,
+     "zeta": 0.018,
+     "overshoot_pct": 94.38,
+     "time_offset_frames": 0.0
+    },
+    "use": "bezier"
+   }
+  },
+  {
+   "element": "camera",
+   "property": "rotate",
+   "seg": 1,
+   "startFrame": 26,
+   "endFrame": 32,
+   "unit": "deg",
+   "fit": {
+    "kind": "transition",
+    "from": 0.5786,
+    "to": 2.2194,
+    "overshootPct": 0.0,
+    "family": "in",
+    "bezier": {
+     "cubicBezier": [
+      0.47,
+      -0.086,
+      1.0,
+      0.994
+     ],
+     "rmse": 0.0535,
+     "nearestNamed": "ease-in",
+     "namedRmse": 0.0686
+    },
+    "spring": {
+     "damping": 6.08,
+     "stiffness": 128.1,
+     "mass": 1,
+     "rmse": 0.0529,
+     "zeta": 0.268,
+     "overshoot_pct": 41.66,
+     "time_offset_frames": 1.03
+    },
+    "use": "bezier"
+   }
+  },
+  {
+   "element": "camera",
+   "property": "scale",
+   "seg": 1,
+   "startFrame": 26,
+   "endFrame": 32,
+   "unit": "\u00d7",
+   "fit": {
+    "kind": "transition",
+    "from": 1.0061,
+    "to": 0.9451,
+    "overshootPct": 0.0,
+    "family": "in",
+    "bezier": {
+     "cubicBezier": [
+      0.414,
+      0.281,
+      0.0,
+      -0.876
+     ],
+     "rmse": 0.0361,
+     "nearestNamed": "easeInCubic",
+     "namedRmse": 0.0781
+    },
+    "spring": {
+     "damping": 5.14,
+     "stiffness": 156.4,
+     "mass": 1,
+     "rmse": 0.0586,
+     "zeta": 0.206,
+     "overshoot_pct": 51.69,
+     "time_offset_frames": 1.7
+    },
+    "use": "bezier"
+   }
+  },
+  {
+   "element": "camera",
+   "property": "translateY",
+   "seg": 2,
+   "startFrame": 26,
+   "endFrame": 32,
+   "unit": "px",
+   "fit": {
+    "kind": "transition",
+    "from": -6.422,
+    "to": -12.017,
+    "overshootPct": 0.0,
+    "family": "in-out",
+    "bezier": {
+     "cubicBezier": [
+      0.948,
+      0.881,
+      0.0,
+      0.325
+     ],
+     "rmse": 0.0293,
+     "nearestNamed": "linear",
+     "namedRmse": 0.0715
+    },
+    "spring": {
+     "damping": 18.71,
+     "stiffness": 192.8,
+     "mass": 1,
+     "rmse": 0.0468,
+     "zeta": 0.674,
+     "overshoot_pct": 5.71,
+     "time_offset_frames": -0.46
+    },
+    "use": "bezier"
+   }
+  }
+ ]
+}

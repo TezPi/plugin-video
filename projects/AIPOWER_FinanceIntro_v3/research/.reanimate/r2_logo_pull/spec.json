@@ -1,0 +1,33 @@
+{
+ "name": "r2_logo_pull",
+ "fps": 30,
+ "frameSize": [
+  960,
+  540
+ ],
+ "rois": {
+  "logo": {
+   "box": [
+    319.0,
+    217.0,
+    326.0,
+    102.0
+   ],
+   "anchor": "start"
+  }
+ },
+ "rows": [
+  {
+   "element": "logo",
+   "property": "opacity",
+   "seg": 1,
+   "startFrame": 0,
+   "endFrame": 5,
+   "unit": "",
+   "fit": {
+    "kind": "there-and-back",
+    "peak": 0.0
+   }
+  }
+ ]
+}

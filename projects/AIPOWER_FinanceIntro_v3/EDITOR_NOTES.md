@@ -1,0 +1,43 @@
+# Editor's notes: AIPOWER Finance v3 (new edit)
+
+**Pre-flight:** piece = SaaS/fintech explainer · viewer = Vietnamese SME owner, sound on · locked = script VO, on-screen text per row, logo, product screens · voice anchor = the motion measured from your 3 reference videos · pass = full.
+
+**The idea:** every claim in the VO shows up as a figure on a real screen of the product, so the film reads as evidence, not decoration.
+
+**Feeling beats:** the opening question (words drop out of blur over the footage on the floor), "64 % tiền trên sổ" (the one number that hurts), and the close over the wall of screens.
+
+## How this differs from v2
+
+| v2 (backup) | v3 |
+|---|---|
+| Text-left / screenshot-right template, kickers | One centred idea per screen, one hero object |
+| Blade wipes on the logo slash, outlined numerals | Measured R3 card land, R1 pill shift, R2 caret pan, R3 grid drift |
+| Navy duotone footage, full-bleed | Footage in rounded player cards with a typed caption |
+| Data widgets added in round 4 | Every widget built from the product screen's own figures from the start |
+
+## Motion transferred from the references
+
+Measured with `motion-transfer` (`transfer.py analyze`, ROI + camera tracks, spring/bezier fits); specs in `research/.reanimate/`. Cloned rows keep the measured values:
+
+- **R3 card land:** spring d16 k131, rises 386 px, rotation 6.4° → 0 (d10.8 k102). Every player card and product card.
+- **R1 pill shift:** the hero pill counts up centred, then moves X over 21 f and shrinks to 0.66 over 20 f while siblings spawn; a bracket joins them into a total (rows 2, 4, 13, 20, 28, 33).
+- **R1 floor dolly:** screen on a tilted floor, scale 1 → 0.5 (spring d21.5 k89.6), then stands up frontal (rows 1, 6, 11).
+- **R2 caret pan:** the camera follows the typing caret, X −1154 px over 59 f (rows 9, 29); R2 sparkle wipe at the AI turns (rows 4, 9, 18, 30); R2 icon inside a sentence that becomes the panel (row 16).
+- **R3 hero word:** scale 0.69 → 1 over 15 f out of blur, recedes as the next phrase grows (titles, row 34 cycle); R3 card → pill morph with label roll (rows 12, 18, 23, 31); R3 grid drift on the walls (rows 19, 36).
+- **R1 mosaic → lock** (row 26).
+
+## Data on screen (demo figures, consistent with the screenshots)
+
+Health score 42/100 · 360° ring of six scores (avg 3,2/5) · Doanh thu tháng 11: 1.542,9 triệu, +5,1 % · 13 weekly cash bars, lowest 3,91 tỷ vs 2,29 floor · runway ~4 tháng, safe to 28/02/2027 · 2,96 tỷ held = 1,16 kho + 1,80 trả trước → 64 % · 34 file → 55 chứng từ · Nợ 11213 / Có 131111 · 9.720.000 · month progress 96 % · mismatch 11.126.569 ₫ · tax deadline 21/12/2026, 5 days · four real circulars (ktt-17) · access log (ktt-19) · 76/242 cells, 8 checks · four nd-07 options with status.
+
+## Flagged, not fixed (your call)
+
+1. **Voice:** Anh Tú Pro hit `VOICE_TRIAL_LIMIT` on this Vbee account; the VO is **HN – Minh Quân** throughout (same as v2). Upgrade the plan and the 34 clips can be regenerated; the timeline rebuilds from the new durations.
+2. **Pronunciation:** check how "AI" and "CFO" are read.
+3. **CTA contact:** no hotline/website in the repo, so the button reads "Đăng ký tư vấn ngay" only.
+4. **Figures are demo data.** Swap them in the scene files before any public use.
+
+## Not done
+
+- `transfer.py verify` was not run against the final render (the build is mixed fidelity: measured curves applied to new layouts, not a pixel clone).
+- No `motion_plan.json` / `foundation_mix_lint` gate files.

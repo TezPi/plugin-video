@@ -1,0 +1,46 @@
+# AIPOWER Finance: giới thiệu hệ thống, v3 (≈ 2:33)
+
+A new edit of the same script, VO and source media. v2 (`../AIPOWER_FinanceIntro/`) stays as the backup/demo; v3 shares none of its edit style.
+
+1920×1080, 30 fps, 4579 frames. 100 % code (Remotion 4.0.535, React/TS). No After Effects.
+
+| Output | File |
+|---|---|
+| Film (VO + SFX + bed, −14 LUFS) | `preview/AIPOWER_Finance_Intro_v3.mp4` |
+| Motion measured from your 3 reference videos | `research/.reanimate/*/spec.md` (one per mechanism), summary in `research/v3-plan.md` |
+| Row → mechanism → data plan | `research/v3-plan.md` |
+| Editor's notes | `EDITOR_NOTES.md`, `editor-runbook.md` |
+
+## Look
+
+- **Keynote staging (R3):** one idea per screen, centred, one hero object. Light grey ground `#EEF0F4` for answers, near-black `#0B0C10` for totals and the brand close.
+- **Live widgets carry data (R1):** ring pills with counters, spawning siblings, brackets into a total. No blank bars: every widget shows demo figures taken from (or consistent with) the product screen in the same row.
+- **Product screens as objects:** cards that land with the measured R3 spring, planes on a tilted floor (R1 dolly), tiles in a drifting wall (R3).
+- **Colour:** neutrals + logo blue `#253F9E`; mint `#1FBF8F` only on "done / OK" pills. Footage plays inside rounded player cards, never full-bleed.
+
+## Structure
+
+| Path | What |
+|---|---|
+| `remotion/src/k.tsx` | Tokens: colours `K`, measured curves `M`, measured springs `SP`; components `Hero`, `Sub`, `Land`, `Card`, `Screen`, `Player`, `RingPill`, `BracketUp`, `pillPose`, `typed`/`Caret`, `SparkleWipe`, `MosaicBox`, `Select`, `LogoMark`, `Ico`, `Chip` |
+| `remotion/src/s1.tsx`, `s2.tsx`, `s3.tsx` | One component per script row (rows 1–14, 16–26, 28–37); problem rows share `Problem` |
+| `remotion/src/Main.tsx` | Scene table (rows, component, lead), sparkle wipes at the AI turns, VO, SFX cues, ambient bed |
+| `assets/` | Same VO (Vbee **HN – Minh Quân**), footage proxies, inpainted screenshots and SFX as v2 |
+
+## Rebuild
+
+From this folder (`node_modules` is a symlink to v2's install; run `npm install` if it is missing):
+
+```bash
+node remotion/render.mjs out/raw.mp4
+```
+
+```bash
+bash tools/finish_and_qa.sh out/raw.mp4 out/final.mp4
+```
+
+```bash
+ffmpeg -y -i out/final.mp4 -c:v libx264 -crf 20 -preset slow -pix_fmt yuv420p -c:a copy -movflags +faststart preview/AIPOWER_Finance_Intro_v3.mp4
+```
+
+Stills: `node remotion/render.mjs --stills 120,900,2400 out/stills`, then `python3 tools/sheet.py out/stills out/sheet.jpg 3`.

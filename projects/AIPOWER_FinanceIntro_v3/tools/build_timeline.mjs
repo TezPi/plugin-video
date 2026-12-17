@@ -1,0 +1,62 @@
+// Lays the 35 VO clips on the timeline (gaps chosen per beat, not by rule) and writes remotion/src/timeline.json.
+// Rows = the script's 37 rows; rows 2-3, 7-8, 11-12 share one clip and split on the measured pause.
+// Also extracts the logo's vector pieces into remotion/src/logo.json.
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const FPS = 30;
+const vo = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/vo/vo_analysis.json'), 'utf8'));
+
+// [clip, gap before it in seconds]. Long gaps = section turns (problem cards, brand, finale); short = inside a thought.
+const PLAN = [
+  ['c01', 0.75], ['c02', 0.35], ['c04', 0.85],
+  ['c05', 1.05], ['c06', 0.3], ['c07', 0.4], ['c09', 0.3],
+  ['c10', 1.0], ['c11', 0.3], ['c13', 0.4], ['c14', 0.3],
+  ['c15', 1.05], ['c16', 0.3], ['c17', 0.22], ['c18', 0.35], ['c19', 0.28], ['c20', 0.38],
+  ['c21', 1.0], ['c22', 0.3], ['c23', 0.22], ['c24', 0.34], ['c25', 0.28], ['c26', 0.38],
+  ['c27', 1.05], ['c28', 0.3], ['c29', 0.34], ['c30', 0.28], ['c31', 0.34], ['c32', 0.42],
+  ['c33', 0.9], ['c34', 0.38], ['c35', 0.42], ['c36', 0.85], ['c37', 0.5],
+];
+const TAIL = 2.4;
+// Row splits inside merged clips (seconds into the clip, = end of the measured pause).
+const SPLIT = {c02: {row: 3, at: 3.777}, c07: {row: 8, at: 3.678}, c11: {row: 12, at: 3.305}};
+
+let t = 0;
+const clips = [];
+const rows = {};
+for (const [id, gap] of PLAN) {
+  t += gap;
+  const a = vo[`${id}.wav`];
+  const start = t;
+  clips.push({id, file: `vo/${id}.wav`, from: Math.round(start * FPS), dur: Math.ceil(a.dur * FPS), pauses: a.pauses});
+  const row = Number(id.slice(1));
+  const sp = SPLIT[id];
+  rows[row] = {from: start, speechEnd: start + a.speech_end, pauses: a.pauses.map(([p, q]) => [start + p, start + q])};
+  if (sp) {
+    rows[row].speechEnd = start + sp.at - 0.25;
+    rows[sp.row] = {from: start + sp.at, speechEnd: start + a.speech_end, pauses: []};
+  }
+  t = start + a.speech_end;
+}
+const total = t + TAIL;
+// A row's visual window runs until the next row starts (or film end).
+const ids = Object.keys(rows).map(Number).sort((x, y) => x - y);
+const out = {};
+ids.forEach((r, i) => {
+  const next = i + 1 < ids.length ? rows[ids[i + 1]].from : total;
+  const f = (s) => Math.round(s * FPS);
+  out[r] = {from: f(rows[r].from), to: f(next), speechEnd: f(rows[r].speechEnd), pauses: rows[r].pauses.map(([p, q]) => [f(p), f(q)])};
+});
+const timeline = {fps: FPS, width: 1920, height: 1080, durationInFrames: Math.round(total * FPS), clips, rows: out};
+fs.writeFileSync(path.join(ROOT, 'remotion/src/timeline.json'), JSON.stringify(timeline, null, 1));
+
+// Logo pieces (vector), from the brand SVG: 4 mark polygons, the ring node, wordmark paths.
+const svg = fs.readFileSync(path.join(ROOT, 'assets/img/LOGO_Main_AIPOWER_FINANCE.svg'), 'utf8');
+const polys = [...svg.matchAll(/<polygon[^>]*points="([^"]+)"/g)].map((m) => m[1].trim());
+const paths = [...svg.matchAll(/<path[^>]*d="([^"]+)"/g)].map((m) => m[1]);
+fs.writeFileSync(path.join(ROOT, 'remotion/src/logo.json'), JSON.stringify({viewBox: [0, 0, 755.25, 90.93], polys, ring: {cx: 95.57, cy: 58.5, r: 6.69, r2: 4.57}, words: paths}, null, 1));
+
+console.log(`total ${total.toFixed(2)} s = ${timeline.durationInFrames} f`);
+for (const r of ids) console.log(String(r).padStart(2), (out[r].from / FPS).toFixed(2).padStart(7), '→', (out[r].to / FPS).toFixed(2).padStart(7), `(${((out[r].to - out[r].from) / FPS).toFixed(2)} s)`);

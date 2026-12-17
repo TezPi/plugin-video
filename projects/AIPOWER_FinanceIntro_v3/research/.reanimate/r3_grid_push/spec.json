@@ -1,0 +1,155 @@
+{
+ "name": "r3_grid_push",
+ "fps": 30,
+ "frameSize": [
+  960,
+  540
+ ],
+ "rois": {},
+ "rows": [
+  {
+   "element": "camera",
+   "property": "translateY",
+   "seg": 1,
+   "startFrame": 0,
+   "endFrame": 25,
+   "unit": "px",
+   "fit": {
+    "kind": "transition",
+    "from": 0.0,
+    "to": 218.066,
+    "overshootPct": 0.0,
+    "family": "out",
+    "bezier": {
+     "cubicBezier": [
+      0.212,
+      0.788,
+      0.835,
+      0.954
+     ],
+     "rmse": 0.0001,
+     "nearestNamed": "easeOutCubic",
+     "namedRmse": 0.069
+    },
+    "spring": {
+     "damping": 14.44,
+     "stiffness": 37.0,
+     "mass": 1,
+     "rmse": 0.0257,
+     "zeta": 1.188,
+     "overshoot_pct": 0.0,
+     "time_offset_frames": -2.0
+    },
+    "use": "bezier"
+   }
+  },
+  {
+   "element": "camera",
+   "property": "translateX",
+   "seg": 1,
+   "startFrame": 21,
+   "endFrame": 73,
+   "unit": "px",
+   "fit": {
+    "kind": "transition",
+    "from": 0.606,
+    "to": 297.313,
+    "overshootPct": 0.0,
+    "family": "in-out",
+    "bezier": {
+     "cubicBezier": [
+      0.615,
+      0.16,
+      0.22,
+      0.85
+     ],
+     "rmse": 0.0273,
+     "nearestNamed": "ease-in-out",
+     "namedRmse": 0.0757
+    },
+    "spring": {
+     "damping": 8.42,
+     "stiffness": 7.2,
+     "mass": 1,
+     "rmse": 0.0822,
+     "zeta": 1.574,
+     "overshoot_pct": 0.0,
+     "time_offset_frames": 2.0
+    },
+    "use": "bezier"
+   }
+  },
+  {
+   "element": "camera",
+   "property": "scale",
+   "seg": 1,
+   "startFrame": 38,
+   "endFrame": 39,
+   "unit": "\u00d7",
+   "fit": {
+    "kind": "transition",
+    "from": 1.0008,
+    "to": 1.3119,
+    "overshootPct": 0.0,
+    "family": "linear",
+    "bezier": {
+     "cubicBezier": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "rmse": 0.0,
+     "nearestNamed": "linear",
+     "namedRmse": 0.0
+    },
+    "spring": {
+     "damping": 1.74,
+     "stiffness": 2273.5,
+     "mass": 1,
+     "rmse": 0.0,
+     "zeta": 0.018,
+     "overshoot_pct": 94.38,
+     "time_offset_frames": 0.0
+    },
+    "use": "bezier"
+   }
+  },
+  {
+   "element": "camera",
+   "property": "translateY",
+   "seg": 2,
+   "startFrame": 38,
+   "endFrame": 41,
+   "unit": "px",
+   "fit": {
+    "kind": "transition",
+    "from": 232.489,
+    "to": 465.024,
+    "overshootPct": 0.0,
+    "family": "out",
+    "bezier": {
+     "cubicBezier": [
+      0.125,
+      1.259,
+      0.237,
+      0.933
+     ],
+     "rmse": 0.0,
+     "nearestNamed": "easeOutExpo",
+     "namedRmse": 0.037
+    },
+    "spring": {
+     "damping": 87.12,
+     "stiffness": 5000.0,
+     "mass": 1,
+     "rmse": 0.039,
+     "zeta": 0.616,
+     "overshoot_pct": 8.57,
+     "time_offset_frames": -0.11
+    },
+    "use": "bezier"
+   }
+  }
+ ]
+}

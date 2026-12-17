@@ -1,0 +1,227 @@
+{
+ "name": "r1_floor_dolly",
+ "fps": 30,
+ "frameSize": [
+  960,
+  540
+ ],
+ "rois": {},
+ "rows": [
+  {
+   "element": "camera",
+   "property": "scale",
+   "seg": 1,
+   "startFrame": 4,
+   "endFrame": 31,
+   "unit": "\u00d7",
+   "fit": {
+    "kind": "transition",
+    "from": 0.9999,
+    "to": 0.5045,
+    "overshootPct": 4.3,
+    "family": "spring/back",
+    "bezier": {
+     "cubicBezier": [
+      0.136,
+      0.819,
+      0.593,
+      1.18
+     ],
+     "rmse": 0.0039,
+     "nearestNamed": "easeOutQuart",
+     "namedRmse": 0.0319
+    },
+    "spring": {
+     "damping": 21.51,
+     "stiffness": 89.6,
+     "mass": 1,
+     "rmse": 0.0338,
+     "zeta": 1.137,
+     "overshoot_pct": 0.0,
+     "time_offset_frames": -1.29
+    },
+    "use": "spring"
+   }
+  },
+  {
+   "element": "camera",
+   "property": "translateX",
+   "seg": 1,
+   "startFrame": 4,
+   "endFrame": 16,
+   "unit": "px",
+   "fit": {
+    "kind": "transition",
+    "from": -0.024,
+    "to": -7.46,
+    "overshootPct": 0.0,
+    "family": "in-out",
+    "bezier": {
+     "cubicBezier": [
+      0.486,
+      -0.06,
+      0.821,
+      1.162
+     ],
+     "rmse": 0.0298,
+     "nearestNamed": "ease-in",
+     "namedRmse": 0.0859
+    },
+    "spring": {
+     "damping": 6.0,
+     "stiffness": 45.7,
+     "mass": 1,
+     "rmse": 0.0371,
+     "zeta": 0.444,
+     "overshoot_pct": 21.09,
+     "time_offset_frames": 1.37
+    },
+    "use": "bezier"
+   }
+  },
+  {
+   "element": "camera",
+   "property": "translateY",
+   "seg": 1,
+   "startFrame": 4,
+   "endFrame": 31,
+   "unit": "px",
+   "fit": {
+    "kind": "transition",
+    "from": -0.024,
+    "to": -108.125,
+    "overshootPct": 24.2,
+    "family": "spring/back",
+    "bezier": {
+     "cubicBezier": [
+      0.097,
+      0.683,
+      0.828,
+      1.637
+     ],
+     "rmse": 0.0183,
+     "nearestNamed": "easeOutBack",
+     "namedRmse": 0.1111
+    },
+    "spring": {
+     "damping": 5.37,
+     "stiffness": 28.4,
+     "mass": 1,
+     "rmse": 0.0673,
+     "zeta": 0.504,
+     "overshoot_pct": 16.01,
+     "time_offset_frames": -2.0
+    },
+    "use": "spring"
+   }
+  },
+  {
+   "element": "camera",
+   "property": "rotate",
+   "seg": 1,
+   "startFrame": 5,
+   "endFrame": 17,
+   "unit": "deg",
+   "fit": {
+    "kind": "transition",
+    "from": -0.0069,
+    "to": -0.6756,
+    "overshootPct": 0.0,
+    "family": "in",
+    "bezier": {
+     "cubicBezier": [
+      0.311,
+      -1.5,
+      0.0,
+      -1.313
+     ],
+     "rmse": 0.1599,
+     "nearestNamed": "easeInCubic",
+     "namedRmse": 0.5632
+    },
+    "spring": {
+     "damping": 0.5,
+     "stiffness": 22.9,
+     "mass": 1,
+     "rmse": 0.5642,
+     "zeta": 0.052,
+     "overshoot_pct": 84.83,
+     "time_offset_frames": 2.0
+    },
+    "use": "bezier"
+   }
+  },
+  {
+   "element": "camera",
+   "property": "rotate",
+   "seg": 2,
+   "startFrame": 21,
+   "endFrame": 31,
+   "unit": "deg",
+   "fit": {
+    "kind": "transition",
+    "from": -0.6547,
+    "to": 0.6087,
+    "overshootPct": 0.0,
+    "family": "in",
+    "bezier": {
+     "cubicBezier": [
+      0.321,
+      -1.5,
+      0.701,
+      -1.5
+     ],
+     "rmse": 0.2464,
+     "nearestNamed": "easeInExpo",
+     "namedRmse": 0.9142
+    },
+    "spring": {
+     "damping": 8.42,
+     "stiffness": 1.8,
+     "mass": 1,
+     "rmse": 0.94,
+     "zeta": 3.103,
+     "overshoot_pct": 0.0,
+     "time_offset_frames": 2.0
+    },
+    "use": "bezier"
+   }
+  },
+  {
+   "element": "camera",
+   "property": "translateX",
+   "seg": 2,
+   "startFrame": 21,
+   "endFrame": 31,
+   "unit": "px",
+   "fit": {
+    "kind": "transition",
+    "from": -7.665,
+    "to": 2.167,
+    "overshootPct": 0.0,
+    "family": "in",
+    "bezier": {
+     "cubicBezier": [
+      0.488,
+      -0.232,
+      0.672,
+      -1.062
+     ],
+     "rmse": 0.024,
+     "nearestNamed": "easeInExpo",
+     "namedRmse": 0.2459
+    },
+    "spring": {
+     "damping": 0.5,
+     "stiffness": 14.9,
+     "mass": 1,
+     "rmse": 0.3194,
+     "zeta": 0.065,
+     "overshoot_pct": 81.55,
+     "time_offset_frames": 2.0
+    },
+    "use": "bezier"
+   }
+  }
+ ]
+}

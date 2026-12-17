@@ -1,0 +1,165 @@
+{
+ "name": "r1_pill_shift",
+ "fps": 30,
+ "frameSize": [
+  960,
+  540
+ ],
+ "rois": {
+  "pill": {
+   "box": [
+    330.0,
+    180.0,
+    262.0,
+    131.0
+   ],
+   "anchor": "start"
+  }
+ },
+ "rows": [
+  {
+   "element": "pill",
+   "property": "translateX",
+   "seg": 1,
+   "startFrame": 0,
+   "endFrame": 21,
+   "unit": "px",
+   "fit": {
+    "kind": "transition",
+    "from": 0.0,
+    "to": -231.395,
+    "overshootPct": 0.0,
+    "family": "in-out",
+    "bezier": {
+     "cubicBezier": [
+      0.645,
+      0.312,
+      0.057,
+      0.971
+     ],
+     "rmse": 0.006,
+     "nearestNamed": "ease",
+     "namedRmse": 0.0869
+    },
+    "spring": {
+     "damping": 13.61,
+     "stiffness": 72.5,
+     "mass": 1,
+     "rmse": 0.0392,
+     "zeta": 0.799,
+     "overshoot_pct": 1.53,
+     "time_offset_frames": 2.0
+    },
+    "use": "bezier"
+   }
+  },
+  {
+   "element": "pill",
+   "property": "opacity",
+   "seg": 1,
+   "startFrame": 1,
+   "endFrame": 11,
+   "unit": "",
+   "fit": {
+    "kind": "transition",
+    "from": 0.994,
+    "to": 0.953,
+    "overshootPct": 287.8,
+    "family": "spring/back",
+    "bezier": {
+     "cubicBezier": [
+      0.503,
+      1.0,
+      0.0,
+      1.0
+     ],
+     "rmse": 1.1591,
+     "nearestNamed": "easeOutBack",
+     "namedRmse": 1.1227
+    },
+    "spring": {
+     "damping": 0.5,
+     "stiffness": 181.5,
+     "mass": 1,
+     "rmse": 0.7106,
+     "zeta": 0.019,
+     "overshoot_pct": 94.34,
+     "time_offset_frames": -0.01
+    },
+    "use": "spring"
+   }
+  },
+  {
+   "element": "pill",
+   "property": "scale",
+   "seg": 1,
+   "startFrame": 1,
+   "endFrame": 21,
+   "unit": "\u00d7",
+   "fit": {
+    "kind": "transition",
+    "from": 0.9996,
+    "to": 0.6617,
+    "overshootPct": 0.0,
+    "family": "in-out",
+    "bezier": {
+     "cubicBezier": [
+      0.601,
+      0.131,
+      0.197,
+      0.871
+     ],
+     "rmse": 0.0009,
+     "nearestNamed": "ease-in-out",
+     "namedRmse": 0.0839
+    },
+    "spring": {
+     "damping": 10.25,
+     "stiffness": 46.8,
+     "mass": 1,
+     "rmse": 0.0307,
+     "zeta": 0.749,
+     "overshoot_pct": 2.87,
+     "time_offset_frames": 2.0
+    },
+    "use": "bezier"
+   }
+  },
+  {
+   "element": "pill",
+   "property": "translateY",
+   "seg": 1,
+   "startFrame": 3,
+   "endFrame": 21,
+   "unit": "px",
+   "fit": {
+    "kind": "transition",
+    "from": 0.232,
+    "to": 8.387,
+    "overshootPct": 0.0,
+    "family": "in-out",
+    "bezier": {
+     "cubicBezier": [
+      0.542,
+      0.247,
+      0.104,
+      0.734
+     ],
+     "rmse": 0.0072,
+     "nearestNamed": "ease-out",
+     "namedRmse": 0.0772
+    },
+    "spring": {
+     "damping": 17.56,
+     "stiffness": 88.1,
+     "mass": 1,
+     "rmse": 0.0217,
+     "zeta": 0.936,
+     "overshoot_pct": 0.02,
+     "time_offset_frames": 1.55
+    },
+    "use": "bezier"
+   }
+  }
+ ]
+}

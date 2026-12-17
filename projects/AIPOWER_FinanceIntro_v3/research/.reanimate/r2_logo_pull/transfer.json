@@ -1,0 +1,57 @@
+{
+ "ref": "/root/.claude/uploads/3721e201-4f28-5eac-bc04-0b6d9b1f3d3b/51a21525-2aOboRK6uBv12gzbTSee4H17GQ7R8ad37DDYpVvE.mp4",
+ "fps": 30,
+ "start": "0.0",
+ "duration": 0.5,
+ "crop": null,
+ "width": 960,
+ "rois": {
+  "logo": {
+   "box": [
+    319.0,
+    217.0,
+    326.0,
+    102.0
+   ],
+   "anchor": "start"
+  }
+ },
+ "camera": false,
+ "exclude": [],
+ "fidelity": "mixed",
+ "dest": "AIPOWER v3 Remotion 1920x1080@30",
+ "frameSize": [
+  960,
+  540
+ ],
+ "rows": [
+  {
+   "element": "logo",
+   "property": "opacity",
+   "seg": 1,
+   "startFrame": 0,
+   "endFrame": 5,
+   "cross10_50_90": null,
+   "startMs": 0,
+   "durationMs": 167,
+   "unit": "",
+   "fit": {
+    "kind": "there-and-back",
+    "peak": 0.0
+   },
+   "remotion": "// logo_opacity_1: there-and-back to 0.0 between frames 0\u20135; keyframe it from the track",
+   "easingTs": {
+    "samples": 7,
+    "start": 1,
+    "end": 1,
+    "change": 0,
+    "delayMs": 0,
+    "visibleDurationMs": 167,
+    "overshootPct": 0,
+    "verdict": "no motion",
+    "note": "visibleDurationMs = time until within 1% of the final value; durationMs in bestFits is the fitted declared duration",
+    "bestFits": []
+   }
+  }
+ ]
+}

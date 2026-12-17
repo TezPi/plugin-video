@@ -1,0 +1,397 @@
+{
+ "ref": "/root/.claude/uploads/3721e201-4f28-5eac-bc04-0b6d9b1f3d3b/7330a68c-2aOboRK6uBvMw5T10KWMfIPU7oSbNTrj3EkCuFIe.mp4",
+ "fps": 30,
+ "start": "2.95",
+ "duration": 0.75,
+ "crop": null,
+ "width": 960,
+ "rois": {
+  "pill": {
+   "box": [
+    330.0,
+    180.0,
+    262.0,
+    131.0
+   ],
+   "anchor": "start"
+  }
+ },
+ "camera": false,
+ "exclude": [],
+ "fidelity": "mixed",
+ "dest": "AIPOWER v3 Remotion 1920x1080@30",
+ "frameSize": [
+  960,
+  540
+ ],
+ "rows": [
+  {
+   "element": "pill",
+   "property": "translateX",
+   "seg": 1,
+   "startFrame": 0,
+   "endFrame": 21,
+   "cross10_50_90": [
+    3.42,
+    7.63,
+    11.9
+   ],
+   "startMs": 0,
+   "durationMs": 700,
+   "unit": "px",
+   "fit": {
+    "kind": "transition",
+    "from": 0.0,
+    "to": -231.395,
+    "overshootPct": 0.0,
+    "family": "in-out",
+    "bezier": {
+     "cubicBezier": [
+      0.645,
+      0.312,
+      0.057,
+      0.971
+     ],
+     "rmse": 0.006,
+     "nearestNamed": "ease",
+     "namedRmse": 0.0869
+    },
+    "spring": {
+     "damping": 13.61,
+     "stiffness": 72.5,
+     "mass": 1,
+     "rmse": 0.0392,
+     "zeta": 0.799,
+     "overshoot_pct": 1.53,
+     "time_offset_frames": 2.0
+    },
+    "use": "bezier",
+    "tokens": {
+     "curve": {
+      "token": "yCurve",
+      "rmse": 0.0911
+     },
+     "spring": {
+      "token": "SPRING_HEAVY_CINEMATIC",
+      "rmse": 0.0797
+     }
+    }
+   },
+   "remotion": "const pill_translateX_1 = interpolate(frame, [0, 21], [0.0, -231.395], {easing: Easing.bezier(0.645, 0.312, 0.057, 0.971), extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});",
+   "easingTs": {
+    "samples": 22,
+    "start": 0,
+    "end": -231.395,
+    "change": -231.395,
+    "delayMs": 0,
+    "visibleDurationMs": 667,
+    "overshootPct": 0,
+    "verdict": "cubic-bezier(0.4,0,0.2,1) material standard over ~700ms (approximate)",
+    "note": "visibleDurationMs = time until within 1% of the final value; durationMs in bestFits is the fitted declared duration",
+    "bestFits": [
+     {
+      "name": "cubic-bezier(0.4,0,0.2,1) material standard",
+      "rmse": 0.0364,
+      "durationMs": 700
+     },
+     {
+      "name": "ease",
+      "rmse": 0.0745,
+      "durationMs": 767
+     },
+     {
+      "name": "cubic-bezier(0.2,0,0,1) material emphasized",
+      "rmse": 0.1031,
+      "durationMs": 1067
+     },
+     {
+      "name": "ease-out",
+      "rmse": 0.1035,
+      "durationMs": 667
+     },
+     {
+      "name": "cubic-bezier(0.5,1,0.89,1) easeOutQuad",
+      "rmse": 0.1106,
+      "durationMs": 733
+     }
+    ]
+   }
+  },
+  {
+   "element": "pill",
+   "property": "opacity",
+   "seg": 1,
+   "startFrame": 1,
+   "endFrame": 11,
+   "cross10_50_90": [
+    1.24,
+    3.31,
+    3.92
+   ],
+   "startMs": 33,
+   "durationMs": 333,
+   "unit": "",
+   "fit": {
+    "kind": "transition",
+    "from": 0.994,
+    "to": 0.953,
+    "overshootPct": 287.8,
+    "family": "spring/back",
+    "bezier": {
+     "cubicBezier": [
+      0.503,
+      1.0,
+      0.0,
+      1.0
+     ],
+     "rmse": 1.1591,
+     "nearestNamed": "easeOutBack",
+     "namedRmse": 1.1227
+    },
+    "spring": {
+     "damping": 0.5,
+     "stiffness": 181.5,
+     "mass": 1,
+     "rmse": 0.7106,
+     "zeta": 0.019,
+     "overshoot_pct": 94.34,
+     "time_offset_frames": -0.01
+    },
+    "use": "spring",
+    "tokens": {
+     "curve": {
+      "token": "EASE_OUT_BACK_OVERSHOOT",
+      "rmse": 1.1227
+     },
+     "spring": {
+      "token": "SPRING_ELASTIC_CARTOON",
+      "rmse": 0.9793
+     }
+    }
+   },
+   "remotion": "const pill_opacity_1 = interpolate(spring({frame: frame - 0.99, fps, config: {damping: 0.5, stiffness: 181.5, mass: 1}}), [0, 1], [0.994, 0.953]);",
+   "easingTs": {
+    "samples": 13,
+    "start": 1,
+    "end": 0.955,
+    "change": -0.045,
+    "delayMs": 0,
+    "visibleDurationMs": 400,
+    "overshootPct": 266.7,
+    "verdict": "spring-like / back easing (overshoots)",
+    "note": "visibleDurationMs = time until within 1% of the final value; durationMs in bestFits is the fitted declared duration",
+    "bestFits": [
+     {
+      "name": "cubic-bezier(0.34,1.56,0.64,1) easeOutBack",
+      "rmse": 0.9502,
+      "durationMs": 480
+     },
+     {
+      "name": "cubic-bezier(0.23,1,0.32,1) ease-out-quint variant",
+      "rmse": 1.004,
+      "durationMs": 400
+     },
+     {
+      "name": "cubic-bezier(0.22,1,0.36,1) easeOutQuint",
+      "rmse": 1.0046,
+      "durationMs": 400
+     },
+     {
+      "name": "cubic-bezier(0.19,1,0.22,1) 'expo' (common in landing pages)",
+      "rmse": 1.0062,
+      "durationMs": 400
+     },
+     {
+      "name": "cubic-bezier(0.16,1,0.3,1) easeOutExpo",
+      "rmse": 1.0071,
+      "durationMs": 400
+     }
+    ]
+   }
+  },
+  {
+   "element": "pill",
+   "property": "scale",
+   "seg": 1,
+   "startFrame": 1,
+   "endFrame": 21,
+   "cross10_50_90": [
+    5.28,
+    9.5,
+    15.13
+   ],
+   "startMs": 33,
+   "durationMs": 667,
+   "unit": "\u00d7",
+   "fit": {
+    "kind": "transition",
+    "from": 0.9996,
+    "to": 0.6617,
+    "overshootPct": 0.0,
+    "family": "in-out",
+    "bezier": {
+     "cubicBezier": [
+      0.601,
+      0.131,
+      0.197,
+      0.871
+     ],
+     "rmse": 0.0009,
+     "nearestNamed": "ease-in-out",
+     "namedRmse": 0.0839
+    },
+    "spring": {
+     "damping": 10.25,
+     "stiffness": 46.8,
+     "mass": 1,
+     "rmse": 0.0307,
+     "zeta": 0.749,
+     "overshoot_pct": 2.87,
+     "time_offset_frames": 2.0
+    },
+    "use": "bezier",
+    "tokens": {
+     "curve": {
+      "token": "SMOOTH_50_50",
+      "rmse": 0.0816
+     },
+     "spring": {
+      "token": "SPRING_HEAVY_CINEMATIC",
+      "rmse": 0.0941
+     }
+    }
+   },
+   "remotion": "const pill_scale_1 = interpolate(frame, [1, 21], [0.9996, 0.6617], {easing: Easing.bezier(0.601, 0.131, 0.197, 0.871), extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});",
+   "easingTs": {
+    "samples": 22,
+    "start": 1,
+    "end": 0.662,
+    "change": -0.338,
+    "delayMs": 33,
+    "visibleDurationMs": 667,
+    "overshootPct": 0,
+    "verdict": "cubic-bezier(0.4,0,0.2,1) material standard over ~800ms (good fit)",
+    "note": "visibleDurationMs = time until within 1% of the final value; durationMs in bestFits is the fitted declared duration",
+    "bestFits": [
+     {
+      "name": "cubic-bezier(0.4,0,0.2,1) material standard",
+      "rmse": 0.028,
+      "durationMs": 800
+     },
+     {
+      "name": "ease",
+      "rmse": 0.0755,
+      "durationMs": 900
+     },
+     {
+      "name": "cubic-bezier(0.45,0,0.55,1) easeInOutQuad",
+      "rmse": 0.0829,
+      "durationMs": 667
+     },
+     {
+      "name": "ease-in-out",
+      "rmse": 0.0841,
+      "durationMs": 667
+     },
+     {
+      "name": "cubic-bezier(0.77,0,0.175,1) 'power3.inOut' (gsap)",
+      "rmse": 0.0848,
+      "durationMs": 667
+     }
+    ]
+   }
+  },
+  {
+   "element": "pill",
+   "property": "translateY",
+   "seg": 1,
+   "startFrame": 3,
+   "endFrame": 21,
+   "cross10_50_90": [
+    5.93,
+    9.73,
+    16.5
+   ],
+   "startMs": 100,
+   "durationMs": 600,
+   "unit": "px",
+   "fit": {
+    "kind": "transition",
+    "from": 0.232,
+    "to": 8.387,
+    "overshootPct": 0.0,
+    "family": "in-out",
+    "bezier": {
+     "cubicBezier": [
+      0.542,
+      0.247,
+      0.104,
+      0.734
+     ],
+     "rmse": 0.0072,
+     "nearestNamed": "ease-out",
+     "namedRmse": 0.0772
+    },
+    "spring": {
+     "damping": 17.56,
+     "stiffness": 88.1,
+     "mass": 1,
+     "rmse": 0.0217,
+     "zeta": 0.936,
+     "overshoot_pct": 0.02,
+     "time_offset_frames": 1.55
+    },
+    "use": "bezier",
+    "tokens": {
+     "curve": {
+      "token": "yCurve",
+      "rmse": 0.0796
+     },
+     "spring": {
+      "token": "SPRING_HEAVY_CINEMATIC",
+      "rmse": 0.0538
+     }
+    }
+   },
+   "remotion": "const pill_translateY_1 = interpolate(frame, [3, 21], [0.232, 8.387], {easing: Easing.bezier(0.542, 0.247, 0.104, 0.734), extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});",
+   "easingTs": {
+    "samples": 20,
+    "start": 0.085,
+    "end": 8.387,
+    "change": 8.302,
+    "delayMs": 0,
+    "visibleDurationMs": 633,
+    "overshootPct": 0,
+    "verdict": "cubic-bezier(0.4,0,0.2,1) material standard over ~728ms (good fit)",
+    "note": "visibleDurationMs = time until within 1% of the final value; durationMs in bestFits is the fitted declared duration",
+    "bestFits": [
+     {
+      "name": "cubic-bezier(0.4,0,0.2,1) material standard",
+      "rmse": 0.0149,
+      "durationMs": 728
+     },
+     {
+      "name": "ease",
+      "rmse": 0.0531,
+      "durationMs": 823
+     },
+     {
+      "name": "cubic-bezier(0.2,0,0,1) material emphasized",
+      "rmse": 0.0811,
+      "durationMs": 1140
+     },
+     {
+      "name": "ease-out",
+      "rmse": 0.0891,
+      "durationMs": 697
+     },
+     {
+      "name": "ease-in-out",
+      "rmse": 0.0946,
+      "durationMs": 633
+     }
+    ]
+   }
+  }
+ ]
+}
