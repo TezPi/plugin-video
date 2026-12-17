@@ -30,9 +30,11 @@ export const SP = {
   floor: {mass: 1, stiffness: 89.6, damping: 21.5}, // R1 floor dolly
   crit: {mass: 1, stiffness: 200, damping: 28.28, overshootClamping: true}, // data, counters
   ui: {mass: 1, stiffness: 400, damping: 28},
+  soft: {mass: 1, stiffness: 150, damping: 21}, // gentle settle, ~3 % overshoot
 };
 // additions (V2 tokens)
-export const E = {expo: bz(0.16, 1, 0.3, 1), snappy: bz(0.75, 0, 0.25, 1), exit: bz(0.8, 0, 0.85, 1), sine: bz(0.445, 0.05, 0.55, 0.95)};
+export const E = {expo: bz(0.16, 1, 0.3, 1), snappy: bz(0.75, 0, 0.25, 1), exit: bz(0.8, 0, 0.85, 1), sine: bz(0.445, 0.05, 0.55, 0.95),
+  smooth: bz(0.65, 0, 0.35, 1), out: bz(0.22, 1, 0.36, 1), whip: bz(0.7, 0, 0.25, 1)};
 
 export const tw = (f: number, s: number, d: number, e: (t: number) => number = E.expo, a = 0, b = 1) =>
   interpolate(f, [s, s + Math.max(1, d)], [a, b], {easing: e, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -150,12 +152,12 @@ export const Player: React.FC<{src: string; w: number; h: number; startFrom?: nu
 export const RingPill: React.FC<{value: number; dec?: number; unit?: string; label?: string; icon: React.ReactNode; at: number; p?: number; dark?: boolean; size?: number; accent?: string; prefix?: string}> = ({value, dec = 0, unit = '', label, icon, at, p = 0.75, dark = true, size = 1, accent}) => {
   const f = useCurrentFrame();
   const k = tw(f, at, 18, E.expo); // count ~18 f (R1)
-  const appear = sp(f, at - 2, SP.ui);
+  const appear = sp(f, at - 3, SP.soft);
   const R = 30 * size;
   const L = 2 * Math.PI * R;
   const col = accent ?? (dark ? '#FFFFFF' : K.brand);
   return (
-    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 * size, opacity: tw(f, at - 2, 6), transform: `scale(${mix(0.7, 1, appear)})`}}>
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 * size, opacity: tw(f, at - 3, 12, E.out), transform: `translateY(${(1 - appear) * 26}px) scale(${mix(0.86, 1, appear)})`, filter: appear < 0.9 ? `blur(${(0.9 - appear) * 10}px)` : undefined}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 16 * size, padding: `${12 * size}px ${30 * size}px ${12 * size}px ${12 * size}px`, borderRadius: 999,
         background: dark ? 'rgba(22,23,30,0.92)' : '#fff', border: dark ? '2px solid rgba(255,255,255,0.16)' : '2px solid rgba(37,63,158,0.12)', boxShadow: dark ? `0 0 ${30 * size}px rgba(159,176,255,0.18), inset 0 0 0 1px rgba(255,255,255,0.04)` : '0 20px 40px -24px rgba(20,24,40,0.45)'}}>
         <div style={{position: 'relative', width: R * 2 + 8, height: R * 2 + 8}}>
@@ -312,5 +314,140 @@ export const Chip: React.FC<{text: string; tone?: 'mint' | 'grey' | 'brand' | 'w
     <span style={{display: 'inline-flex', alignItems: 'center', gap: size * 0.3, padding: `${size * 0.22}px ${size * 0.6}px`, borderRadius: 999, background: bg, color: fg, fontFamily: FONT, fontWeight: 700, fontSize: size, whiteSpace: 'nowrap'}}>
       {icon && <Ico n={icon} s={size * 0.95} c={fg} sw={2.4} />}{text}
     </span>
+  );
+};
+
+// ================= v3.1 additions: footage grounds, title variants, soft entrances, 3D icons =================
+
+// Footage as the ground (user's media instead of flat white). dark: dimmed under light UI; frost: heavy blur, light;
+// full: the shot itself with a gradient for type. Slowed (0.6x) so a 6 s proxy covers a scene and reads calmer.
+export const Bg: React.FC<{src: string; mode: 'dark' | 'frost' | 'full'; rate?: number; from?: number; pos?: string; dim?: number}> = ({src, mode, rate = 0.6, from = 0, pos = '50% 50%', dim = 1}) => {
+  const f = useCurrentFrame();
+  const st: React.CSSProperties = {...fill, width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos};
+  const media = src.endsWith('.jpg') ? <Img src={staticFile(src)} style={st} /> : <OffthreadVideo src={staticFile(src)} startFrom={from} playbackRate={rate} muted style={st} />;
+  const filt = mode === 'dark' ? `brightness(${0.5 - 0.12 * dim}) saturate(0.8)` : mode === 'frost' ? 'blur(34px) saturate(0.7) brightness(1.06)' : 'brightness(0.8) saturate(0.92)';
+  const over = mode === 'dark'
+    ? 'radial-gradient(90% 80% at 50% 45%, rgba(14,16,28,0.25) 0%, rgba(11,12,18,0.72) 100%)'
+    : mode === 'frost'
+      ? 'radial-gradient(85% 75% at 50% 45%, rgba(246,247,250,0.72) 0%, rgba(232,235,241,0.6) 100%)'
+      : 'linear-gradient(180deg, rgba(8,9,14,0.45) 0%, rgba(8,9,14,0) 32%, rgba(8,9,14,0) 52%, rgba(8,9,14,0.72) 100%)';
+  return (
+    <div style={{...fill, overflow: 'hidden', background: mode === 'frost' ? K.light : K.dark}}>
+      <div style={{...fill, filter: filt, transform: `scale(${mode === 'frost' ? 1.2 : 1.06 - 0.0004 * f}) translateX(${mode === 'frost' ? 0 : -0.25 * f}px)`}}>{media}</div>
+      <div style={{...fill, background: over}} />
+    </div>
+  );
+};
+
+// 3D icon from the user's library (assets/icon3d), with a slow float
+export const Icon3D: React.FC<{n: string; s: number; at?: number; float?: boolean}> = ({n, s, at = 0, float = true}) => {
+  const f = useCurrentFrame();
+  const k = sp(f, at, SP.soft);
+  return (
+    <Img src={staticFile(`icon3d/${n}.png`)} style={{width: s, height: s, objectFit: 'contain', display: 'block', opacity: tw(f, at, 10, E.out),
+      transform: `translateY(${(1 - k) * 40 + (float ? Math.sin((f - at) / 22) * 6 : 0)}px) scale(${mix(0.6, 1, k)}) rotate(${(1 - k) * -14}deg)`, filter: 'drop-shadow(0 24px 30px rgba(10,14,40,0.35))'}} />
+  );
+};
+
+// Soft entrance: rises a little out of blur on a gentle spring (no pop)
+export const Pop: React.FC<{at: number; children: React.ReactNode; y?: number; style?: React.CSSProperties}> = ({at, children, y = 28, style}) => {
+  const f = useCurrentFrame();
+  const k = sp(f, at, SP.soft);
+  return <div style={{...style, opacity: tw(f, at, 12, E.out), transform: `${style?.transform ?? ''} translateY(${(1 - k) * y}px) scale(${mix(0.94, 1, k)})`, filter: k < 0.92 ? `blur(${(0.92 - k) * 12}px)` : undefined}}>{children}</div>;
+};
+
+type TT = {text: string; at: number; size?: number; color?: string; accent?: Record<string, string>; weight?: number; align?: 'center' | 'left'};
+const wordStyle = (size: number, weight: number, color: string, align: string): React.CSSProperties => ({fontFamily: FONT, fontSize: size, fontWeight: weight, letterSpacing: '-0.025em', lineHeight: 1.24, color, textAlign: align as 'left', whiteSpace: 'nowrap'});
+
+// Words rise out of a mask line, 3 f apart, with a small settle rotation
+export const Rise: React.FC<TT> = ({text, at, size = 88, color = K.ink, accent = {}, weight = 700, align = 'center'}) => {
+  const f = useCurrentFrame();
+  return (
+    <div style={wordStyle(size, weight, color, align)}>
+      {text.split(' ').map((w, i) => {
+        if (w === '/') return <br key={i} />;
+        const k = tw(f, at + i * 3, 20, E.out);
+        return (
+          <span key={i} style={{display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', paddingTop: '0.34em', marginTop: '-0.34em', paddingBottom: '0.14em', marginBottom: '-0.14em', marginRight: '0.24em'}}>
+            <span style={{display: 'inline-block', color: accent[w] ?? color, transform: `translateY(${(1 - k) * 115}%) rotate(${(1 - k) * 6}deg)`, transformOrigin: '0% 100%'}}>{w}</span>
+          </span>
+        );
+      })}
+    </div>
+  );
+};
+
+// Characters cascade in (1 f apart) out of blur
+export const Cascade: React.FC<TT> = ({text, at, size = 88, color = K.ink, accent = {}, weight = 700, align = 'center'}) => {
+  const f = useCurrentFrame();
+  let n = 0;
+  return (
+    <div style={wordStyle(size, weight, color, align)}>
+      {text.split(' ').map((w, i) => (
+        <span key={i} style={{display: 'inline-block', marginRight: '0.24em', color: accent[w] ?? color}}>
+          {Array.from(w).map((ch, j) => {
+            const k = tw(f, at + n++ * 0.9, 16, E.out);
+            return <span key={j} style={{display: 'inline-block', opacity: k, transform: `translateY(${(1 - k) * 0.4}em)`, filter: k < 0.97 ? `blur(${(1 - k) * 9}px)` : undefined}}>{ch}</span>;
+          })}
+        </span>
+      ))}
+    </div>
+  );
+};
+
+// The line tracks in from wide letter-spacing out of blur
+export const Track: React.FC<TT> = ({text, at, size = 84, color = K.ink, accent = {}, weight = 700, align = 'center'}) => {
+  const f = useCurrentFrame();
+  const k = tw(f, at, 28, E.out);
+  return (
+    <div style={{...wordStyle(size, weight, color, align), letterSpacing: `${mix(0.42, -0.025, k)}em`, opacity: tw(f, at, 14, E.out), filter: k < 0.98 ? `blur(${(1 - k) * 12}px)` : undefined}}>
+      {text.split(' ').map((w, i) => <span key={i} style={{color: accent[w] ?? color}}>{w}{i < text.split(' ').length - 1 ? ' ' : ''}</span>)}
+    </div>
+  );
+};
+
+// Soft-edged wipe left to right with a small slide
+export const Wipe: React.FC<TT> = ({text, at, size = 88, color = K.ink, accent = {}, weight = 700, align = 'center'}) => {
+  const f = useCurrentFrame();
+  const p = tw(f, at, 24, E.smooth);
+  const x = mix(-25, 125, p);
+  const m = `linear-gradient(90deg, #000 ${x - 25}%, transparent ${x}%)`;
+  return (
+    <div style={{...wordStyle(size, weight, color, align), WebkitMaskImage: m, maskImage: m, transform: `translateX(${(1 - tw(f, at, 28, E.out)) * -40}px)`}}>
+      {text.split(' ').map((w, i) => <span key={i} style={{color: accent[w] ?? color}}>{w}{i < text.split(' ').length - 1 ? ' ' : ''}</span>)}
+    </div>
+  );
+};
+
+// Digits scramble and resolve into the words, left to right ("a report that is all numbers")
+export const Scramble: React.FC<TT> = ({text, at, size = 96, color = '#fff', weight = 700}) => {
+  const f = useCurrentFrame();
+  return (
+    <div style={{...wordStyle(size, weight, color, 'left'), fontVariantNumeric: 'tabular-nums'}}>
+      {Array.from(text).map((ch, i) => {
+        const show = at + i * 0.6;
+        const done = at + 8 + i * 1.3;
+        if (f < show) return <span key={i} style={{opacity: 0}}>{ch}</span>;
+        if (f >= done || ch === ' ') return <span key={i}>{ch}</span>;
+        const d = Math.floor(random(`sc${i}-${Math.floor(f / 2)}`) * 10);
+        return <span key={i} style={{color: K.glow, opacity: 0.85}}>{d}</span>;
+      })}
+    </div>
+  );
+};
+
+// Three horizontal slices settle from offsets (error / alert beat)
+export const Glitch: React.FC<TT> = ({text, at, size = 88, color = '#fff', weight = 700, align = 'left'}) => {
+  const f = useCurrentFrame();
+  const k = tw(f, at, 14, E.out);
+  const on = f >= at && (f - at > 6 || (f - at) % 2 === 0);
+  const bands: [number, number][] = [[0, 36], [36, 68], [68, 100]];
+  return (
+    <div style={{position: 'relative', opacity: on ? 1 : 0}}>
+      <div style={{...wordStyle(size, weight, color, align), visibility: 'hidden'}}>{text}</div>
+      {bands.map(([a, b], i) => (
+        <div key={i} style={{...abs, left: 0, top: 0, ...wordStyle(size, weight, color, align), clipPath: `inset(${a}% -5% ${100 - b}% -5%)`, transform: `translateX(${(1 - k) * vr(`gl${i}`, 60)}px)`}}>{text}</div>
+      ))}
+    </div>
   );
 };

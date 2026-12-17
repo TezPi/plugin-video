@@ -7,3 +7,9 @@
 - **Fix that generalises:** a pill row's connectors align to the ring centre, not the pill+label box; a spawn never starts while the slot it needs is occupied.
 - **Surprised me:** the user's "no blank bars" note was the strongest lever: once every widget had to show a real figure, the screens themselves dictated the layouts.
 - **Next time:** read the reference sheets for the measured beats first, then decide which rows get which mechanism; render transition-midpoint stills (sibling spawns, morphs) in the first pass, not only settled frames.
+
+## 2026-12-17: same piece, round 2 of v3 (user: stiff, repetitive, too white, rows 16/17 broken)
+
+- **Tells caught:** hard cuts everywhere read as "stiff" even when each scene moved well; one mechanism (pill row + bracket) used 8 times; one title entrance used ~30 times; entrance pops (70 % → 100 % in 6 f); fast morphs (8 f); a stack that stepped; a panel growing over its own sentence; badge text overflowing tiles; an empty dashed outline; empty-state product screens shown whole.
+- **Fix that generalises:** count mechanism uses across the whole film before building (cap 2); joins are a first-class system (overlap + kinds, never the same twice in a row); every entrance gets blur + a gentle spring, never a scale pop; any outline/ghost shape must carry a label or number.
+- **Next time:** build a mechanism-count table and a join table alongside the row plan, and render transition midpoints in the first stills pass.

@@ -16,7 +16,8 @@ A new edit of the same script, VO and source media. v2 (`../AIPOWER_FinanceIntro
 - **Keynote staging (R3):** one idea per screen, centred, one hero object. Light grey ground `#EEF0F4` for answers, near-black `#0B0C10` for totals and the brand close.
 - **Live widgets carry data (R1):** ring pills with counters, spawning siblings, brackets into a total. No blank bars: every widget shows demo figures taken from (or consistent with) the product screen in the same row.
 - **Product screens as objects:** cards that land with the measured R3 spring, planes on a tilted floor (R1 dolly), tiles in a drifting wall (R3).
-- **Colour:** neutrals + logo blue `#253F9E`; mint `#1FBF8F` only on "done / OK" pills. Footage plays inside rounded player cards, never full-bleed.
+- **Colour:** neutrals + logo blue `#253F9E`; mint `#1FBF8F` only on "done / OK" pills.
+- **Grounds (round 2):** 27 of 33 scenes stand on the user's footage or photos (`Bg`: dimmed, frosted or full); 3D icons from the user's library (`assets/icon3d`) as focal objects in 6 scenes; scenes are joined by 10 overlapping transition kinds (`Main.tsx`).
 
 ## Structure
 

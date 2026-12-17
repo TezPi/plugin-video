@@ -22,39 +22,42 @@ v2 is kept as the backup/demo. v3 shares the VO, the script and the source media
 | `HERO_WORD` | R3 0.3–1.4 s (prior clean measurement) | scale 0.69→1, 15 f, `(0.114,0.564,0.342,0.938)`; opacity 11 f |
 | Read from sheets | R1 pill count ~18 f, bracket ~8 f, mosaic ~6 f; R2 typing ~2.3 f/char, sparkle wipe ~10 f; R3 card→pill morph ~12 f, label roll ~6 f | — |
 
-## Row → mechanism → data
+## Row → mechanism → ground (v3.1, after review: no mechanism more than twice, footage instead of flat white)
 
-| Row | Mechanism | Data on screen |
-|---|---|---|
-| 1 | Footage card on a tilted floor, `FLOOR_DOLLY` (R1); words drop and recede, accent grows (R3) | — |
-| 2–3 | R1 pills: count up, `PILL_SHIFT`, siblings spawn; bracket into a falling health score | 127 trang báo cáo · −320 tr tiền mặt · 18 chứng từ thiếu → điểm sức khỏe 42/100 |
-| 4 | R3 logo big → lockup, wordmark slides out; three R1 pills bracket into it | Chuyên gia · Công nghệ · AI |
-| 5,10,15,21,27 | R3 video player card lands (`CARD_LAND`), title words drop, a caption types inside the player | — |
-| 6 | nd-01 on the tilted floor (R1) → frontal 360° ring of six scores | Sinh lời 5/5 … Thuế & tuân thủ 2/5 |
-| 7 | Radar widget draws; R1 pills spawn | Tốt 2 · Theo dõi 2 · Cần xử lý 2 |
-| 8 | nd-07 card; task card lands then morphs to a pill row (R3) | Chốt thuế & BH · Kế toán · 1 ngày làm việc |
-| 9 | Giant typed question, `CARET_PAN` (R2); shrinks into the input; answer types | "Doanh thu tháng 11: 1.542,9 triệu, +5,1 %" |
-| 11 | nd-03 on the floor → frontal weekly bars, lowest week glows (R1 bar glow) | 13 tuần, thấp nhất 3,91 tỷ, mức nên giữ 2,29 |
-| 12 | Timer card ring counts runway, morphs to "An toàn" pill (R3) | Đủ chi ~4 tháng · an toàn đến 28/02/2027 |
-| 13 | R1 pill trio + bracket into a share | Tiền bị giữ 2,96 tỷ = kho 1,16 + trả trước 1,80 → 64 % tiền trên sổ |
-| 14 | Video card + words; pill counter | Lấy lại ~0,6 tỷ |
-| 16 | R2 sentence with an icon inside it; cursor clicks; icon becomes the tilted upload panel | 4 file · 12,4 MB |
-| 17 | R2 file icons burst in an orbit then file into the list; counter | 34 file → 55 chứng từ |
-| 18 | ktt-07; AI entry card morphs to "Đã kiểm tra" pill (R3 label roll) | Nợ 11213 / Có 131111 · 9.720.000 ₫ |
-| 19 | R3 wall of month archive tiles, `GRID_DRIFT`, isolate one | T1–T12/2026 · file counts |
-| 20 | R1 pills with rings + bracket into the month's progress | Chứng từ 34/34 · Hạch toán 51/55 · Báo cáo 2/2 → 96 % |
-| 22 | ktt-03 card → rebuilt reconciliation table, R3 selection box on the mismatch | Lệch 11.126.569 ₫ (ktt-03's own figure) |
-| 23 | R3 timer card counts down, morphs to a pill | Hạn nộp 21/12/2026 · còn 5 ngày → Đã kê khai |
-| 24 | R3 tile → widget: list row expands into the monthly report | 11/2026 · 2/2 · Đã phát hành |
-| 25 | R3 cards land in a stack, newest on top | ktt-17's four real circulars with dates |
-| 26 | R1 icon → pixel mosaic → lock with glow; log lines type | ktt-19 entries |
-| 28 | R1 pills: two expert roles with project counts | 4 dự án · 2 doanh nghiệp |
-| 29 | Video card; R2 typed line with `CARET_PAN` across four terms | — |
-| 30 | R2 sparkle wipe; chat card and data card | 76/242 ô đã nhập · 8 phép kiểm |
-| 31 | R3 morph: draft card → "Chuyên gia duyệt" pill; signature | Bản 3 · 30/11/2026 |
-| 32 | R1 option pills spawn with status chips (nd-07) | Gửi kỳ hạn · Rút lợi nhuận · Đầu tư máy · Trả trước NCC |
-| 33 | R1 four pills with counts, bracket into "một quy trình" | 34 chứng từ · 55 bút toán · 2 báo cáo · 1 tư vấn |
-| 34 | R3 phrase cycle: each phrase drops in, recedes as the next grows | — |
-| 35 | Video card + hero words | — |
-| 36 | R3 wall of all screens, `GRID_DRIFT`, pull to the logo | — |
-| 37 | R1 "Start" glow button + R2 search-bar CTA typed, cursor click | ĐĂNG KÝ TƯ VẤN NGAY |
+| Row | Ground | Mechanism | Title |
+|---|---|---|---|
+| 1 | crypto_desk, dark | footage on a tilted floor, `FLOOR_DOLLY` (1/2) | R3 drop |
+| 2–3 | desk photo → market_screens, dark | R1 pill row + bracket into the score 42/100 (only use) | — |
+| 4 | light | logo forms; 3D file / chart / bulb icons; the three pillars light on the VO | logo |
+| 5 P1 | laptop_calc, full | title made of digits that resolve into words | scramble |
+| 6–7 | fin_reports, frost | nd-01 on the floor (2/2) → 360° ring → ring steps left, verdict bar fills 2/2/2 | rise → track |
+| 8 | man_calc, dark | the action unfolds from a rule into a card; nd-07 behind | — |
+| 9 | laptop_calc, frost | giant typed question, `CARET_PAN` (1/2) → shrinks into cs-06's field | typed |
+| 10 P2 | paper_charts, split | split screen; profit counts up, the bank balance drains 486 → 12 tr | split |
+| 11–12 | charts_top, dark | nd-03 card, camera dives into its chart, chart goes live; runway card → pill morph (1/2) | cascade → track |
+| 13 | market_screens, dark | one bar of held capital splits into stock and prepayments; nd-04 beside | R3 drop |
+| 14 | man_calc, full | glass panel slides in: 0,6 tỷ can be freed | rise |
+| 15 P3 | binders, full | unresolved papers scatter out of the centre | R3 drop |
+| 16 | desk photo, frost | 3D folder inside the sentence; click lifts the sentence; upload panel grows out of the folder; cs-08 beside | R3 drop |
+| 17 | binders, dark | files fly into orbit round the robot, get taken in one by one, stream into ktt-05 | track |
+| 18 | crypto_desk, dark | scan line reads ktt-07; entry lines fly into the journal card; accountant's stamp | cascade |
+| 19 | light | search types the month; archive drum spins and stops on 11/2026; ktt-16 wipes open | rise |
+| 20 | fin_reports, dark | cs-05 beside a checklist whose rings fill 34/34, 51/55, 2/2 → 96 % | R3 drop |
+| 21 P4 | market_screens, dark | error notifications stack in from the right | glitch |
+| 22 | paper_charts, dark | reconciliation rows resolve, results flip in, R3 selection box | wipe |
+| 23 | man_calc, frost | 3D calendar; odometer rolls 30 → 5 days; ktt-12 + checklist ticks itself | track |
+| 24 | charts_top, frost | ktt-13 list row grows into the monthly report (tile → widget) | rise |
+| 25 | desk photo, dark | circulars land and stack, the stack eases back | cascade |
+| 26 | dark | user icon breaks into pixels, resolves as the 3D lock; roles; log types | R3 drop |
+| 27 P5 | dark + meeting_top frame | tall footage frame wipes down; the CFO seat is drawn empty | cascade |
+| 28 | man_calc, dark | KTT and CFO cards flip in on the VO; cfo-01 rises | wipe |
+| 29 | fin_reports, full | typed line over the footage, `CARET_PAN` (2/2) | typed |
+| 30 | charts_top, dark | cfo-02 / cfo-04 on tilted planes; counters | rise |
+| 31 | paper_charts, frost | draft card → sign-off pill (2/2), signature | track |
+| 32 | meeting_top, dark | nd-07's four options fan out of one stack | wipe |
+| 33 | dark | one glowing line runs through four nodes, each lights with its 3D icon on the VO | R3 drop |
+| 34 | light | R3 phrase cycle settling into one line | R3 drop |
+| 35 | charts_top, full | growth stroke draws across the footage | wipe |
+| 36–37 | dark | wall of all screens, `GRID_DRIFT`; claim; CTA | R3 drop |
+
+Joins: 10 transition kinds (rack, sparkle, iris, rise, whip L/R/U with velocity-sized directional blur, zoom, pull, soft wipe), about 3 each, never the same twice in a row; hard cuts only into problems 1, 2 and 5. The outgoing scene runs under the incoming one for 14–20 f.

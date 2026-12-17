@@ -15,6 +15,15 @@
 | Navy duotone footage, full-bleed | Footage in rounded player cards with a typed caption |
 | Data widgets added in round 4 | Every widget built from the product screen's own figures from the start |
 
+## Round 2 (your review of v3): smoother, less repetition, footage grounds
+
+- **Stiff / rough motion.** Causes found: hard cuts between almost every scene; pills and chips popping from 70 % scale in 6 f; card → pill morphs over 8–9 f; a card stack that jumped one step at a time. Now: every join overlaps (the outgoing scene keeps playing under the incoming one for 14–20 f) with 10 transition kinds, whips carry a directional blur sized by their speed; entrances rise out of blur on a gentle spring (86 → 100 %, 12 f fades); morphs take 14 f each with a symmetric ease; the stack eases back continuously.
+- **Repeated motion.** The pill-row + bracket ran 8 times, card → pill morph 4, player card 8, floor dolly 3, and every title dropped the same way. Now no mechanism is used more than twice (table in `research/v3-plan.md`), the five problems each have their own device (digit scramble, split screen, scatter, alert stack, empty seat), and titles use 8 entrances (drop, rise, cascade, track, wipe, scramble, split, glitch).
+- **1:00 (row 16).** The folder was a blank white square and the upload panel grew over the sentence. Now the folder is the 3D icon from your library, the click lifts the sentence to the top first, and the panel grows out of the folder below it, beside cs-08.
+- **1:04 (row 17).** File tiles were tiny with text spilling out of the PDF/XML badges, and they faded instead of going anywhere. Now tiles are one size (3D file icon, type + number), they fly in and orbit the robot, are taken in one by one (its counter climbs to 34), and stream into ktt-05 ("34 file → 55 chứng từ").
+- **White grounds.** 27 of 33 scenes now stand on your footage or photos (dimmed, frosted or full); white remains only for the logo, the archive drum and the three-roles line, dark for the lock, the process line and the closing wall.
+- **3D icons** from `icon tổng hợp/icon 3d` (folder, file, chart, bulb, calendar, lock, notebook, chat) are used as focal objects only, in 6 scenes.
+
 ## Motion transferred from the references
 
 Measured with `motion-transfer` (`transfer.py analyze`, ROI + camera tracks, spring/bezier fits); specs in `research/.reanimate/`. Cloned rows keep the measured values:
@@ -28,6 +37,9 @@ Measured with `motion-transfer` (`transfer.py analyze`, ROI + camera tracks, spr
 - **Addition (not in the references):** a 0.4 %/s camera push across every scene. Without it, 7 rows (4, 7, 11, 20, 25, 34, 36) froze for 1–1.5 s after their widget settled while the VO finished; the push keeps those holds alive without new motion.
 
 ## Data on screen (demo figures, consistent with the screenshots)
+
+Added in round 2: profit +486 tr vs bank balance 486 → 12 tr (problem 2) · unresolved papers with status (problem 3) · freed capital 0,6 tỷ = −0,4 kho −0,2 trả trước, turnover 62 → 48 days · CFO hire ~60–80 tr/tháng (problem 5).
+
 
 Health score 42/100 · 360° ring of six scores (avg 3,2/5) · Doanh thu tháng 11: 1.542,9 triệu, +5,1 % · 13 weekly cash bars, lowest 3,91 tỷ vs 2,29 floor · runway ~4 tháng, safe to 28/02/2027 · 2,96 tỷ held = 1,16 kho + 1,80 trả trước → 64 % · 34 file → 55 chứng từ · Nợ 11213 / Có 131111 · 9.720.000 · month progress 96 % · mismatch 11.126.569 ₫ · tax deadline 21/12/2026, 5 days · four real circulars (ktt-17) · access log (ktt-19) · 76/242 cells, 8 checks · four nd-07 options with status.
 

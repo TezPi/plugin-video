@@ -1,89 +1,163 @@
-// v3 film: scenes on the VO timeline. Joins are cuts on the VO (R3 cuts between light and dark beats), the problem
-// player cards push in at their end, and the R2 sparkle sweeps across the cut wherever AI enters.
+// v3.1 film: scenes on the VO timeline, joined by overlapping transitions (no hard cuts except into three problem beats).
+// The outgoing scene runs `TD` frames past the join underneath; the incoming scene enters on top. Ten transition kinds,
+// none twice in a row; whips carry a directional blur sized by their velocity.
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
-
-// DS-3 camera Z drift: a slow push across every scene (0.4 %/s, as in v2), so a settled widget never sits frozen while the VO finishes.
-const Drift: React.FC<{children: React.ReactNode}> = ({children}) => <AbsoluteFill style={{transform: `scale(${1 + useCurrentFrame() * 0.004 / 30})`}}>{children}</AbsoluteFill>;
 import timeline from './timeline.json';
-import {K, SparkleWipe} from './k';
-import {Problem, Row, SP3, V01, V02, V04, V06, V08, V09, V11, V13, V14} from './s1';
-import {ErrorReport, V16, V17, V18, V19, V20, V22, V23, V24, V25, V26} from './s2';
-import {V28, V29, V30, V31, V32, V33, V34, V35, V36} from './s3';
+import {clamp01, E, K, mix, SparkleWipe} from './k';
+import {P1, P2, Row, SP3, V01, V02, V04, V06, V08, V09, V11, V13, V14} from './s1';
+import {P3, P4, V16, V17, V18, V19, V20, V22, V23, V24, V25, V26} from './s2';
+import {P5, V28, V29, V30, V31, V32, V33, V34, V35, V36} from './s3';
+
+// DS-3 camera Z drift: a slow push across every scene (0.4 %/s), so a settled widget never sits frozen while the VO finishes.
+const Drift: React.FC<{children: React.ReactNode}> = ({children}) => <AbsoluteFill style={{transform: `scale(${1 + useCurrentFrame() * 0.004 / 30})`}}>{children}</AbsoluteFill>;
+
+type TK = 'cut' | 'zoom' | 'pull' | 'whipL' | 'whipR' | 'whipU' | 'iris' | 'wipe' | 'rack' | 'rise' | 'spark';
+const TD: Record<TK, number> = {cut: 0, zoom: 16, pull: 16, whipL: 14, whipR: 14, whipU: 14, iris: 20, wipe: 18, rack: 16, rise: 16, spark: 16};
+type FX = {style: React.CSSProperties; blur?: [number, number]};
+const pan = (p: number) => E.whip(p);
+const vel = (p: number) => Math.sin(Math.PI * clamp01(p)) ** 2; // shape of the whip's speed, for the blur
+const inFx = (k: TK, p: number, at: [number, number]): FX => {
+  if (p >= 1 || k === 'cut') return {style: {}};
+  const e = E.out(p);
+  switch (k) {
+    case 'zoom': return {style: {transform: `scale(${mix(0.84, 1, e)})`, opacity: clamp01(p * 2.4), filter: `blur(${(1 - e) * 16}px)`}};
+    case 'pull': return {style: {transform: `scale(${mix(1.22, 1, e)})`, opacity: clamp01(p * 2.4), filter: `blur(${(1 - e) * 14}px)`}};
+    case 'whipL': return {style: {transform: `translateX(${(1 - pan(p)) * 1920}px)`}, blur: [80 * vel(p), 0]};
+    case 'whipR': return {style: {transform: `translateX(${-(1 - pan(p)) * 1920}px)`}, blur: [80 * vel(p), 0]};
+    case 'whipU': return {style: {transform: `translateY(${(1 - pan(p)) * 1080}px)`}, blur: [0, 70 * vel(p)]};
+    case 'iris': {
+      const rr = mix(0, 1400, E.smooth(p));
+      return {style: {clipPath: `circle(${rr}px at ${at[0]}px ${at[1]}px)`, transform: `scale(${mix(1.08, 1, e)})`}};
+    }
+    case 'wipe': {
+      const x = mix(-20, 120, E.smooth(p));
+      const m = `linear-gradient(100deg, #000 ${x - 20}%, transparent ${x}%)`;
+      return {style: {WebkitMaskImage: m, maskImage: m, transform: `translateX(${(1 - e) * 90}px)`}};
+    }
+    case 'rack': return {style: {opacity: clamp01(p * 1.8), filter: `blur(${(1 - e) * 24}px)`, transform: `scale(${mix(1.05, 1, e)})`}};
+    case 'rise': return {style: {transform: `translateY(${(1 - e) * 280}px)`, opacity: clamp01(p * 2.4), filter: `blur(${(1 - e) * 10}px)`}};
+    case 'spark': return {style: {opacity: E.smooth(p)}};
+  }
+  return {style: {}};
+};
+const outFx = (k: TK | null, p: number): FX => {
+  if (!k || p <= 0 || k === 'cut') return {style: {}};
+  const e = E.smooth(p);
+  switch (k) {
+    case 'zoom': return {style: {transform: `scale(${mix(1, 1.35, e)})`, filter: `blur(${e * 18}px)`, opacity: 1 - clamp01((p - 0.35) / 0.65)}};
+    case 'pull': return {style: {transform: `scale(${mix(1, 0.82, e)})`, filter: `blur(${e * 12}px)`, opacity: 1 - clamp01((p - 0.4) / 0.6)}};
+    case 'whipL': return {style: {transform: `translateX(${-pan(p) * 1920}px)`}, blur: [80 * vel(p), 0]};
+    case 'whipR': return {style: {transform: `translateX(${pan(p) * 1920}px)`}, blur: [80 * vel(p), 0]};
+    case 'whipU': return {style: {transform: `translateY(${-pan(p) * 1080}px)`}, blur: [0, 70 * vel(p)]};
+    case 'iris': return {style: {transform: `scale(${mix(1, 0.92, e)})`, filter: `brightness(${1 - 0.45 * e})`}};
+    case 'wipe': return {style: {transform: `translateX(${-e * 90}px)`, filter: `brightness(${1 - 0.3 * e})`}};
+    case 'rack': return {style: {filter: `blur(${e * 24}px)`, opacity: 1 - clamp01((p - 0.5) / 0.5)}};
+    case 'rise': return {style: {transform: `translateY(${-e * 200}px)`, filter: `blur(${e * 8}px)`, opacity: 1 - clamp01((p - 0.3) / 0.7)}};
+    case 'spark': return {style: {}};
+  }
+  return {style: {}};
+};
+// directional blur: an SVG filter per layer, only while it moves
+const Layer: React.FC<{id: string; fx: FX; children: React.ReactNode}> = ({id, fx, children}) => {
+  const b = fx.blur && (fx.blur[0] > 0.5 || fx.blur[1] > 0.5) ? fx.blur : null;
+  const filter = [b ? `url(#${id})` : '', (fx.style.filter as string) ?? ''].join(' ').trim() || undefined;
+  return (
+    <AbsoluteFill style={{...fx.style, filter}}>
+      {b && <svg width={0} height={0} style={{position: 'absolute'}}><defs><filter id={id} x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB"><feGaussianBlur stdDeviation={`${b[0]} ${b[1]}`} /></filter></defs></svg>}
+      {children}
+    </AbsoluteFill>
+  );
+};
+const Trans: React.FC<{i: number; kin: TK; kout: TK | null; len: number; at: [number, number]; children: React.ReactNode}> = ({i, kin, kout, len, at, children}) => {
+  const f = useCurrentFrame();
+  const din = TD[kin];
+  const dout = kout ? TD[kout] : 0;
+  const pin = din ? clamp01(f / din) : 1;
+  const pout = dout ? clamp01((f - (len - dout)) / dout) : 0;
+  return (
+    <Layer id={`to${i}`} fx={outFx(kout, pout)}>
+      <Layer id={`ti${i}`} fx={inFx(kin, pin, at)}>{children}</Layer>
+    </Layer>
+  );
+};
 
 const R = timeline.rows as unknown as Record<number, Row>;
-const P = (n: number, row: number, title: string, src: string | undefined, caption: string): React.FC<SP3> => (p) => (
-  <Problem {...p} n={n} row={row} title={title} src={src} caption={caption} body={src ? undefined : <ErrorReport at={p.r[row].from + 30} />} />
-);
 
-// [rows, component, lead frames (content starts before the VO by this much)]
-const SCENES: [number[], React.FC<SP3>, number][] = [
-  [[1], V01, 0], [[2, 3], V02, 0], [[4], V04, 8],
-  [[5], P(1, 5, 'Báo cáo khó hiểu', 'footage/laptop_calc.mp4', 'Báo cáo toàn số, đọc xong vẫn không biết phải làm gì.'), 0],
-  [[6, 7], V06, 0], [[8], V08, 0], [[9], V09, 6],
-  [[10], P(2, 10, 'Có lợi nhuận – thiếu dòng tiền', 'footage/paper_charts.mp4', 'Sổ sách báo lãi, nhưng tài khoản lại không có tiền.'), 0],
-  [[11, 12], V11, 0], [[13], V13, 0], [[14], V14, 0],
-  [[15], P(3, 15, 'Chứng từ phân tán – thiếu minh bạch', 'footage/binders.mp4', 'Chứng từ thất lạc, không biết kế toán đã làm tới đâu.'), 0],
-  [[16], V16, 0], [[17], V17, 0], [[18], V18, 6], [[19], V19, 0], [[20], V20, 0],
-  [[21], P(4, 21, 'Rủi ro thuế, sai số và bảo mật', undefined, ''), 0],
-  [[22], V22, 0], [[23], V23, 0], [[24], V24, 0], [[25], V25, 0], [[26], V26, 0],
-  [[27], P(5, 27, 'Thiếu nguồn lực quản trị tài chính', 'footage/meeting_top.mp4', 'Cần một giám đốc tài chính nhưng chưa đủ nguồn lực.'), 0],
-  [[28], V28, 0], [[29], V29, 0], [[30], V30, 6], [[31], V31, 0], [[32], V32, 0],
-  [[33], V33, 0], [[34], V34, 0], [[35], V35, 0], [[36, 37], V36, 0],
+// [rows, component, lead frames (content starts before the VO by this much), transition in, iris centre]
+const SCENES: [number[], React.FC<SP3>, number, TK, [number, number]?][] = [
+  [[1], V01, 0, 'cut'], [[2, 3], V02, 0, 'rack'], [[4], V04, 8, 'spark'],
+  [[5], P1, 0, 'cut'], [[6, 7], V06, 0, 'iris', [960, 600]], [[8], V08, 0, 'rise'], [[9], V09, 6, 'whipL'],
+  [[10], P2, 0, 'cut'], [[11, 12], V11, 0, 'zoom'], [[13], V13, 0, 'whipU'], [[14], V14, 0, 'wipe'],
+  [[15], P3, 0, 'whipR'], [[16], V16, 0, 'pull'], [[17], V17, 0, 'whipL'], [[18], V18, 6, 'spark'], [[19], V19, 0, 'rise'], [[20], V20, 0, 'iris', [560, 560]],
+  [[21], P4, 0, 'rack'], [[22], V22, 0, 'wipe'], [[23], V23, 0, 'whipU'], [[24], V24, 0, 'zoom'], [[25], V25, 0, 'whipR'], [[26], V26, 0, 'pull'],
+  [[27], P5, 0, 'cut'], [[28], V28, 0, 'iris', [960, 380]], [[29], V29, 0, 'wipe'], [[30], V30, 6, 'spark'], [[31], V31, 0, 'rise'], [[32], V32, 0, 'whipL'],
+  [[33], V33, 0, 'zoom'], [[34], V34, 0, 'rack'], [[35], V35, 0, 'whipU'], [[36, 37], V36, 0, 'pull'],
 ];
-const SPARK_AT = [R[4].from, R[9].from, R[18].from, R[30].from];
 
-// sound: weight only where something lands; the R1 counters tick, the R3 cards land soft, the AI sweeps whoosh
+// sound: weight only where something lands; whips and zooms get air, the sparkle gets its swoosh
 type Cue = [number, string, number];
 const r = (n: number) => R[n].from;
+const TCUE: Partial<Record<TK, [string, number]>> = {whipL: ['sfx_swoosh_sharp', 0.35], whipR: ['sfx_swoosh_sharp', 0.35], whipU: ['sfx_swish_fast', 0.35], zoom: ['sfx_whoosh_a', 0.3], pull: ['sfx_whoosh_b', 0.3], iris: ['sfx_sweep', 0.25], spark: ['sfx_swoosh', 0.4], rise: ['sfx_whoosh_a', 0.22], wipe: ['sfx_sweep', 0.2], rack: ['sfx_whoosh_b', 0.2]};
 const CUES: Cue[] = [
   [r(1) + 50, 'sfx_hit_low', 0.45],
   [r(2) + 1, 'sfx_pop_a', 0.4], [r(2) + 32, 'sfx_pop_b', 0.4], [r(2) + 83, 'sfx_pop_c', 0.4], [r(3) + 2, 'sfx_digital_impact', 0.4], [r(3) + 8, 'sfx_data', 0.25],
-  [r(4) - 10, 'sfx_swoosh', 0.45], [r(4) + 8, 'sfx_boom_logo', 0.5], [r(4) + 63, 'sfx_click_a', 0.4], [r(4) + 77, 'sfx_click_b', 0.4], [r(4) + 107, 'sfx_tick', 0.4],
-  ...[5, 10, 15, 21, 27].flatMap((n): Cue[] => [[r(n) + 6, 'sfx_whoosh_b', 0.4], [r(n) + 14, 'sfx_impact_soft', 0.45], [R[n].to - 14, 'sfx_swish_fast', 0.35]]),
-  [r(6) + 4, 'sfx_sweep', 0.3], [r(6) + 48, 'sfx_data', 0.25], [r(7) + 4, 'sfx_pop_a', 0.35], [r(7) + 40, 'sfx_pop_b', 0.35], [r(7) + 92, 'sfx_pop_c', 0.35],
-  [r(8), 'sfx_impact_soft', 0.4], [r(9) - 10, 'sfx_swoosh', 0.4], [r(9), 'sfx_type', 0.3], [r(9) + 90, 'sfx_select', 0.35],
-  [r(11) + 4, 'sfx_sweep', 0.3], [r(11) + 40, 'sfx_data', 0.25], [r(11) + 52, 'sfx_flash', 0.25], [r(12) + 66, 'sfx_select', 0.35], [r(12) + 76, 'sfx_confirm', 0.3],
-  [r(13) + 6, 'sfx_pop_a', 0.35], [r(13) + 40, 'sfx_pop_b', 0.35], [r(13) + 52, 'sfx_pop_c', 0.35], [r(13) + 76, 'sfx_data', 0.25], [r(14) + 4, 'sfx_impact_soft', 0.35],
-  [r(16) + 34, 'sfx_click_a', 0.5], [r(16) + 38, 'sfx_swish_fast', 0.35], [r(16) + 60, 'sfx_data', 0.25], [r(17) + 2, 'sfx_sweep', 0.3], [r(17) + 50, 'sfx_swish_fast', 0.35],
-  [r(18) - 10, 'sfx_swoosh', 0.4], [r(18) + 74, 'sfx_select', 0.35], [r(18) + 86, 'sfx_confirm', 0.3], [r(19), 'sfx_sweep', 0.3], [r(19) + 64, 'sfx_whoosh_a', 0.3],
-  [r(20) + 6, 'sfx_pop_a', 0.35], [r(20) + 40, 'sfx_pop_b', 0.35], [r(20) + 54, 'sfx_pop_c', 0.35], [r(20) + 78, 'sfx_data', 0.25],
-  [r(21) + 40, 'sfx_alert', 0.25], [r(22) + 6, 'sfx_impact_soft', 0.35], [r(22) + 62, 'sfx_select', 0.35], [r(23) + 4, 'sfx_impact_soft', 0.35], [r(23) + 66, 'sfx_confirm', 0.3],
-  [r(24) + 30, 'sfx_swish_fast', 0.3], [r(24) + 66, 'sfx_confirm', 0.3], [r(25) + 10, 'sfx_pop_a', 0.3], [r(25) + 22, 'sfx_pop_b', 0.3], [r(25) + 34, 'sfx_pop_c', 0.3], [r(25) + 46, 'sfx_pop_a', 0.3],
+  [r(4) + 8, 'sfx_boom_logo', 0.5], [r(4) + 63, 'sfx_click_a', 0.4], [r(4) + 77, 'sfx_click_b', 0.4], [r(4) + 107, 'sfx_tick', 0.4],
+  [r(5), 'sfx_impact_soft', 0.45], [r(5) + 4, 'sfx_data', 0.3],
+  [r(6) + 40, 'sfx_data', 0.25], [r(7) + 30, 'sfx_pop_a', 0.3], [r(7) + 56, 'sfx_pop_b', 0.3], [r(7) + 80, 'sfx_pop_c', 0.3],
+  [r(8) - 6, 'sfx_swish_fast', 0.3], [r(9), 'sfx_type', 0.3], [r(9) + 90, 'sfx_select', 0.35],
+  [r(10), 'sfx_impact_soft', 0.45], [r(10) + 58, 'sfx_alert', 0.2],
+  [r(11) + 30, 'sfx_data', 0.25], [r(11) + 56, 'sfx_flash', 0.25], [r(12) + 60, 'sfx_select', 0.35], [r(12) + 76, 'sfx_confirm', 0.3],
+  [r(13) + 40, 'sfx_pop_a', 0.3], [r(13) + 66, 'sfx_pop_b', 0.3], [r(13) + 84, 'sfx_data', 0.25], [r(14) + 18, 'sfx_whoosh_b', 0.25],
+  [r(15) + 10, 'sfx_swish_fast', 0.3],
+  [r(16) + 34, 'sfx_click_a', 0.5], [r(16) + 46, 'sfx_swish_fast', 0.3], [r(16) + 62, 'sfx_data', 0.25],
+  [r(17) + 2, 'sfx_sweep', 0.25], [r(17) + 44, 'sfx_pop_a', 0.25], [r(17) + 50, 'sfx_pop_b', 0.25], [r(17) + 56, 'sfx_pop_c', 0.25], [r(17) + 60, 'sfx_data', 0.25],
+  [r(18) + 4, 'sfx_scan', 0.3], [r(18) + 70, 'sfx_digital_impact', 0.35], [r(18) + 72, 'sfx_confirm', 0.3],
+  [r(19) + 2, 'sfx_type', 0.2], [r(19) + 40, 'sfx_tick', 0.35], [r(19) + 44, 'sfx_whoosh_a', 0.25],
+  [r(20) + 14, 'sfx_pop_a', 0.3], [r(20) + 40, 'sfx_pop_b', 0.3], [r(20) + 62, 'sfx_pop_c', 0.3], [r(20) + 80, 'sfx_data', 0.25],
+  [r(21) + 14, 'sfx_alert', 0.22], [r(21) + 32, 'sfx_alert', 0.2], [r(21) + 50, 'sfx_alert', 0.2], [r(21) + 68, 'sfx_alert', 0.2],
+  [r(22) + 4, 'sfx_impact_soft', 0.35], [r(22) + 62, 'sfx_select', 0.35], [r(23) + 4, 'sfx_data', 0.25], [r(23) + 44, 'sfx_tick', 0.3], [r(23) + 54, 'sfx_tick', 0.3], [r(23) + 64, 'sfx_confirm', 0.3],
+  [r(24) + 28, 'sfx_swish_fast', 0.3], [r(24) + 66, 'sfx_confirm', 0.3], [r(25) + 8, 'sfx_pop_a', 0.3], [r(25) + 20, 'sfx_pop_b', 0.3], [r(25) + 32, 'sfx_pop_c', 0.3], [r(25) + 44, 'sfx_pop_a', 0.3],
   [r(26) + 18, 'sfx_digital_impact', 0.45], [r(26) + 24, 'sfx_confirm', 0.3], [r(26) + 56, 'sfx_type', 0.2],
-  [r(28) + 8, 'sfx_pop_a', 0.35], [r(28) + 44, 'sfx_pop_b', 0.35], [r(28) + 70, 'sfx_impact_soft', 0.35], [r(29) + 2, 'sfx_type', 0.25], [r(30) - 10, 'sfx_swoosh', 0.4],
-  [r(31) + 64, 'sfx_select', 0.35], [r(31) + 84, 'sfx_chime', 0.3], [r(32) + 6, 'sfx_pop_a', 0.3], [r(32) + 26, 'sfx_pop_b', 0.3], [r(32) + 32, 'sfx_pop_c', 0.3], [r(32) + 38, 'sfx_pop_a', 0.3],
-  [r(33) + 40, 'sfx_pop_a', 0.35], [r(33) + 66, 'sfx_pop_b', 0.35], [r(33) + 84, 'sfx_pop_c', 0.35], [r(33) + 100, 'sfx_pop_a', 0.35], [r(33) + 112, 'sfx_data', 0.25],
-  [r(34), 'sfx_whoosh_a', 0.25], [r(34) + 60, 'sfx_whoosh_a', 0.25], [r(34) + 96, 'sfx_whoosh_a', 0.25], [r(35) + 4, 'sfx_impact_soft', 0.35],
-  [r(36), 'sfx_riser_short', 0.3], [r(36) + 8, 'sfx_boom_logo', 0.45], [r(37) + 20, 'sfx_impact_soft', 0.4], [r(37) + 70, 'sfx_click_b', 0.5], [r(37) + 74, 'sfx_chime', 0.35],
+  [r(27), 'sfx_impact_soft', 0.4], [r(28) + 26, 'sfx_whoosh_b', 0.3], [r(28) + 84, 'sfx_whoosh_b', 0.3], [r(28) + 106, 'sfx_impact_soft', 0.3],
+  [r(29) + 2, 'sfx_type', 0.25], [r(30) + 26, 'sfx_data', 0.25],
+  [r(31) + 58, 'sfx_select', 0.35], [r(31) + 80, 'sfx_chime', 0.3], [r(32) + 14, 'sfx_swish_fast', 0.3], [r(32) + 50, 'sfx_impact_soft', 0.3],
+  [r(33) + 36, 'sfx_pop_a', 0.35], [r(33) + 62, 'sfx_pop_b', 0.35], [r(33) + 84, 'sfx_pop_c', 0.35], [r(33) + 102, 'sfx_pop_a', 0.35],
+  [r(34) + 60, 'sfx_whoosh_a', 0.22], [r(34) + 96, 'sfx_whoosh_a', 0.22], [r(35) + 8, 'sfx_riser_short', 0.2], [r(35) + 66, 'sfx_chime', 0.25],
+  [r(36) + 8, 'sfx_boom_logo', 0.45], [r(37) + 20, 'sfx_impact_soft', 0.4], [r(37) + 70, 'sfx_click_b', 0.5], [r(37) + 74, 'sfx_chime', 0.35],
 ];
 
 export const Main: React.FC = () => {
   const total = timeline.durationInFrames;
+  const starts = SCENES.map(([rows, , lead], i) => (i === 0 ? 0 : R[rows[0]].from - lead));
+  const joins: Cue[] = SCENES.slice(1).flatMap(([, , , k], i) => (TCUE[k] ? [[starts[i + 1] - 4, TCUE[k]![0], TCUE[k]![1]] as Cue] : []));
+  const cues = [...CUES, ...joins];
   return (
     <AbsoluteFill style={{background: K.dark}}>
-      {SCENES.map(([rows, C, lead], i) => {
-        const first = R[rows[0]];
-        const last = R[rows[rows.length - 1]];
-        const from = i === 0 ? 0 : first.from - lead;
-        const to = i === SCENES.length - 1 ? total : R[SCENES[i + 1][0][0]].from - SCENES[i + 1][2];
+      {SCENES.map(([rows, C, , kin, at], i) => {
+        const from = starts[i];
+        const next = SCENES[i + 1];
+        const kout = next ? next[3] : null;
+        const to = next ? starts[i + 1] + TD[next[3]] : total;
         const loc0: Record<number, Row> = {};
         for (const [k, v] of Object.entries(R)) loc0[Number(k)] = {from: v.from - from, to: v.to - from, speechEnd: v.speechEnd - from, pauses: v.pauses.map(([a, b]) => [a - from, b - from])};
-        const loc = {...loc0, [rows[0]]: {...loc0[rows[0]], from: loc0[rows[0]].from - lead}, [rows[rows.length - 1]]: {...loc0[rows[rows.length - 1]], to: to - from}};
-        void last;
+        const last = rows[rows.length - 1];
+        const loc = {...loc0, [rows[0]]: {...loc0[rows[0]], from: loc0[rows[0]].from - SCENES[i][2]}, [last]: {...loc0[last], to: (next ? starts[i + 1] : total) - from}};
         return (
-          <Sequence key={i} from={from} durationInFrames={Math.max(1, to - from)} name={`R${rows.join('-')}`}>
-            <Drift><C r={loc} r0={loc0} a0={from} dur={to - from} /></Drift>
+          <Sequence key={i} from={from} durationInFrames={Math.max(1, to - from)} name={`R${rows.join('-')} ${kin}`}>
+            <Trans i={i} kin={kin} kout={kout} len={to - from} at={at ?? [960, 540]}>
+              <Drift><C r={loc} r0={loc0} a0={from} dur={to - from} /></Drift>
+            </Trans>
           </Sequence>
         );
       })}
-      {SPARK_AT.map((at) => <SparkleWipe key={at} at={at - 4} />)}
+      {SCENES.map(([, , , k], i) => (k === 'spark' ? <SparkleWipe key={`s${i}`} at={starts[i] - 2} /> : null))}
       {timeline.clips.map((c) => (
         <Sequence key={c.id} from={c.from} durationInFrames={c.dur} name={`VO ${c.id}`}>
           <Audio src={staticFile(c.file)} />
         </Sequence>
       ))}
-      {CUES.map(([at, name, vol], i) => (
+      {cues.map(([at, name, vol], i) => (
         <Sequence key={`c${i}`} from={Math.max(0, at)} durationInFrames={Math.min(total - Math.max(0, at), name === 'sfx_type' ? 60 : 150)} name={name}>
           <Audio src={staticFile(`sfx/${name}.wav`)} volume={(f) => (name === 'sfx_type' ? vol * interpolate(f, [45, 60], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : vol)} />
         </Sequence>
