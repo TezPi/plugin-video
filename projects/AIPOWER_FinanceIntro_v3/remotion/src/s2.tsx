@@ -274,7 +274,7 @@ export const V19: React.FC<SP3> = ({r}) => {
             const front = i === target;
             return (
               <div key={m} style={{...abs, left: 0, top: -60, width: 600, height: 120, transform: `rotateX(${-aa}deg) translateZ(${Rr}px)`, backfaceVisibility: 'hidden', opacity: clamp01((Math.cos((aa * Math.PI) / 180) - 0.15) / 0.85)}}>
-                <div style={{width: '100%', height: '100%', borderRadius: 24, background: '#fff', boxSizing: 'border-box', padding: '0 30px', display: 'flex', alignItems: 'center', gap: 18, boxShadow: front ? `0 0 0 ${4 * settled}px ${K.brand}, 0 24px 40px -24px rgba(20,24,40,0.4)` : '0 16px 30px -20px rgba(20,24,40,0.35)'}}>
+                <div style={{width: '100%', height: '100%', borderRadius: 24, background: '#fff', boxSizing: 'border-box', padding: '0 30px', display: 'flex', alignItems: 'center', gap: 18, boxShadow: front ? '0 24px 40px -24px rgba(20,24,40,0.4)' : '0 16px 30px -20px rgba(20,24,40,0.35)'}}>
                   <Ico n="folder" s={40} c={K.brand} sw={2.2} />
                   <span style={{...T, fontWeight: 700, fontSize: 34, color: K.ink}}>Tháng {m}</span>
                   <span style={{...T, marginLeft: 'auto', fontWeight: 700, fontSize: 30, color: front && settled > 0.5 ? K.brand : K.grey}}>{n} file</span>
@@ -284,8 +284,13 @@ export const V19: React.FC<SP3> = ({r}) => {
           })}
         </div>
       </div>
+      {/* the result ring: its own layer over the drum, on the front card's exact rect (x 260-860, y 520-640) */}
+      <div style={{...abs, left: 260 - 7, top: 520 - 7, width: 600 + 14, height: 120 + 14, borderRadius: 30, border: `4px solid ${K.brand}`, boxSizing: 'border-box', boxShadow: '0 0 0 6px rgba(37,63,158,0.12), 0 18px 40px -18px rgba(37,63,158,0.55)', opacity: settled, transform: `scale(${mix(1.06, 1, settled)})`}} />
       <div style={{...abs, left: 960, top: 230, width: 840, height: 640, clipPath: `inset(0 ${(1 - open) * 100}% 0 0 round 24px)`, transform: `translateX(${(1 - open) * -40}px)`}}>
-        <Screen src="shots/ktt-16-luu-tru.jpg" iw={1440} ih={900} w={840} h={640} views={[[v + 44, 820, 420, 1.15], [r[19].to, 820, 440, 1.2]]} />
+        <Screen src="shots/ktt-16-luu-tru.jpg" iw={1440} ih={900} w={840} h={640} views={[[v + 44, 820, 420, 1.15], [r[19].to, 820, 440, 1.2]]}>
+          <div style={{...abs, left: 263, top: 309, width: 1140, height: 42, background: 'rgba(37,63,158,0.08)', opacity: tw(f, v + 60, 10, E.out)}} />
+          <div style={{...abs, left: 263, top: 309, width: 1140, height: 42}}><Select w={1140} h={42} at={v + 60} color={K.brand} bw={5} hs={16} /></div>
+        </Screen>
       </div>
       <div style={{...abs, left: 0, right: 0, top: 920, display: 'flex', justifyContent: 'center'}}><Sub text="12 tháng · 47 file · tra cứu, tải về bất cứ lúc nào" at={v + 64} size={28} /></div>
     </AbsoluteFill>
@@ -413,7 +418,9 @@ export const V22: React.FC<SP3> = ({r}) => {
                   <span style={{textAlign: 'right', fontWeight: 800, color: ok ? K.grey : '#A85C00'}}>{d}</span>
                   <span style={{display: 'flex', justifyContent: 'flex-end', perspective: 400}}><span style={{display: 'inline-block', opacity: res, transform: `rotateX(${(1 - res) * 90}deg)`}}>{ok ? <Chip text="Khớp" tone="mint" icon="check" size={22} /> : <Chip text="Lệch" tone="warn" icon="warn" size={22} />}</span></span>
                 </div>
-                {i === 2 && <div style={{...abs, left: 18 + (1360 - 80 - 36) * (3.5 / 5.4), top: 8, width: (1360 - 80 - 36) * (1 / 5.4) + 8, height: 76}}><Select w={(1360 - 80 - 36) * (1 / 5.4) + 8} h={76} at={sel} /></div>}
+                {/* box hugs the right-aligned figure in the "Lệch" column: column right = 18 + 1244 * 4.5 / 5.4, figure ~146 px wide;
+                    top 0 (the row's 8 px top margin collapses through this wrapper, so the row starts at 0 here) */}
+                {i === 2 && <div style={{...abs, left: 18 + 1244 * (4.5 / 5.4) - 146 - 16, top: -4, width: 146 + 32, height: 84}}><Select w={146 + 32} h={84} at={sel} /></div>}
               </div>
             );
           })}
@@ -429,13 +436,13 @@ const Odo: React.FC<{value: number; h: number; size: number; color: string}> = (
   const ones = value % 10;
   const tens = Math.floor(value / 10) + clamp01(ones - 9);
   const strip = (pos: number) => (
-    <div style={{height: h, overflow: 'hidden', width: size * 0.62}}>
+    <div style={{height: h, overflow: 'hidden', width: size * 0.64, display: 'flex', justifyContent: 'center'}}>
       <div style={{transform: `translateY(${-pos * h}px)`}}>
         {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d, i) => <div key={i} style={{height: h, lineHeight: `${h}px`, textAlign: 'center'}}>{d}</div>)}
       </div>
     </div>
   );
-  return <div style={{display: 'flex', ...T, fontWeight: 700, fontSize: size, color}}>{strip(tens)}{strip(ones)}</div>;
+  return <div style={{display: 'flex', gap: size * 0.02, ...T, fontWeight: 700, fontSize: size, color, letterSpacing: 0}}>{strip(tens)}{strip(ones)}</div>;
 };
 export const V23: React.FC<SP3> = ({r}) => {
   const f = useCurrentFrame();
@@ -451,7 +458,7 @@ export const V23: React.FC<SP3> = ({r}) => {
         <Pop at={v + 2}>
           <div style={{display: 'flex', alignItems: 'flex-end', gap: 18}}>
             <Odo value={days} h={190} size={190} color={K.ink} />
-            <div style={{paddingBottom: 34}}><div style={{...T, fontWeight: 700, fontSize: 44, color: K.ink}}>ngày</div><div style={{...T, fontSize: 26, color: K.grey}}>đến hạn kê khai</div></div>
+            <div style={{paddingBottom: 34, marginLeft: 10}}><div style={{...T, fontWeight: 700, fontSize: 44, color: K.ink}}>ngày</div><div style={{...T, fontSize: 26, color: K.grey}}>đến hạn kê khai</div></div>
           </div>
           <div style={{...T, fontWeight: 700, fontSize: 34, color: K.brand, marginTop: 8}}>Hạn nộp 21/12/2026</div>
         </Pop>

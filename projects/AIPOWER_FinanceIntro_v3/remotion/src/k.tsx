@@ -248,14 +248,14 @@ export const MosaicBox: React.FC<{at: number; w: number; h: number; cell?: numbe
 };
 
 // ---------- R3 selection box with handles ----------
-export const Select: React.FC<{w: number; h: number; at: number; color?: string}> = ({w, h, at, color = '#F5B800'}) => {
+export const Select: React.FC<{w: number; h: number; at: number; color?: string; bw?: number; hs?: number}> = ({w, h, at, color = '#F5B800', bw = 3, hs: hsz = 12}) => {
   const f = useCurrentFrame();
   const k = tw(f, at, 8, E.expo);
   if (f < at) return null;
-  const hs = 12;
+  const hs = hsz;
   return (
     <div style={{...abs, left: 0, top: 0, width: w, height: h, opacity: k, transform: `scale(${mix(0.94, 1, k)})`}}>
-      <div style={{...fill, border: `3px solid ${color}`, borderRadius: 6}} />
+      <div style={{...fill, border: `${bw}px solid ${color}`, borderRadius: 6}} />
       {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y], i) => <div key={i} style={{...abs, left: x * w - hs / 2, top: y * h - hs / 2, width: hs, height: hs, borderRadius: 999, background: color}} />)}
     </div>
   );
