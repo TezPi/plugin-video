@@ -1,0 +1,250 @@
+[
+ {
+  "row": 1,
+  "time": "00:00.00–00:02.86",
+  "vo": "Là chủ doanh nghiệp, bạn đã thực sự làm chủ tình hình tài chính của mình?",
+  "media": "https://www.pexels.com/vi-vn/video/video-ghi-l-i-c-nh-ban-giao-d-ch-ti-n-di-n-t-nang-d-ng-38055931/",
+  "hint": "Mở đầu bằng dashboard tài chính 3D. Camera tiến vào trung tâm, các biểu tượng doanh thu, chi phí và dòng tiền xuất hiện.",
+  "text": "BẠN ĐÃ THỰC SỰ LÀM CHỦ TÀI CHÍNH?"
+ },
+ {
+  "row": 2,
+  "time": "00:02.86–00:06.67",
+  "vo": "Báo cáo khó hiểu, lợi nhuận có nhưng thiếu tiền mặt, chứng từ thất lạc...",
+  "media": "https://www.pexels.com/vi-vn/anh/ban-but-chi-k-p-gi-y-cac-tai-li-u-7680681/",
+  "hint": "Cắt nhanh qua 3 tình huống, kết hợp biểu tượng cảnh báo màu đỏ.",
+  "text": "Báo cáo khó hiểu • Thiếu dòng tiền • Thất lạc chứng từ"
+ },
+ {
+  "row": 3,
+  "time": "00:06.67–00:08.57",
+  "vo": "Rủi ro thuế và những quyết định tài chính thiếu cơ sở?",
+  "media": "https://www.pexels.com/vi-vn/video/phan-tich-th-tr-ng-ti-n-di-n-t-nang-d-ng-38557062/",
+  "hint": "Lịch nộp thuế xuất hiện cảnh báo, tiếp đến là biểu đồ tài chính có dấu hỏi.",
+  "text": "Rủi ro thuế • Thiếu cơ sở ra quyết định"
+ },
+ {
+  "row": 4,
+  "time": "00:08.57–00:14.29",
+  "vo": "AIPOWER Finance mang đến dịch vụ kế toán kết hợp AI, công nghệ và chuyên gia tài chính.",
+  "media": "Logo AIPOWER Finance + đồ họa 3D AI, chứng từ, biểu đồ tài chính.",
+  "hint": "Chuyển từ màu cảnh báo sang nền xanh thương hiệu. Ba thành phần xuất hiện và kết nối với nhau.",
+  "text": "AIPOWER FINANCE — Chuyên gia – Công nghệ – AI"
+ },
+ {
+  "row": 5,
+  "time": "00:14.29–00:19.05",
+  "vo": "Vấn đề thứ nhất: Báo cáo toàn số, đọc xong vẫn không biết phải làm gì.",
+  "media": "https://www.pexels.com/vi-vn/video/may-tinh-xach-tay-may-tinh-cac-tai-li-u-gi-y-t-8479048/",
+  "hint": "Các bảng số liệu xuất hiện dày đặc, zoom vào từng ô số rồi làm mờ nền. Hiện tiêu đề vấn đề.",
+  "text": "01. BÁO CÁO KHÓ HIỂU"
+ },
+ {
+  "row": 6,
+  "time": "00:19.05–00:22.86",
+  "vo": "Với Nhận định tài chính 360 độ, những số liệu phức tạp được diễn giải bằng ngôn ngữ dễ hiểu.",
+  "media": "Ảnh trong file: nd-01-tong-quan.jpg – Tổng quan điều hành.",
+  "hint": "Đưa giao diện từ phải sang trái. Zoom vào khu vực nhận định tổng quan. Giữ tiêu đề bên trái giống video mẫu.",
+  "text": "NHẬN ĐỊNH TÀI CHÍNH 360°"
+ },
+ {
+  "row": 7,
+  "time": "00:22.86–00:26.67",
+  "vo": "Chủ doanh nghiệp biết đâu là điểm tích cực, đâu là vấn đề cần xử lý...",
+  "media": "Ảnh trong file: nd-01-tong-quan.jpg – Biểu đồ sức khỏe tài chính 360°.",
+  "hint": "Zoom vào biểu đồ mạng nhện, lần lượt highlight các trạng thái xanh, vàng, đỏ.",
+  "text": "Đánh giá sức khỏe tài chính"
+ },
+ {
+  "row": 8,
+  "time": "00:26.67–00:30.48",
+  "vo": "Và những hành động cần ưu tiên thực hiện.",
+  "media": "Ảnh trong file: nd-07-quyet-dinh.jpg – Quyết định và hành động.",
+  "hint": "Highlight khu vực kế hoạch hành động, người phụ trách và thời hạn. Che toàn bộ tên và số liệu.",
+  "text": "Việc cần làm • Người phụ trách • Thời hạn"
+ },
+ {
+  "row": 9,
+  "time": "00:30.48–00:34.29",
+  "vo": "Khi cần tìm hiểu thêm, bạn có thể hỏi trực tiếp trợ lý AI như hỏi kế toán riêng.",
+  "media": "Ảnh trong file: cs-06-hoi-ai.jpg – Hỏi trợ lý AI.",
+  "hint": "Zoom vào ô chat. Tạo hiệu ứng typing bằng câu hỏi minh họa: “Chi phí tháng này tăng ở khoản nào?”.",
+  "text": "HỎI AI BẰNG NGÔN NGỮ TỰ NHIÊN"
+ },
+ {
+  "row": 10,
+  "time": "00:34.29–00:38.10",
+  "vo": "Vấn đề thứ hai: Sổ sách báo lãi, nhưng tài khoản lại không có tiền.",
+  "media": "https://www.pexels.com/vi-vn/video/ti-p-th-kinh-doanh-y-ki-n-cong-vi-c-7947423/",
+  "hint": "Chia đôi màn hình: biểu đồ lợi nhuận tăng đối lập với số dư tiền giảm. Không dùng số liệu cụ thể.",
+  "text": "02. CÓ LỢI NHUẬN – THIẾU DÒNG TIỀN"
+ },
+ {
+  "row": 11,
+  "time": "00:38.10–00:41.90",
+  "vo": "AIPOWER Finance hỗ trợ dự báo dòng tiền theo từng tuần.",
+  "media": "Ảnh trong file: nd-03-dong-tien.jpg – Dòng tiền và thanh khoản.",
+  "hint": "Zoom vào biểu đồ dự báo dòng tiền. Highlight đường xu hướng và các kịch bản. Che giá trị trên trục và các nhãn số.",
+  "text": "DỰ BÁO DÒNG TIỀN"
+ },
+ {
+  "row": 12,
+  "time": "00:41.90–00:45.71",
+  "vo": "Giúp doanh nghiệp chủ động đánh giá khả năng thanh toán trong thời gian tới.",
+  "media": "Tiếp tục sử dụng nd-03-dong-tien.jpg kết hợp đồ họa lịch.",
+  "hint": "Di chuyển camera dọc theo biểu đồ, overlay lịch tuần và biểu tượng thanh toán.",
+  "text": "Kiểm soát khả năng thanh toán"
+ },
+ {
+  "row": 13,
+  "time": "00:45.71–00:49.52",
+  "vo": "Đồng thời nhận diện nguồn vốn đang bị giữ trong hàng tồn kho và công nợ.",
+  "media": "Ảnh trong file: nd-04-von-luu-dong.jpg – Vốn lưu động và công nợ.",
+  "hint": "Zoom vào các khu vực phân tích tồn kho, phải thu, phải trả. Kết hợp icon hàng hóa và công nợ.",
+  "text": "NHẬN DIỆN VỐN BỊ Ứ ĐỌNG"
+ },
+ {
+  "row": 14,
+  "time": "00:49.52–00:53.33",
+  "vo": "Từ đó, có thêm cơ sở để tối ưu vốn lưu động và sử dụng nguồn tiền hiệu quả.",
+  "media": "https://www.pexels.com/vi-vn/video/dan-ong-tay-van-phong-dang-lam-vi-c-7651693/",
+  "hint": "Dựng sơ đồ dòng tiền luân chuyển từ tồn kho đến công nợ và tiền mặt.",
+  "text": "Tối ưu vốn lưu động"
+ },
+ {
+  "row": 15,
+  "time": "00:53.33–00:57.14",
+  "vo": "Vấn đề thứ ba: Chứng từ thất lạc, không biết kế toán đã làm tới đâu.",
+  "media": "https://www.pexels.com/vi-vn/video/ban-trong-nha-cu-c-s-ng-tinh-l-ng-van-phong-t-i-nha-7710340/",
+  "hint": "Các hóa đơn, email, tin nhắn và thư mục nằm rải rác trên màn hình. Thêm dấu hỏi và cảnh báo.",
+  "text": "03. CHỨNG TỪ PHÂN TÁN – THIẾU MINH BẠCH"
+ },
+ {
+  "row": 16,
+  "time": "00:57.14–01:00.95",
+  "vo": "Chủ doanh nghiệp có thể gửi chứng từ ngay trên ứng dụng AIPOWER Finance.",
+  "media": "Ảnh trong file: cs-08-gui-chung-tu.jpg – Trang Chứng từ. Kết hợp đồ họa upload file.",
+  "hint": "Hiển thị phần tiêu đề và menu Chứng từ. Dựng thêm animation file PDF, XML, Excel đi vào hệ thống.",
+  "text": "GỬI CHỨNG TỪ TRỰC TUYẾN"
+ },
+ {
+  "row": 17,
+  "time": "01:00.95–01:04.76",
+  "vo": "Robot tự động thu thập hóa đơn, sao kê và đưa dữ liệu về hệ thống.",
+  "media": "Ảnh trong file: ktt-05-tai-len.jpg – File đã tải lên.",
+  "hint": "Dựng animation luồng dữ liệu từ hóa đơn và ngân hàng vào hệ thống, sau đó chuyển sang giao diện thật.",
+  "text": "TỰ ĐỘNG THU THẬP CHỨNG TỪ"
+ },
+ {
+  "row": 18,
+  "time": "01:04.76–01:08.57",
+  "vo": "AI đọc chứng từ, đề xuất hạch toán để kế toán kiểm tra và xử lý.",
+  "media": "Ảnh trong file: ktt-07-ct-sao-ke-ai.jpg – AI đề xuất bút toán.",
+  "hint": "Highlight khu vực đề xuất bút toán và thông tin cần kiểm tra. Không hiển thị giá trị giao dịch.",
+  "text": "AI ĐỀ XUẤT – KẾ TOÁN KIỂM TRA"
+ },
+ {
+  "row": 19,
+  "time": "01:08.57–01:12.38",
+  "vo": "Toàn bộ hồ sơ được quản lý tập trung, thuận tiện khi cần tra cứu.",
+  "media": "Ảnh trong file: ktt-16-luu-tru.jpg – Lưu trữ chứng từ.",
+  "hint": "Hiệu ứng các file được sắp xếp vào từng thư mục theo kỳ kế toán. Chuyển sang ảnh giao diện lưu trữ.",
+  "text": "LƯU TRỮ HỒ SƠ TẬP TRUNG"
+ },
+ {
+  "row": 20,
+  "time": "01:12.38–01:16.19",
+  "vo": "Bạn cũng có thể chủ động theo dõi tiến độ công việc mà không cần liên tục đôn đốc kế toán.",
+  "media": "Ảnh trong file: cs-05-bao-cao.jpg – Báo cáo và tiến độ công việc.",
+  "hint": "Highlight thẻ Tiến độ công việc. Bổ sung đồ họa checklist minh họa bên cạnh.",
+  "text": "MINH BẠCH TIẾN ĐỘ KẾ TOÁN"
+ },
+ {
+  "row": 21,
+  "time": "01:16.19–01:20.00",
+  "vo": "Vấn đề thứ tư: Lo lắng trễ hạn thuế, sai số liệu và rủi ro bảo mật.",
+  "media": "Hình ảnh Báo cáo lỗi",
+  "hint": "Ba biểu tượng cảnh báo xuất hiện liên tiếp: lịch thuế, sai lệch số liệu, khóa bảo mật.",
+  "text": "04. RỦI RO THUẾ, SAI SỐ VÀ BẢO MẬT"
+ },
+ {
+  "row": 22,
+  "time": "01:20.00–01:23.81",
+  "vo": "Hệ thống hỗ trợ tự động đối chiếu dữ liệu, phát hiện những sai lệch cần kiểm tra.",
+  "media": "Ảnh trong file: ktt-03-ky-thang.jpg – Kỳ, nguồn và đối chiếu.",
+  "hint": "Zoom vào khu vực đối chiếu và trạng thái xử lý. Dùng hiệu ứng highlight các dòng cần kiểm tra.",
+  "text": "TỰ ĐỘNG ĐỐI CHIẾU"
+ },
+ {
+  "row": 23,
+  "time": "01:23.81–01:27.62",
+  "vo": "Kế toán theo dõi các công việc, thời hạn kê khai và khóa sổ.",
+  "media": "Ảnh trong file: ktt-12-lam-so.jpg – Bàn làm việc kế toán.",
+  "hint": "Camera di chuyển qua các cột công việc, hạn khai và khóa sổ. Che tên doanh nghiệp và toàn bộ số liệu.",
+  "text": "THEO DÕI HẠN VÀ CÔNG VIỆC"
+ },
+ {
+  "row": 24,
+  "time": "01:27.62–01:31.43",
+  "vo": "Báo cáo do hệ thống lập được kế toán kiểm tra trước khi phát hành.",
+  "media": "Ảnh trong file: ktt-13-bao-cao-ds.jpg – Danh sách báo cáo; ktt-14-bao-cao-thang.jpg – Báo cáo quản trị và nhận xét AI.",
+  "hint": "Cắt giữa hai ảnh. Highlight trạng thái phát hành và khu vực nhận xét AI.",
+  "text": "KIỂM TRA TRƯỚC KHI PHÁT HÀNH"
+ },
+ {
+  "row": 25,
+  "time": "01:31.43–01:35.24",
+  "vo": "Các cập nhật pháp lý về kế toán và thuế được hệ thống theo dõi mỗi ngày.",
+  "media": "Ảnh trong file: ktt-17-phap-ly.jpg – Cập nhật pháp lý.",
+  "hint": "Zoom vào danh sách văn bản. Thêm hiệu ứng thông báo cập nhật văn bản mới.",
+  "text": "CẬP NHẬT PHÁP LÝ HẰNG NGÀY"
+ },
+ {
+  "row": 26,
+  "time": "01:35.24–01:39.05",
+  "vo": "Quyền truy cập được phân định rõ ràng, cùng nhật ký ghi nhận các thao tác trên hệ thống.",
+  "media": "Ảnh trong file: qt-05-vai-tro.jpg – Vai trò và quyền; ktt-19-nhat-ky.jpg – Nhật ký hoạt động.",
+  "hint": "Chia đôi màn hình. Một bên phân quyền, một bên lịch sử thao tác. Overlay biểu tượng khiên bảo mật.",
+  "text": "PHÂN QUYỀN • TRUY VẾT THAO TÁC"
+ },
+ {
+  "row": 27,
+  "time": "01:39.05–01:42.86",
+  "vo": "Một quy trình tài chính được kết nối từ chứng từ, sổ sách đến báo cáo và tư vấn chuyên sâu.",
+  "media": "Đồ họa tự dựng: Quy trình 4 bước.",
+  "hint": "Animation kết nối bốn khối bằng đường dẫn dữ liệu chuyển động.",
+  "text": "Chứng từ → Sổ sách → Báo cáo → Tư vấn"
+ },
+ {
+  "row": 28,
+  "time": "01:42.86–01:46.67",
+  "vo": "AI thực hiện các công việc nghiệp vụ, kế toán kiểm tra, chuyên gia chịu trách nhiệm chuyên môn.",
+  "media": "Đồ họa tự dựng: AI, Kế toán, Chuyên gia CFO.",
+  "hint": "Ba khối chức năng xuất hiện theo lời thoại. Sử dụng icon, không dùng người thật.",
+  "text": "AI thực hiện • Kế toán kiểm tra • Chuyên gia chịu trách nhiệm"
+ },
+ {
+  "row": 29,
+  "time": "01:46.67–01:50.48",
+  "vo": "Để chủ doanh nghiệp dành nhiều thời gian hơn cho việc điều hành và phát triển kinh doanh.",
+  "media": "https://www.pexels.com/vi-vn/video/th-tr-ng-nghien-c-u-kh-i-nghi-p-tai-chinh-7947406/",
+  "hint": "Chuyển từ quy trình nghiệp vụ sang dashboard điều hành và biểu đồ phát triển.",
+  "text": "TẬP TRUNG PHÁT TRIỂN KINH DOANH"
+ },
+ {
+  "row": 30,
+  "time": "01:50.48–01:54.29",
+  "vo": "AIPOWER Finance – Không chỉ làm kế toán, mà còn đồng hành cùng doanh nghiệp trong quản trị tài chính.",
+  "media": "Logo AIPOWER Finance và các giao diện đã xử lý bảo mật.",
+  "hint": "Montage nhanh các màn hình nổi bật, sau đó thu nhỏ về trung tâm và hiện logo.",
+  "text": "KHÔNG CHỈ LÀM KẾ TOÁN – ĐỒNG HÀNH QUẢN TRỊ TÀI CHÍNH"
+ },
+ {
+  "row": 31,
+  "time": "01:54.29–01:58.10",
+  "vo": "Liên hệ AIPOWER Finance ngay hôm nay để được tư vấn giải pháp phù hợp với doanh nghiệp của bạn.",
+  "media": "Logo, thông tin liên hệ chính thức của AIPOWER Finance.",
+  "hint": "End card nền xanh thương hiệu. Logo animation nhẹ. CTA và thông tin liên hệ xuất hiện, giữ đủ thời gian đọc.",
+  "text": "AIPOWER FINANCE — ĐĂNG KÝ TƯ VẤN NGAY"
+ }
+]

@@ -1,429 +1,334 @@
 {
  "c01.wav": {
-  "dur": 3.527,
-  "speech_start": 0,
-  "speech_end": 3.117,
+  "dur": 3.217,
+  "speech_start": 0.02,
+  "speech_end": 2.82,
   "pauses": [
    [
-    0.75,
-    0.984
+    0.68,
+    0.91
    ]
   ]
  },
  "c02.wav": {
-  "dur": 6.544,
-  "speech_start": 0,
-  "speech_end": 6.154,
+  "dur": 5.957,
+  "speech_start": 0.0,
+  "speech_end": 5.56,
   "pauses": [
    [
-    0.827,
-    1.072
+    0.73,
+    0.98
    ],
    [
-    2.565,
-    2.792
+    2.31,
+    2.54
    ],
    [
-    3.54,
-    3.777
+    3.21,
+    3.46
    ]
   ]
  },
  "c04.wav": {
-  "dur": 5.34,
-  "speech_start": 0,
-  "speech_end": 4.937,
+  "dur": 4.807,
+  "speech_start": 0.0,
+  "speech_end": 4.4,
   "pauses": [
    [
-    2.444,
-    2.571
-   ],
-   [
-    3.315,
-    3.573
+    2.94,
+    3.18
    ]
   ]
  },
  "c05.wav": {
-  "dur": 3.748,
-  "speech_start": 0,
-  "speech_end": 3.348,
+  "dur": 3.385,
+  "speech_start": 0.02,
+  "speech_end": 3.0,
   "pauses": [
    [
-    0.611,
-    0.811
+    0.55,
+    0.73
    ],
    [
-    1.726,
-    1.988
+    1.55,
+    1.78
    ]
   ]
  },
  "c06.wav": {
-  "dur": 5.361,
-  "speech_start": 0,
-  "speech_end": 4.968,
+  "dur": 4.817,
+  "speech_start": 0.01,
+  "speech_end": 4.43,
   "pauses": [
    [
-    2.008,
-    2.254
-   ],
-   [
-    3.156,
-    3.32
+    1.77,
+    2.02
    ]
   ]
  },
  "c07.wav": {
-  "dur": 5.878,
-  "speech_start": 0,
-  "speech_end": 5.483,
+  "dur": 5.334,
+  "speech_start": 0.03,
+  "speech_end": 4.94,
   "pauses": [
    [
-    1.701,
-    1.924
+    1.52,
+    1.75
    ],
    [
-    3.418,
-    3.678
+    3.09,
+    3.31
    ]
   ]
  },
  "c09.wav": {
-  "dur": 4.06,
-  "speech_start": 0,
-  "speech_end": 3.65,
+  "dur": 3.665,
+  "speech_start": 0.03,
+  "speech_end": 3.27,
   "pauses": [
    [
-    0.853,
-    1.1
+    0.76,
+    1.0
    ]
   ]
  },
  "c10.wav": {
-  "dur": 3.588,
-  "speech_start": 0,
-  "speech_end": 3.195,
+  "dur": 3.279,
+  "speech_start": 0.01,
+  "speech_end": 2.89,
   "pauses": [
    [
-    0.718,
-    0.866
+    0.64,
+    0.79
    ],
    [
-    1.679,
-    1.942
+    1.54,
+    1.78
    ]
   ]
  },
  "c11.wav": {
-  "dur": 6.588,
-  "speech_start": 0,
-  "speech_end": 6.187,
+  "dur": 5.905,
+  "speech_start": 0.0,
+  "speech_end": 5.51,
   "pauses": [
    [
-    3.064,
-    3.305
-   ],
-   [
-    4.18,
-    4.302
+    2.72,
+    2.95
    ]
   ]
  },
  "c13.wav": {
-  "dur": 3.879,
-  "speech_start": 0,
-  "speech_end": 3.487,
+  "dur": 3.516,
+  "speech_start": 0.02,
+  "speech_end": 3.12,
   "pauses": [
    [
-    0.439,
-    0.698
+    0.4,
+    0.64
    ]
   ]
  },
  "c14.wav": {
-  "dur": 4.273,
-  "speech_start": 0,
-  "speech_end": 3.883,
+  "dur": 3.857,
+  "speech_start": 0.03,
+  "speech_end": 3.47,
   "pauses": [
    [
-    0.417,
-    0.671
+    0.38,
+    0.63
    ],
    [
-    2.356,
-    2.671
+    2.13,
+    2.38
    ]
   ]
  },
  "c15.wav": {
-  "dur": 3.641,
-  "speech_start": 0,
-  "speech_end": 3.25,
+  "dur": 3.332,
+  "speech_start": 0.01,
+  "speech_end": 2.94,
   "pauses": [
    [
-    0.74,
-    0.951
+    0.67,
+    0.86
    ],
    [
-    1.685,
-    1.917
+    1.53,
+    1.74
    ]
   ]
  },
  "c16.wav": {
-  "dur": 3.671,
-  "speech_start": 0,
-  "speech_end": 3.277,
-  "pauses": [
-   [
-    2.072,
-    2.211
-   ],
-   [
-    2.478,
-    2.659
-   ]
-  ]
+  "dur": 3.298,
+  "speech_start": 0.04,
+  "speech_end": 2.9,
+  "pauses": []
  },
  "c17.wav": {
-  "dur": 3.825,
-  "speech_start": 0,
-  "speech_end": 3.407,
+  "dur": 3.452,
+  "speech_start": 0.0,
+  "speech_end": 3.05,
   "pauses": [
    [
-    1.441,
-    1.667
+    1.29,
+    1.5
    ]
   ]
  },
  "c18.wav": {
-  "dur": 3.719,
-  "speech_start": 0,
-  "speech_end": 3.32,
+  "dur": 3.356,
+  "speech_start": 0.0,
+  "speech_end": 2.96,
   "pauses": [
    [
-    0.922,
-    1.148
+    0.82,
+    1.04
    ]
   ]
  },
  "c19.wav": {
-  "dur": 3.505,
-  "speech_start": 0,
-  "speech_end": 3.108,
+  "dur": 3.185,
+  "speech_start": 0.04,
+  "speech_end": 2.79,
   "pauses": [
    [
-    1.604,
-    1.858
+    1.43,
+    1.67
    ]
   ]
  },
  "c20.wav": {
-  "dur": 4.322,
-  "speech_start": 0,
-  "speech_end": 3.914,
+  "dur": 3.863,
+  "speech_start": 0.02,
+  "speech_end": 3.47,
   "pauses": [
    [
-    2.066,
-    2.373
+    1.85,
+    2.09
    ]
   ]
  },
  "c21.wav": {
-  "dur": 3.951,
-  "speech_start": 0,
-  "speech_end": 3.557,
+  "dur": 3.577,
+  "speech_start": 0.01,
+  "speech_end": 3.19,
   "pauses": [
    [
-    0.696,
-    0.893
+    0.62,
+    0.79
    ],
    [
-    1.911,
-    2.128
+    1.72,
+    1.91
    ]
   ]
  },
  "c22.wav": {
-  "dur": 3.921,
-  "speech_start": 0,
-  "speech_end": 3.515,
+  "dur": 3.537,
+  "speech_start": 0.01,
+  "speech_end": 3.15,
   "pauses": [
    [
-    1.806,
-    2.057
+    1.59,
+    1.84
    ]
   ]
  },
  "c23.wav": {
-  "dur": 3.367,
-  "speech_start": 0,
-  "speech_end": 2.976,
+  "dur": 3.036,
+  "speech_start": 0.03,
+  "speech_end": 2.65,
   "pauses": [
    [
-    1.257,
-    1.511
+    1.13,
+    1.35
    ]
   ]
  },
  "c24.wav": {
-  "dur": 3.469,
-  "speech_start": 0,
-  "speech_end": 3.063,
+  "dur": 3.117,
+  "speech_start": 0.0,
+  "speech_end": 2.73,
   "pauses": []
  },
  "c25.wav": {
-  "dur": 4.002,
-  "speech_start": 0,
-  "speech_end": 3.608,
+  "dur": 3.586,
+  "speech_start": 0.03,
+  "speech_end": 3.19,
   "pauses": [
    [
-    1.528,
-    1.903
+    1.36,
+    1.68
    ]
   ]
  },
  "c26.wav": {
-  "dur": 3.953,
-  "speech_start": 0,
-  "speech_end": 3.547,
+  "dur": 3.58,
+  "speech_start": 0.03,
+  "speech_end": 3.18,
   "pauses": [
    [
-    1.45,
-    1.722
+    1.3,
+    1.55
    ]
   ]
- },
- "c27.wav": {
-  "dur": 4.01,
-  "speech_start": 0,
-  "speech_end": 3.61,
-  "pauses": [
-   [
-    0.594,
-    0.811
-   ]
-  ]
- },
- "c28.wav": {
-  "dur": 5.378,
-  "speech_start": 0,
-  "speech_end": 4.983,
-  "pauses": [
-   [
-    2.581,
-    2.917
-   ]
-  ]
- },
- "c29.wav": {
-  "dur": 4.31,
-  "speech_start": 0,
-  "speech_end": 3.891,
-  "pauses": [
-   [
-    1.148,
-    1.404
-   ],
-   [
-    2.049,
-    2.304
-   ]
-  ]
- },
- "c30.wav": {
-  "dur": 4.22,
-  "speech_start": 0,
-  "speech_end": 3.824,
-  "pauses": [
-   [
-    1.79,
-    1.998
-   ]
-  ]
- },
- "c31.wav": {
-  "dur": 3.665,
-  "speech_start": 0,
-  "speech_end": 3.254,
-  "pauses": [
-   [
-    1.142,
-    1.408
-   ]
-  ]
- },
- "c32.wav": {
-  "dur": 3.49,
-  "speech_start": 0,
-  "speech_end": 3.101,
-  "pauses": []
  },
  "c33.wav": {
-  "dur": 4.273,
-  "speech_start": 0,
-  "speech_end": 3.88,
+  "dur": 3.857,
+  "speech_start": 0.0,
+  "speech_end": 3.47,
   "pauses": [
    [
-    1.872,
-    2.093
+    1.67,
+    1.87
    ]
   ]
  },
  "c34.wav": {
-  "dur": 4.971,
-  "speech_start": 0,
-  "speech_end": 4.561,
+  "dur": 4.491,
+  "speech_start": 0.0,
+  "speech_end": 4.1,
   "pauses": [
    [
-    1.799,
-    2.036
+    1.59,
+    1.83
    ],
    [
-    2.953,
-    3.222
+    2.64,
+    2.91
    ]
   ]
  },
  "c35.wav": {
-  "dur": 3.927,
-  "speech_start": 0,
-  "speech_end": 3.516,
-  "pauses": [
-   [
-    2.557,
-    2.699
-   ]
-  ]
+  "dur": 3.511,
+  "speech_start": 0.0,
+  "speech_end": 3.12,
+  "pauses": []
  },
  "c36.wav": {
-  "dur": 5.355,
-  "speech_start": 0,
-  "speech_end": 4.941,
+  "dur": 4.865,
+  "speech_start": 0.0,
+  "speech_end": 4.45,
   "pauses": [
    [
-    1.165,
-    1.385
+    1.04,
+    1.27
    ],
    [
-    2.409,
-    2.666
+    2.19,
+    2.42
    ]
   ]
  },
  "c37.wav": {
-  "dur": 5.261,
-  "speech_start": 0,
-  "speech_end": 4.858,
+  "dur": 4.706,
+  "speech_start": 0.01,
+  "speech_end": 4.31,
   "pauses": [
    [
-    2.045,
-    2.337
-   ],
-   [
-    3.56,
-    3.716
+    1.83,
+    2.06
    ]
   ]
  }

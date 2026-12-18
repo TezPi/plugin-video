@@ -25,8 +25,9 @@ N = int(TOTAL * SR) + 1
 s = lambda row, lead=0: (R[row]['from'] - lead) / 30  # scene start in seconds
 
 # sections: (start, end, kind)
-cuts = [0, s(4, 8), s(5), s(6), s(10), s(11), s(15), s(16), s(21), s(22), s(27), s(28), s(34), s(36), TOTAL]
-kinds = ['hook', 'brand', 'problem', 'groove1', 'problem', 'groove2', 'problem', 'groove2', 'problem', 'groove3', 'problem', 'groove4', 'lift', 'outro']
+# script v2: four problems; the close (rows 33-37) follows row 26 directly
+cuts = [0, s(4, 8), s(5), s(6), s(10), s(11), s(15), s(16), s(21), s(22), s(33), s(34), s(36), TOTAL]
+kinds = ['hook', 'brand', 'problem', 'groove1', 'problem', 'groove2', 'problem', 'groove2', 'problem', 'groove3', 'groove4', 'lift', 'outro']
 SECTIONS = list(zip(cuts[:-1], cuts[1:], kinds))
 
 mtof = lambda m: 440.0 * 2 ** ((m - 69) / 12)

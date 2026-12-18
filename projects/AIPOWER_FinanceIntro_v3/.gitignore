@@ -5,3 +5,4 @@ out/
 
 research/.reanimate/*/ref/
 research/.reanimate/*/clone/
+__pycache__/

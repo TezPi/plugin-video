@@ -61,14 +61,14 @@ const FILES: [string, string][] = [['sao-ke-bidv-01-12-den-02-12.pdf', '1,2 MB']
 export const V16: React.FC<SP3> = ({r}) => {
   const f = useCurrentFrame();
   const v = r[16].from;
-  const click = v + 34;
+  const click = v + 26;
   const up = tw(f, click + 2, 24, E.smooth);
   const sc = mix(1, 0.68, up);
   const top = mix(440, 80, up);
   // the folder's centre in the sentence (measured on the still: sentence ~1290 px wide at full size)
   const iconCx = (u: number) => 960 + 52 * mix(1, 0.68, u);
   const iconCy = (u: number) => mix(440, 80, u) + 76 * mix(1, 0.68, u);
-  const g0 = click + 12;
+  const g0 = click + 10;
   const grow = tw(f, g0, 24, E.out);
   const PL = 1010;
   const PT = 400;
@@ -97,11 +97,11 @@ export const V16: React.FC<SP3> = ({r}) => {
           transformOrigin: `${ox}px ${oy}px`, transform: `scale(${mix(0.08, 1, grow)})`, opacity: tw(f, g0, 8, E.out)}}>
           <div style={{display: 'flex', alignItems: 'center', gap: 14, opacity: tw(f, g0 + 3, 10, E.out)}}>
             <Ico n="upload" s={34} c={K.brand} sw={2.2} />
-            <div style={{...T, fontWeight: 700, fontSize: 30, color: K.ink}}>Đang tải lên · {Math.min(4, Math.floor(tw(f, g0 + 14, 54, E.sine) * 4) + 1)}/4 file</div>
-            <div style={{marginLeft: 'auto', ...T, fontSize: 24, color: K.grey}}>{vn(3.72 * tw(f, g0 + 14, 56, E.expo), 2)} MB</div>
+            <div style={{...T, fontWeight: 700, fontSize: 30, color: K.ink}}>Đang tải lên · {Math.min(4, Math.floor(tw(f, g0 + 12, 46, E.sine) * 4) + 1)}/4 file</div>
+            <div style={{marginLeft: 'auto', ...T, fontSize: 24, color: K.grey}}>{vn(3.72 * tw(f, g0 + 12, 48, E.expo), 2)} MB</div>
           </div>
           {FILES.map(([n, sz], i) => {
-            const p = tw(f, g0 + 16 + i * 10, 26, E.smooth);
+            const p = tw(f, g0 + 12 + i * 8, 22, E.smooth);
             return (
               <div key={n} style={{display: 'flex', alignItems: 'center', gap: 16, marginTop: 20, opacity: tw(f, g0 + 5 + i * 2, 12, E.out), transform: `translateY(${(1 - tw(f, g0 + 5 + i * 2, 18, E.out)) * 14}px)`}}>
                 <Img src={staticFile('icon3d/file.png')} style={{width: 40, height: 40, objectFit: 'contain'}} />
@@ -133,7 +133,7 @@ export const V17: React.FC<SP3> = ({r}) => {
   return (
     <AbsoluteFill>
       <Bg src="footage/binders.mp4" mode="dark" from={45} />
-      <div style={{...abs, left: 0, right: 0, top: 80, display: 'flex', justifyContent: 'center'}}><Track text="Robot tự động thu thập chứng từ" at={v - 2} size={76} color="#fff" accent={{'Robot': K.glow}} /></div>
+      <div style={{...abs, left: 0, right: 0, top: 80, display: 'flex', justifyContent: 'center'}}><Track text="Tự động thu thập chứng từ" at={v - 2} size={80} color="#fff" accent={{'Tự': K.glow, 'động': K.glow}} /></div>
       {/* the system: ktt-05 lands on the right */}
       <Land at={v + 40} style={{left: 1060, top: 300}} travel={260} dir={-1}>
         <div style={{position: 'relative'}}>
@@ -346,7 +346,7 @@ const ALERTS: [string, string, 'warn' | 'cut' | 'doc' | 'lock'][] = [['Quá hạ
 export const P4: React.FC<SP3> = ({r}) => {
   const f = useCurrentFrame();
   const v = r[21].from;
-  const times = [v + 14, v + 32, v + 50, v + 68];
+  const times = [v + 30, v + 58, v + 68, v + 80];
   return (
     <AbsoluteFill>
       <Bg src="footage/market_screens.mp4" mode="dark" from={60} />
@@ -354,7 +354,7 @@ export const P4: React.FC<SP3> = ({r}) => {
       <div style={{...abs, left: 150, top: 340}}>
         <Tag n={4} at={v - 6} />
         <div style={{marginTop: 20}}><Glitch text="Rủi ro thuế," at={v + 2} size={92} /></div>
-        <Glitch text="sai số & bảo mật" at={v + 8} size={92} color="#FF8A8E" />
+        <Glitch text="sai số và bảo mật" at={v + 8} size={92} color="#FF8A8E" />
         <div style={{marginTop: 18}}><Sub text="Lo lắng trễ hạn thuế, sai số liệu và rủi ro bảo mật." at={v + 34} size={30} color="rgba(255,255,255,0.78)" /></div>
       </div>
       {ALERTS.map(([t, d, ic], i) => {
@@ -396,7 +396,7 @@ export const V22: React.FC<SP3> = ({r}) => {
       <Pop at={v - 8} y={40} style={{...abs, left: 1240, top: 120, transform: 'rotate(4deg)'}}>
         <Screen src="shots/ktt-03-ky-thang.jpg" iw={1440} ih={3000} w={560} h={320} views={[[0, 820, 360, 1.0]]} />
       </Pop>
-      <div style={{...abs, left: 140, top: 90}}><Wipe text="Tự động đối chiếu dữ liệu" at={v} size={80} color="#fff" accent={{'đối': K.glow, 'chiếu': K.glow}} align="left" /></div>
+      <div style={{...abs, left: 140, top: 90}}><Wipe text="Tự động đối chiếu" at={v} size={84} color="#fff" accent={{'đối': K.glow, 'chiếu': K.glow}} align="left" /></div>
       <Land at={v + 4} style={{left: 960 - 680, top: 290}}>
         <Card w={1360} h={640} pad={40}>
           <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
@@ -452,7 +452,7 @@ export const V23: React.FC<SP3> = ({r}) => {
   return (
     <AbsoluteFill>
       <Bg src="footage/man_calc.mp4" mode="frost" from={90} />
-      <div style={{...abs, left: 0, right: 0, top: 70, display: 'flex', justifyContent: 'center'}}><Track text="Theo dõi hạn kê khai và khóa sổ" at={v - 2} size={76} accent={{'hạn': K.brand}} /></div>
+      <div style={{...abs, left: 0, right: 0, top: 70, display: 'flex', justifyContent: 'center'}}><Track text="Theo dõi hạn và công việc" at={v - 2} size={80} accent={{'hạn': K.brand}} /></div>
       <div style={{...abs, left: 150, top: 250}}><Icon3D n="calendar" s={200} at={v - 4} /></div>
       <div style={{...abs, left: 150, top: 470}}>
         <Pop at={v + 2}>

@@ -1,5 +1,14 @@
 # Editor's notes: AIPOWER Finance v3 (new edit)
 
+## Round 4: script v2 (1:58)
+
+- **Content follows the new script; the motion and design stay as they were** (your instruction): the script's "Gợi ý dựng" column is not applied.
+- **Structure:** 31 rows. The problem-5 block (old rows 27–32: CFO need, expert roles, disciplines, AI drafts, sign-off, decisions) is gone; the close follows row 26. Rows keep their old ids in code, so script rows 27–31 are ids 33–37.
+- **Voice:** all 28 clips regenerated with HN – Minh Quân at Vbee speed 1.1; the pauses between lines are kept (slightly widened at section turns) so the film lands at 1:58.7 against the script's 1:58.
+- **On-screen text** matches the script's new "Text trên màn hình" column, in the film's sentence case: "Dự báo dòng tiền", "Tự động thu thập chứng từ", "Tự động đối chiếu", "Theo dõi hạn và công việc", "sai số và bảo mật".
+- **Retimed to the faster VO:** pills, verdicts, alerts, process nodes and the three-roles phrases sit on their words again; morphs that would have run past a shorter row land earlier. The score is recomposed on the new cuts.
+
+
 **Pre-flight:** piece = SaaS/fintech explainer · viewer = Vietnamese SME owner, sound on · locked = script VO, on-screen text per row, logo, product screens · voice anchor = the motion measured from your 3 reference videos · pass = full.
 
 **The idea:** every claim in the VO shows up as a figure on a real screen of the product, so the film reads as evidence, not decoration.

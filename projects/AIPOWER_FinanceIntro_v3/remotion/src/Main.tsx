@@ -7,7 +7,7 @@ import timeline from './timeline.json';
 import {clamp01, E, K, mix, SparkleWipe} from './k';
 import {P1, P2, Row, SP3, V01, V02, V04, V06, V08, V09, V11, V13, V14} from './s1';
 import {P3, P4, V16, V17, V18, V19, V20, V22, V23, V24, V25, V26} from './s2';
-import {P5, V28, V29, V30, V31, V32, V33, V34, V35, V36} from './s3';
+import {V33, V34, V35, V36} from './s3';
 
 // DS-3 camera Z drift: a slow push across every scene (0.4 %/s), so a settled widget never sits frozen while the VO finishes.
 const Drift: React.FC<{children: React.ReactNode}> = ({children}) => <AbsoluteFill style={{transform: `scale(${1 + useCurrentFrame() * 0.004 / 30})`}}>{children}</AbsoluteFill>;
@@ -91,7 +91,6 @@ const SCENES: [number[], React.FC<SP3>, number, TK, [number, number]?][] = [
   [[10], P2, 0, 'cut'], [[11, 12], V11, 0, 'zoom'], [[13], V13, 0, 'whipU'], [[14], V14, 0, 'wipe'],
   [[15], P3, 0, 'whipR'], [[16], V16, 0, 'pull'], [[17], V17, 0, 'whipL'], [[18], V18, 6, 'spark'], [[19], V19, 0, 'rise'], [[20], V20, 0, 'iris', [560, 560]],
   [[21], P4, 0, 'rack'], [[22], V22, 0, 'wipe'], [[23], V23, 0, 'whipU'], [[24], V24, 0, 'zoom'], [[25], V25, 0, 'whipR'], [[26], V26, 0, 'pull'],
-  [[27], P5, 0, 'cut'], [[28], V28, 0, 'iris', [960, 380]], [[29], V29, 0, 'wipe'], [[30], V30, 6, 'spark'], [[31], V31, 0, 'rise'], [[32], V32, 0, 'whipL'],
   [[33], V33, 0, 'zoom'], [[34], V34, 0, 'rack'], [[35], V35, 0, 'whipU'], [[36, 37], V36, 0, 'pull'],
 ];
 
@@ -101,29 +100,26 @@ const r = (n: number) => R[n].from;
 const TCUE: Partial<Record<TK, [string, number]>> = {whipL: ['sfx_swoosh_sharp', 0.35], whipR: ['sfx_swoosh_sharp', 0.35], whipU: ['sfx_swish_fast', 0.35], zoom: ['sfx_whoosh_a', 0.3], pull: ['sfx_whoosh_b', 0.3], iris: ['sfx_sweep', 0.25], spark: ['sfx_swoosh', 0.4], rise: ['sfx_whoosh_a', 0.22], wipe: ['sfx_sweep', 0.2], rack: ['sfx_whoosh_b', 0.2]};
 const CUES: Cue[] = [
   [r(1) + 50, 'sfx_hit_low', 0.45],
-  [r(2) + 1, 'sfx_pop_a', 0.4], [r(2) + 32, 'sfx_pop_b', 0.4], [r(2) + 83, 'sfx_pop_c', 0.4], [r(3) + 2, 'sfx_digital_impact', 0.4], [r(3) + 8, 'sfx_data', 0.25],
-  [r(4) + 8, 'sfx_boom_logo', 0.5], [r(4) + 63, 'sfx_click_a', 0.4], [r(4) + 77, 'sfx_click_b', 0.4], [r(4) + 107, 'sfx_tick', 0.4],
+  [r(2) + 1, 'sfx_pop_a', 0.4], [r(2) + 29, 'sfx_pop_b', 0.4], [r(2) + 76, 'sfx_pop_c', 0.4], [r(3) + 2, 'sfx_digital_impact', 0.4], [r(3) + 8, 'sfx_data', 0.25],
+  [r(4) + 8, 'sfx_boom_logo', 0.5], [r(4) + 80, 'sfx_click_a', 0.4], [r(4) + 96, 'sfx_click_b', 0.4], [r(4) + 112, 'sfx_tick', 0.4],
   [r(5), 'sfx_impact_soft', 0.45], [r(5) + 4, 'sfx_data', 0.3],
-  [r(6) + 40, 'sfx_data', 0.25], [r(7) + 30, 'sfx_pop_a', 0.3], [r(7) + 56, 'sfx_pop_b', 0.3], [r(7) + 80, 'sfx_pop_c', 0.3],
+  [r(6) + 40, 'sfx_data', 0.25], [r(7) + 28, 'sfx_pop_a', 0.3], [r(7) + 54, 'sfx_pop_b', 0.3], [r(7) + 72, 'sfx_pop_c', 0.3],
   [r(8) - 6, 'sfx_swish_fast', 0.3], [r(9), 'sfx_type', 0.3], [r(9) + 90, 'sfx_select', 0.35],
   [r(10), 'sfx_impact_soft', 0.45], [r(10) + 58, 'sfx_alert', 0.2],
-  [r(11) + 30, 'sfx_data', 0.25], [r(11) + 56, 'sfx_flash', 0.25], [r(12) + 60, 'sfx_select', 0.35], [r(12) + 76, 'sfx_confirm', 0.3],
-  [r(13) + 40, 'sfx_pop_a', 0.3], [r(13) + 66, 'sfx_pop_b', 0.3], [r(13) + 84, 'sfx_data', 0.25], [r(14) + 18, 'sfx_whoosh_b', 0.25],
+  [r(11) + 30, 'sfx_data', 0.25], [r(11) + 56, 'sfx_flash', 0.25], [r(12) + 50, 'sfx_select', 0.35], [r(12) + 64, 'sfx_confirm', 0.3],
+  [r(13) + 52, 'sfx_pop_a', 0.3], [r(13) + 72, 'sfx_pop_b', 0.3], [r(13) + 84, 'sfx_data', 0.25], [r(14) + 18, 'sfx_whoosh_b', 0.25],
   [r(15) + 10, 'sfx_swish_fast', 0.3],
-  [r(16) + 34, 'sfx_click_a', 0.5], [r(16) + 46, 'sfx_swish_fast', 0.3], [r(16) + 62, 'sfx_data', 0.25],
+  [r(16) + 26, 'sfx_click_a', 0.5], [r(16) + 36, 'sfx_swish_fast', 0.3], [r(16) + 48, 'sfx_data', 0.25],
   [r(17) + 2, 'sfx_sweep', 0.25], [r(17) + 44, 'sfx_pop_a', 0.25], [r(17) + 50, 'sfx_pop_b', 0.25], [r(17) + 56, 'sfx_pop_c', 0.25], [r(17) + 60, 'sfx_data', 0.25],
   [r(18) + 4, 'sfx_scan', 0.3], [r(18) + 70, 'sfx_digital_impact', 0.35], [r(18) + 72, 'sfx_confirm', 0.3],
   [r(19) + 2, 'sfx_type', 0.2], [r(19) + 40, 'sfx_tick', 0.35], [r(19) + 44, 'sfx_whoosh_a', 0.25],
   [r(20) + 14, 'sfx_pop_a', 0.3], [r(20) + 40, 'sfx_pop_b', 0.3], [r(20) + 62, 'sfx_pop_c', 0.3], [r(20) + 80, 'sfx_data', 0.25],
-  [r(21) + 14, 'sfx_alert', 0.22], [r(21) + 32, 'sfx_alert', 0.2], [r(21) + 50, 'sfx_alert', 0.2], [r(21) + 68, 'sfx_alert', 0.2],
+  [r(21) + 30, 'sfx_alert', 0.22], [r(21) + 58, 'sfx_alert', 0.2], [r(21) + 68, 'sfx_alert', 0.2], [r(21) + 80, 'sfx_alert', 0.2],
   [r(22) + 4, 'sfx_impact_soft', 0.35], [r(22) + 62, 'sfx_select', 0.35], [r(23) + 4, 'sfx_data', 0.25], [r(23) + 44, 'sfx_tick', 0.3], [r(23) + 54, 'sfx_tick', 0.3], [r(23) + 64, 'sfx_confirm', 0.3],
   [r(24) + 28, 'sfx_swish_fast', 0.3], [r(24) + 66, 'sfx_confirm', 0.3], [r(25) + 8, 'sfx_pop_a', 0.3], [r(25) + 20, 'sfx_pop_b', 0.3], [r(25) + 32, 'sfx_pop_c', 0.3], [r(25) + 44, 'sfx_pop_a', 0.3],
   [r(26) + 18, 'sfx_digital_impact', 0.45], [r(26) + 24, 'sfx_confirm', 0.3], [r(26) + 56, 'sfx_type', 0.2],
-  [r(27), 'sfx_impact_soft', 0.4], [r(28) + 26, 'sfx_whoosh_b', 0.3], [r(28) + 84, 'sfx_whoosh_b', 0.3], [r(28) + 106, 'sfx_impact_soft', 0.3],
-  [r(29) + 2, 'sfx_type', 0.25], [r(30) + 26, 'sfx_data', 0.25],
-  [r(31) + 58, 'sfx_select', 0.35], [r(31) + 80, 'sfx_chime', 0.3], [r(32) + 14, 'sfx_swish_fast', 0.3], [r(32) + 50, 'sfx_impact_soft', 0.3],
-  [r(33) + 36, 'sfx_pop_a', 0.35], [r(33) + 62, 'sfx_pop_b', 0.35], [r(33) + 84, 'sfx_pop_c', 0.35], [r(33) + 102, 'sfx_pop_a', 0.35],
-  [r(34) + 60, 'sfx_whoosh_a', 0.22], [r(34) + 96, 'sfx_whoosh_a', 0.22], [r(35) + 8, 'sfx_riser_short', 0.2], [r(35) + 66, 'sfx_chime', 0.25],
+  [r(33) + 40, 'sfx_pop_a', 0.35], [r(33) + 58, 'sfx_pop_b', 0.35], [r(33) + 76, 'sfx_pop_c', 0.35], [r(33) + 90, 'sfx_pop_a', 0.35],
+  [r(34) + 54, 'sfx_whoosh_a', 0.22], [r(34) + 86, 'sfx_whoosh_a', 0.22], [r(35) + 8, 'sfx_riser_short', 0.2], [r(35) + 66, 'sfx_chime', 0.25],
   [r(36) + 8, 'sfx_boom_logo', 0.45], [r(37) + 20, 'sfx_impact_soft', 0.4], [r(37) + 70, 'sfx_click_b', 0.5], [r(37) + 74, 'sfx_chime', 0.35],
 ];
 

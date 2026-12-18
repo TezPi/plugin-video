@@ -35,10 +35,10 @@ export const V01: React.FC<SP3> = ({r}) => {
         </div>
       </div>
       <div style={{...abs, left: 0, right: 0, top: 210, display: 'flex', justifyContent: 'center'}}>
-        <Hero text="Bạn đã thực sự" at={v + 22} size={78} color="#fff" weight={600} out={v + 50} />
+        <Hero text="Bạn đã thực sự" at={v + 24} size={78} color="#fff" weight={600} out={v + 44} />
       </div>
       <div style={{...abs, left: 0, right: 0, top: 170, display: 'flex', justifyContent: 'center'}}>
-        <Hero text="làm chủ tài chính?" at={v + 52} size={136} color="#fff" accent={{'làm': K.glow, 'chủ': K.glow}} />
+        <Hero text="làm chủ tài chính?" at={v + 46} size={136} color="#fff" accent={{'làm': K.glow, 'chủ': K.glow}} />
       </div>
     </AbsoluteFill>
   );
@@ -54,7 +54,7 @@ export const V02: React.FC<SP3> = ({r}) => {
   const f = useCurrentFrame();
   const r2 = r[2].from;
   const r3 = r[3].from;
-  const times = [r2 + 1, r2 + 32, r2 + 83];
+  const times = [r2 + 1, r2 + 29, r2 + 76];
   const lift = tw(f, r3 - 4, 22, E.smooth);
   const swap = tw(f, r3 - 8, 16, E.smooth);
   const score = Math.round(mix(100, 42, tw(f, r3 + 8, 30, E.expo)));
@@ -96,7 +96,7 @@ export const V04: React.FC<SP3> = ({r, r0}) => {
   const words = tw(f, v + 28, 22, E.out);
   const s = mix(2.5, 1, k);
   const ax = mix(87, 490, k);
-  const pills: [string, 'user' | 'chip' | 'spark', number][] = [['Chuyên gia', 'user', v0 + 107], ['Công nghệ', 'chip', v0 + 77], ['AI', 'spark', v0 + 63]];
+  const pills: [string, 'user' | 'chip' | 'spark', number][] = [['Chuyên gia', 'user', v0 + 112], ['Công nghệ', 'chip', v0 + 96], ['AI', 'spark', v0 + 80]];
   return (
     <AbsoluteFill>
       <Light />
@@ -107,7 +107,7 @@ export const V04: React.FC<SP3> = ({r, r0}) => {
       </div>
       <div style={{...abs, left: 170, top: 110}}><Icon3D n="file" s={190} at={v + 40} /></div>
       <div style={{...abs, left: 1540, top: 90}}><Icon3D n="chart" s={210} at={v + 46} /></div>
-      <div style={{...abs, left: 1610, top: 760}}><Icon3D n="bulb" s={150} at={v0 + 63} /></div>
+      <div style={{...abs, left: 1610, top: 760}}><Icon3D n="bulb" s={150} at={v0 + 80} /></div>
       <div style={{...abs, left: 0, right: 0, top: 590, display: 'flex', justifyContent: 'center', gap: 90}}>
         {pills.map(([l, g, at], i) => {
           const lit = tw(f, at, 20, E.out);
@@ -161,7 +161,7 @@ export const V06: React.FC<SP3> = ({r, r0}) => {
   const R = 210;
   const seg = (Math.PI * 2) / 6;
   const avg = mix(0, 3.2, tw(f, v7 + 4, 26, E.expo));
-  const vt = [v7 + 30, v7 + 56, v7 + 80];
+  const vt = [v7 + 28, v7 + 54, v7 + 72];
   return (
     <AbsoluteFill>
       <Bg src="footage/fin_reports.mp4" mode="frost" />
@@ -367,7 +367,7 @@ export const V11: React.FC<SP3> = ({r}) => {
       <Bg src="footage/charts_top.mp4" mode="dark" />
       {leave < 1 && (
         <div style={{...fill, opacity: 1 - leave, transform: `translateY(${-90 * leave}px) scale(${mix(1, 0.9, leave)})`, filter: leave > 0 ? `blur(${leave * 10}px)` : undefined}}>
-          <div style={{...abs, left: 0, right: 0, top: 70, display: 'flex', justifyContent: 'center'}}><Cascade text="Dự báo dòng tiền theo tuần" at={v + 2} size={80} color="#fff" accent={{'dòng': K.glow, 'tiền': K.glow}} /></div>
+          <div style={{...abs, left: 0, right: 0, top: 70, display: 'flex', justifyContent: 'center'}}><Cascade text="Dự báo dòng tiền" at={v + 2} size={84} color="#fff" accent={{'dòng': K.glow, 'tiền': K.glow}} /></div>
           <Pop at={v} y={60} style={{...abs, left: 960 - 760, top: 220}}>
             <div style={{position: 'relative', width: 1520, height: 720, borderRadius: 30, overflow: 'hidden', background: '#fff', boxShadow: '0 50px 100px -40px rgba(0,0,0,0.7)'}}>
               <div style={{...fill, opacity: 1 - live}}><Screen src="shots/nd-03-dong-tien.jpg" iw={1440} ih={2042} w={1520} h={720} r={30} views={[[v, 760, 420, 1.0], [v + 34, 850, 680, 1.28]]} /></div>
@@ -403,9 +403,9 @@ export const V11: React.FC<SP3> = ({r}) => {
 const V12: React.FC<{v: number}> = ({v}) => {
   const f = useCurrentFrame();
   const ring = tw(f, v + 6, 40, E.expo);
-  const mh = tw(f, v + 60, 14, E.smooth);
-  const mw = tw(f, v + 68, 14, E.smooth);
-  const roll = tw(f, v + 76, 10, E.smooth);
+  const mh = tw(f, v + 50, 14, E.smooth);
+  const mw = tw(f, v + 57, 14, E.smooth);
+  const roll = tw(f, v + 64, 10, E.smooth);
   const W = mix(1180, 720, mw);
   const Hh = mix(470, 120, mh);
   const days = Array.from({length: 31}, (_, i) => i + 1);
@@ -446,7 +446,7 @@ const V12: React.FC<{v: number}> = ({v}) => {
           )}
         </div>
       </Land>
-      <div style={{...abs, left: 0, right: 0, top: 860, display: 'flex', justifyContent: 'center'}}><Sub text="Mức nên giữ 2,29 tỷ · tuần thấp nhất 3,91 tỷ" at={v + 84} size={28} color={K.greyDark} /></div>
+      <div style={{...abs, left: 0, right: 0, top: 860, display: 'flex', justifyContent: 'center'}}><Sub text="Mức nên giữ 2,29 tỷ · tuần thấp nhất 3,91 tỷ" at={v + 66} size={28} color={K.greyDark} /></div>
     </>
   );
 };
@@ -456,8 +456,8 @@ export const V13: React.FC<SP3> = ({r}) => {
   const f = useCurrentFrame();
   const v = r[13].from;
   const grow = tw(f, v + 2, 24, E.out);
-  const sL = sp(f, v + 40, SP.soft);
-  const sR = sp(f, v + 66, SP.soft);
+  const sL = sp(f, v + 52, SP.soft);
+  const sR = sp(f, v + 72, SP.soft);
   const BW = 800;
   const wl = BW * (1.16 / 2.96);
   const wr = BW - wl;
@@ -483,7 +483,7 @@ export const V13: React.FC<SP3> = ({r}) => {
         </div>
         <div style={{...abs, left: 0, top: 0, width: BW, height: 150, transform: `scaleX(${grow})`, transformOrigin: '0 50%'}}>
           {block(wl, 'Hàng tồn kho', '1,16 tỷ', 'linear-gradient(135deg, #3B4FB8, #253F9E)', sL, 0)}
-          <div style={{...abs, left: wl, top: 0, width: wr, height: 150}}>{block(wr, 'Trả trước nhà cung cấp', '1,80 tỷ', 'linear-gradient(135deg, #5C78F0, #3B4FB8)', sR, 24)}</div>
+          <div style={{...abs, left: wl, top: 0, width: wr, height: 150}}>{block(wr, 'Công nợ · trả trước NCC', '1,80 tỷ', 'linear-gradient(135deg, #5C78F0, #3B4FB8)', sR, 24)}</div>
         </div>
         <div style={{...abs, left: 0, top: 400, opacity: tw(f, v + 82, 12, E.out), transform: `translateY(${(1 - tw(f, v + 82, 18, E.out)) * 20}px)`}}>
           <span style={{...T, fontWeight: 700, fontSize: 96, color: '#fff'}}>{share}%</span>

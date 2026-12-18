@@ -1,15 +1,15 @@
-# AIPOWER Finance: giới thiệu hệ thống, v3 (≈ 2:33)
+# AIPOWER Finance: giới thiệu hệ thống, v3 (≈ 1:58, script v2)
 
 A new edit of the same script, VO and source media. v2 (`../AIPOWER_FinanceIntro/`) stays as the backup/demo; v3 shares none of its edit style.
 
-1920×1080, 30 fps, 4579 frames. 100 % code (Remotion 4.0.535, React/TS). No After Effects.
+1920×1080, 30 fps, 3560 frames (script v2: 31 rows, problem 5 removed; VO at Vbee speed 1.1). 100 % code (Remotion 4.0.535, React/TS). No After Effects.
 
 | Output | File |
 |---|---|
 | Film (VO + SFX + original score, −14 LUFS) | `preview/AIPOWER_Finance_Intro_v3.mp4` |
 | Original score (synthesised, no samples) | `assets/music/score.wav`, built by `tools/compose_score.py` |
 | Motion measured from your 3 reference videos | `research/.reanimate/*/spec.md` (one per mechanism), summary in `research/v3-plan.md` |
-| Row → mechanism → data plan | `research/v3-plan.md` |
+| Row → mechanism → data plan | `research/v3-plan.md` (script v2 text: `research/script_v2.json`) |
 | Editor's notes | `EDITOR_NOTES.md`, `editor-runbook.md` |
 
 ## Look
@@ -32,6 +32,14 @@ A new edit of the same script, VO and source media. v2 (`../AIPOWER_FinanceIntro
 ## Rebuild
 
 From this folder (`node_modules` is a symlink to v2's install; run `npm install` if it is missing):
+
+```bash
+python3 tools/analyze_vo.py assets/vo
+```
+
+```bash
+node tools/build_timeline.mjs
+```
 
 ```bash
 python3 tools/compose_score.py

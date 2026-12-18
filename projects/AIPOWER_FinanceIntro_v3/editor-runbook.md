@@ -19,3 +19,9 @@
 - **Done:** original score synthesised in code, keyed to the SFX (A major / F# minor), sections on the scene cuts, ducked under the VO.
 - **Caught on the way:** the first level (19 dB under speech, −38 LUFS) was inaudible as music; the old bed was too loud (−24.5 LUFS, 4 dB under the mix). 13 dB under speech with 7 dB ducking lands between. Instant-onset hats and kick clicks made the AAC overshoot to +1.2 dBTP; a 1 ms onset and a 1 ms limiter attack fixed it (−1.4 dBTP).
 - **Next time:** measure the SFX pitches before choosing a key, and give every synthetic transient a 1 ms onset from the start.
+
+## 2026-12-18: same piece, script v2 (1:58, faster VO)
+
+- **Caught:** I started applying the new script's "Gợi ý dựng" column (brand-blue logo card, spider chart, masked figures, cycle diagram); the user stopped it: a new script means new content, not a new style. Reverted to the v3.1 scenes and changed only VO, structure, timing and on-screen wording.
+- **Fix that generalises:** when a script is revised, diff it against the old one column by column first (VO, media, on-screen text, suggestions) and confirm which columns are binding before touching the design.
+- **Mechanics that held up:** keeping the old row ids for kept rows meant only the scene table, cue sheet and score sections changed; timing anchors were re-derived from the measured pauses of the new clips.

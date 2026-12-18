@@ -22,7 +22,7 @@ v2 is kept as the backup/demo. v3 shares the VO, the script and the source media
 | `HERO_WORD` | R3 0.3–1.4 s (prior clean measurement) | scale 0.69→1, 15 f, `(0.114,0.564,0.342,0.938)`; opacity 11 f |
 | Read from sheets | R1 pill count ~18 f, bracket ~8 f, mosaic ~6 f; R2 typing ~2.3 f/char, sparkle wipe ~10 f; R3 card→pill morph ~12 f, label roll ~6 f | — |
 
-## Row → mechanism → ground (v3.1, after review: no mechanism more than twice, footage instead of flat white)
+## Row → mechanism → ground (v3.2: script v2 drops rows 27–32; ids 33–37 are script rows 27–31) (v3.1, after review: no mechanism more than twice, footage instead of flat white)
 
 | Row | Ground | Mechanism | Title |
 |---|---|---|---|
