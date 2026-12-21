@@ -113,13 +113,18 @@ export const V36: React.FC<SP3> = ({r, a0}) => {
       <div style={{...abs, left: 960 - 400, top: mix(250, 240, cta), opacity: tw(f, v + 2, 12, E.out)}}><LogoMark w={800} color="#fff" ring={K.dark} words={tw(f, v + 6, 20, E.out)} /></div>
       {cta < 1 && (
         <div style={{...fill, opacity: 1 - cta, filter: cta > 0 ? `blur(${cta * 10}px)` : undefined}}>
-          <div style={{...abs, left: 0, right: 0, top: 480, display: 'flex', justifyContent: 'center'}}><Hero text="Không chỉ làm kế toán" at={v + 34} size={92} color="rgba(255,255,255,0.85)" out={v + 66} /></div>
-          <div style={{...abs, left: 0, right: 0, top: 470, display: 'flex', justifyContent: 'center'}}><Hero text="Đồng hành quản trị tài chính" at={v + 70} size={100} color="#fff" accent={{'Đồng': K.glow, 'hành': K.glow}} /></div>
+          {/* script change request (21/12): the key message, then the three values on their words (measured pauses) */}
+          <div style={{...abs, left: 0, right: 0, top: 392, display: 'flex', justifyContent: 'center'}}><Sub text="Kiến tạo niềm tin tài chính" at={v + 10} size={34} color={K.glow} /></div>
+          {([['Kiểm soát rủi ro', 37, 71], ['Làm chủ tài chính', 71, 106], ['Tự tin tăng trưởng', 106, 9999]] as const).map(([t, at, next], i) => (
+            <div key={t} style={{...abs, left: 0, right: 0, top: 470 + i * 104, display: 'flex', justifyContent: 'center', opacity: mix(1, 0.55, tw(f, v + next, 14, E.smooth))}}>
+              <Hero text={t} at={v + at} size={78} color="#fff" />
+            </div>
+          ))}
         </div>
       )}
       {cta > 0 && (
         <>
-          <div style={{...abs, left: 0, right: 0, top: 430, display: 'flex', justifyContent: 'center'}}><Sub text="Không chỉ làm kế toán – đồng hành quản trị tài chính" at={v37 + 6} size={30} color={K.greyDark} /></div>
+          <div style={{...abs, left: 0, right: 0, top: 430, display: 'flex', justifyContent: 'center'}}><Sub text="Kiến tạo niềm tin tài chính" at={v37 + 6} size={32} color={K.greyDark} /></div>
           <div style={{...abs, left: 960 - 380, top: 560, width: 760, height: 130, borderRadius: 999, background: 'linear-gradient(90deg, #2A3FA8, #5C78F0 50%, #9FB0FF)', boxShadow: `0 0 ${60 + 30 * Math.sin((f - v37) / 9)}px rgba(92,120,240,0.55)`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20,
             opacity: tw(f, v37 + 20, 12, E.out), transform: `translateY(${(1 - sp(f, v37 + 20, SP.cardLand)) * 120}px) scale(${1 - 0.05 * Math.sin(Math.PI * clamp01((f - click) / 9))})`}}>
             <Ico n="send" s={44} c="#fff" sw={2.4} />

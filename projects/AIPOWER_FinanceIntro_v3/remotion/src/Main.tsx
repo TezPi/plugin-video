@@ -104,7 +104,7 @@ const CUES: Cue[] = [
   [r(4) + 8, 'sfx_boom_logo', 0.5], [r(4) + 80, 'sfx_click_a', 0.4], [r(4) + 96, 'sfx_click_b', 0.4], [r(4) + 112, 'sfx_tick', 0.4],
   [r(5), 'sfx_impact_soft', 0.45], [r(5) + 4, 'sfx_data', 0.3],
   [r(6) + 40, 'sfx_data', 0.25], [r(7) + 28, 'sfx_pop_a', 0.3], [r(7) + 54, 'sfx_pop_b', 0.3], [r(7) + 72, 'sfx_pop_c', 0.3],
-  [r(8) - 6, 'sfx_swish_fast', 0.3], [r(9), 'sfx_type', 0.3], [r(9) + 90, 'sfx_select', 0.35],
+  [r(8) - 6, 'sfx_swish_fast', 0.3], [r(9) + 2, 'sfx_type', 0.3], [r(9) + 76, 'sfx_impact_soft', 0.3], [r(9) + 114, 'sfx_select', 0.35],
   [r(10), 'sfx_impact_soft', 0.45], [r(10) + 58, 'sfx_alert', 0.2],
   [r(11) + 30, 'sfx_data', 0.25], [r(11) + 56, 'sfx_flash', 0.25], [r(12) + 50, 'sfx_select', 0.35], [r(12) + 64, 'sfx_confirm', 0.3],
   [r(13) + 52, 'sfx_pop_a', 0.3], [r(13) + 72, 'sfx_pop_b', 0.3], [r(13) + 84, 'sfx_data', 0.25], [r(14) + 18, 'sfx_whoosh_b', 0.25],
@@ -120,7 +120,7 @@ const CUES: Cue[] = [
   [r(26) + 18, 'sfx_digital_impact', 0.45], [r(26) + 24, 'sfx_confirm', 0.3], [r(26) + 56, 'sfx_type', 0.2],
   [r(33) + 40, 'sfx_pop_a', 0.35], [r(33) + 58, 'sfx_pop_b', 0.35], [r(33) + 76, 'sfx_pop_c', 0.35], [r(33) + 90, 'sfx_pop_a', 0.35],
   [r(34) + 54, 'sfx_whoosh_a', 0.22], [r(34) + 86, 'sfx_whoosh_a', 0.22], [r(35) + 8, 'sfx_riser_short', 0.2], [r(35) + 66, 'sfx_chime', 0.25],
-  [r(36) + 8, 'sfx_boom_logo', 0.45], [r(37) + 20, 'sfx_impact_soft', 0.4], [r(37) + 70, 'sfx_click_b', 0.5], [r(37) + 74, 'sfx_chime', 0.35],
+  [r(36) + 8, 'sfx_boom_logo', 0.45], [r(36) + 37, 'sfx_pop_a', 0.3], [r(36) + 71, 'sfx_pop_b', 0.3], [r(36) + 106, 'sfx_pop_c', 0.3], [r(37) + 20, 'sfx_impact_soft', 0.4], [r(37) + 70, 'sfx_click_b', 0.5], [r(37) + 74, 'sfx_chime', 0.35],
 ];
 
 export const Main: React.FC = () => {

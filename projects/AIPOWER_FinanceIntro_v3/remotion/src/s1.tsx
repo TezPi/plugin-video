@@ -1,7 +1,7 @@
 // v3.1 scenes, rows 1-14. One mechanism per row, none used more than twice in the film (research/v3-plan.md).
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {abs, Bg, BracketUp, Card, Caret, Cascade, Chip, clamp01, Dark, E, fill, FONT, Hero, Ico, Icon3D, K, Land, Light, LogoMark, M, mix, pillPose, Player, Pop, RingPill, Rise, Scramble, Screen, sp, SP, Sub, Track, tw, typed, vn} from './k';
+import {abs, Bg, BracketUp, Card, Caret, Cascade, Chip, clamp01, Dark, E, fill, FONT, Hero, Ico, Icon3D, K, Land, Light, LogoMark, M, mix, pillPose, Player, Pop, RingPill, Rise, Scramble, Screen, Select, sp, SP, Sub, Track, tw, typed, vn} from './k';
 
 export type Row = {from: number; to: number; speechEnd: number; pauses: [number, number][]};
 export type SP3 = {r: Record<number, Row>; r0: Record<number, Row>; a0: number; dur: number};
@@ -278,34 +278,47 @@ export const V08: React.FC<SP3> = ({r}) => {
 export const V09: React.FC<SP3> = ({r}) => {
   const f = useCurrentFrame();
   const v = r[9].from;
-  const q = 'Doanh thu tháng trước là bao nhiêu?';
-  const tAt = v + 6;
-  const doneAt = tAt + q.length * 2.3;
+  // script change request (21/12): the question, an AI analysis and its suggested actions, highlighted
+  const q = 'Cần tối ưu chi phí nào để cải thiện lợi nhuận?';
+  const fpc = 1.25;
+  const tAt = v + 2;
+  const doneAt = tAt + q.length * fpc;
   const CW = 0.53 * 130;
-  const pStart = tAt + ((1450 - 220) / CW) * 2.3;
+  const pStart = tAt + ((1450 - 220) / CW) * fpc;
   const pDist = 220 + q.length * CW - 1450 + 160;
   const pan = M.caretPan(clamp01((f - pStart) / Math.max(20, doneAt + 6 - pStart)));
-  const shrink = tw(f, doneAt + 4, 24, E.smooth);
-  const ans = doneAt + 22;
+  const shrink = tw(f, doneAt + 2, 22, E.smooth);
+  const ans = doneAt + 16;
+  const sel = ans + 38;
   return (
     <AbsoluteFill>
       <Bg src="footage/laptop_calc.mp4" mode="frost" from={60} />
       <div style={{...abs, left: 960 - 680, top: 150, opacity: shrink, transform: `scale(${mix(0.94, 1, shrink)})`}}>
         <Screen src="shots/cs-06-hoi-ai.jpg" iw={1440} ih={900} w={1360} h={850} views={[[0, 720, 450, 1.0]]} />
       </div>
-      <div style={{...abs, left: 0, right: 0, top: 60, display: 'flex', justifyContent: 'center', opacity: shrink}}><Sub text="Hỏi AI bằng ngôn ngữ tự nhiên" at={doneAt + 8} size={44} color={K.ink} /></div>
-      <div style={{...abs, left: mix(220, 960 - 560, shrink), top: mix(460, 562, shrink), width: mix(4000, 1120, shrink), height: mix(160, 104, shrink), borderRadius: 999, background: shrink > 0 ? `rgba(255,255,255,${shrink})` : 'transparent', boxShadow: shrink > 0.5 ? '0 24px 50px -24px rgba(37,63,158,0.5)' : 'none', display: 'flex', alignItems: 'center', overflow: 'hidden'}}>
-        <div style={{transform: `translateX(${mix(-pDist * pan, 0, shrink) + shrink * 40}px)`, fontFamily: FONT, fontWeight: 600, fontSize: mix(130, 40, shrink), color: K.ink, whiteSpace: 'nowrap', display: 'flex', alignItems: 'center'}}>
-          {shrink > 0.3 && <span style={{color: K.brand, marginRight: 18, opacity: tw(f, doneAt + 12, 10)}}><Ico n="spark" s={40} sw={2.4} /></span>}
-          {typed(q, f, tAt)}<Caret h={mix(130, 44, shrink)} on={f < doneAt + 4} />
+      <div style={{...abs, left: 0, right: 0, top: 60, display: 'flex', justifyContent: 'center', opacity: shrink}}><Sub text="Trợ lý AI – hỗ trợ ra quyết định" at={doneAt + 6} size={44} color={K.ink} /></div>
+      <div style={{...abs, left: mix(220, 960 - 560, shrink), top: mix(460, 540, shrink), width: mix(4000, 1120, shrink), height: mix(160, 104, shrink), borderRadius: 999, background: shrink > 0 ? `rgba(255,255,255,${shrink})` : 'transparent', boxShadow: shrink > 0.5 ? '0 24px 50px -24px rgba(37,63,158,0.5)' : 'none', display: 'flex', alignItems: 'center', overflow: 'hidden'}}>
+        <div style={{transform: `translateX(${mix(-pDist * pan, 0, shrink) + shrink * 40}px)`, fontFamily: FONT, fontWeight: 600, fontSize: mix(130, 38, shrink), color: K.ink, whiteSpace: 'nowrap', display: 'flex', alignItems: 'center'}}>
+          {shrink > 0.3 && <span style={{color: K.brand, marginRight: 18, opacity: tw(f, doneAt + 10, 10)}}><Ico n="spark" s={40} sw={2.4} /></span>}
+          {typed(q, f, tAt, fpc)}<Caret h={mix(130, 42, shrink)} on={f < doneAt + 4} />
         </div>
       </div>
-      <Land at={ans} style={{left: 960 - 470, top: 700}} travel={200}>
-        <Card w={940} h={200} pad={30}>
-          <div style={{display: 'flex', alignItems: 'center', gap: 12, color: K.brand}}><Ico n="spark" s={30} sw={2.2} /><span style={{...T, fontSize: 24, color: K.grey}}>Trợ lý AI · theo sổ đã khóa tháng 11/2026</span></div>
-          <div style={{display: 'flex', alignItems: 'baseline', gap: 20, marginTop: 16}}>
-            <div style={{...T, fontWeight: 700, fontSize: 64, color: K.ink}}>{vn(1542.9 * tw(f, ans + 6, 24, E.expo), 1)} <span style={{fontSize: 30, color: K.grey}}>triệu</span></div>
-            <Chip text="+74,9 tr · +5,1 %" tone="mint" size={26} />
+      <Land at={ans} style={{left: 960 - 560, top: 660}} travel={200}>
+        <Card w={1120} h={322} pad={32}>
+          <div style={{display: 'flex', alignItems: 'center', gap: 12, color: K.brand}}><Ico n="spark" s={30} sw={2.2} /><span style={{...T, fontSize: 24, color: K.grey}}>Trợ lý AI · phân tích theo sổ tháng 11/2026</span></div>
+          {/* labels sit above their content, so the sentence and the chips get the card's full width */}
+          <div style={{...T, fontWeight: 700, fontSize: 19, letterSpacing: '0.12em', color: K.grey, marginTop: 20}}>PHÂN TÍCH</div>
+          <div style={{...T, fontWeight: 600, fontSize: 30, color: K.ink, marginTop: 6, height: 42}}>{typed('Vật tư +18 %, quảng cáo +12 % đang kéo lợi nhuận giảm.', f, ans + 4, 0.6)}</div>
+          <div style={{...T, fontWeight: 700, fontSize: 19, letterSpacing: '0.12em', color: K.grey, marginTop: 18}}>ĐỀ XUẤT HÀNH ĐỘNG</div>
+          <div style={{position: 'relative', display: 'inline-flex', alignItems: 'center', gap: 16, marginTop: 20}}>
+            <Pop at={ans + 22}><Chip text="Đàm phán lại giá vật tư" tone="brand" icon="check" size={28} /></Pop>
+            <Pop at={ans + 27}><Chip text="Dừng 2 kênh quảng cáo kém hiệu quả" tone="brand" icon="check" size={28} /></Pop>
+            {/* R3 selection box, sized by the chips themselves */}
+            {f >= sel && (
+              <div style={{...abs, inset: -10, border: `3px solid ${K.brand}`, borderRadius: 10, opacity: tw(f, sel, 8, E.expo), transform: `scale(${mix(0.96, 1, tw(f, sel, 8, E.expo))})`}}>
+                {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y]) => <div key={`${x}${y}`} style={{...abs, left: `calc(${x * 100}% - 7px)`, top: `calc(${y * 100}% - 7px)`, width: 12, height: 12, borderRadius: 999, background: K.brand}} />)}
+              </div>
+            )}
           </div>
         </Card>
       </Land>

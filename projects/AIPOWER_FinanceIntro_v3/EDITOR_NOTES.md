@@ -1,5 +1,13 @@
 # Editor's notes: AIPOWER Finance v3 (new edit)
 
+## Round 5: script change request (21/12)
+
+The request covers two rows; everything else stands (`research/script_change_2026-12-21.json`).
+
+- **Row 9:** VO "Trao đổi trực tiếp với trợ lý AI như với một CFO." (new clip, same voice and speed). The typed question is now "Cần tối ưu chi phí nào để cải thiện lợi nhuận?"; the answer card shows the AI's analysis (typed) and two suggested actions, boxed with the R3 selection box. On-screen text: "Trợ lý AI – hỗ trợ ra quyết định". The row got 0.8 s more breathing room so the answer can be read.
+- **Row 30 (id 36):** VO "AIPOWER Finance – Kiểm soát rủi ro. Làm chủ tài chính. Tự tin tăng trưởng." Under the logo "Kiến tạo niềm tin tài chính"; the three values drop in on their words (measured pauses), the latest brightest. The CTA's subline follows ("Kiến tạo niềm tin tài chính").
+- Same motion and design language as before; length 1:58.4.
+
 ## Round 4: script v2 (1:58)
 
 - **Content follows the new script; the motion and design stay as they were** (your instruction): the script's "Gợi ý dựng" column is not applied.
