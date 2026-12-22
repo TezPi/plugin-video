@@ -13,7 +13,14 @@ loud(){ ffmpeg -hide_banner -i "$1" -af "$2,ebur128=peak=true" -f null - 2>&1 | 
 read -r mi mtp < <(loud "$IN" anull)
 read -r ci _ < <(loud "$IN" "$COMP")
 GAIN=$(python3 -c "print(round(-14-($ci),2))")
-ffmpeg -hide_banner -loglevel error -y -i "$IN" -c:v copy -af "$COMP,volume=${GAIN}dB,alimiter=limit=0.74:attack=1:release=60:level=disabled,aresample=48000" -c:a aac -b:a 192k -movflags +faststart "$OUT"
+# True-peak-safe encode: limit at 192 kHz (catches inter-sample peaks), then check the AAC result; the native AAC encoder
+# (PNS off: its noise substitution produced single-sample spikes of +1.8 dBTP on this mix) can still overshoot, so step the ceiling down until the file measures <= -1.0 dBTP (max 5 tries).
+for LIM in 0.74 0.72 0.70 0.68 0.66; do
+  ffmpeg -hide_banner -loglevel error -y -i "$IN" -c:v copy -af "$COMP,volume=${GAIN}dB,aresample=192000,alimiter=limit=${LIM}:attack=1:release=60:level=disabled,aresample=48000" -c:a aac -b:a 192k -aac_pns 0 -movflags +faststart "$OUT"
+  TP=$(ffmpeg -hide_banner -i "$OUT" -af ebur128=peak=true -f null - 2>&1 | awk '/^ +Peak:/{p=$2} END{print p}')
+  echo "limiter ceiling $LIM -> true peak $TP dBTP"
+  python3 -c "import sys; sys.exit(0 if float('$TP') <= -1.0 else 1)" && break
+done
 echo "raw loudness: I=$mi LUFS TP=$mtp dBTP; compressed I=$ci, make-up gain ${GAIN} dB"
 ffmpeg -hide_banner -i "$OUT" -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I:|Peak:|LRA:)" | tr -s ' '
 ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,pix_fmt,color_space,color_primaries,color_transfer,sample_rate,channels:format=duration -of compact "$OUT"

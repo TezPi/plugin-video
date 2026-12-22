@@ -8,6 +8,7 @@ You found the score basic. Rewritten (`tools/compose_score.py`), same key family
 - **Bounce:** 8th-note octave bass, off-beat chord stabs, claps on 2 and 4, off-beat hats; four-on-the-floor and a 16th shaker from the middle on, open hats in the lift and close; stronger sidechain pump.
 - **No dead air:** the hook and the four problems keep a low, filtered pulse instead of dropping to a drone.
 - Still ducked under the VO, 13 dB under the speech; length unchanged (1:58), only the music's tempo is faster.
+- **Delivery:** −14.2 LUFS, −2.2 dBTP. The denser mix made ffmpeg's AAC encoder throw a single-sample spike (+1.8 dBTP at 22.17 s, input there 0.57); its perceptual-noise substitution was the cause, now off (`-aac_pns 0`), and the finish step re-checks true peak after encoding.
 
 ## Round 5: script change request (21/12)
 
