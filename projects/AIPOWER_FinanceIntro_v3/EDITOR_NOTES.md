@@ -1,5 +1,11 @@
 # Editor's notes: AIPOWER Finance v3 (new edit)
 
+## Round 10: the four service names stay on screen (22/12)
+
+- **Reported by the user:** from 0:15 to 0:20 the camera sank to the platform card and the numbers and names of all four pillars slid under the header.
+- **Now one pull-out** replaces the pan, the dip and the second pull-out. The first card's left edge and the cards' top edge are pinned to the frame, so every name stays readable from the moment its card stands until the cut.
+- The cards no longer turn see-through while the platform lights up. Icons land before their card, so they never cross its words. The whoosh of the removed camera move is gone too.
+
 ## Round 9: the client logos close the film (22/12)
 
 - **Moved by the user** from 0:57 to the closing segment. Order now: logo and three values (1:52) → client wall with its line (1:57) → CTA (2:03). The film length is unchanged, 2:10.

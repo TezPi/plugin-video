@@ -88,7 +88,7 @@ export const V02: React.FC<SP3> = ({r}) => {
 };
 
 // ============ Row 4 (script request 22/12): the logo forms, its four icons fly into four pillars that stand up left to right on
-// "bốn nhóm giải pháp"; light runs down the lines into the technology platform, whose modules light on the VO; the camera pulls out ============
+// "bốn nhóm giải pháp"; the camera pulls out as they stand, light runs down the lines into the technology platform, whose modules light on the VO ============
 const PIL: [string, string, string, string, string[]][] = [
   ['calc', 'Kế toán', '& Thuế', 'Sổ sách và thuế có / đúng, đủ và đúng hạn?', ['Chốt sổ', 'Báo cáo tài chính', 'Kê khai thuế']],
   ['chart', 'Kế toán', 'quản trị', 'Mảng nào sinh lời? / Dòng tiền sắp tới ra sao?', ['P&L theo đơn vị', 'BSC/KPI', 'Ngân sách', 'Dự báo dòng tiền']],
@@ -110,16 +110,15 @@ export const V04: React.FC<SP3> = ({r, r0}) => {
   const run = (i: number) => v0 + 126 + i * 4; // light leaves each pillar
   const hit = v0 + 150; // ...and reaches the platform on "một nền tảng công nghệ"
   const mods: [string, 'layers' | 'pie' | 'spark', number][] = [['Tích hợp dữ liệu', 'layers', v0 + 208], ['Dashboard quản trị', 'pie', v0 + 235], ['AI & tự động hóa đối soát, báo cáo, phê duyệt', 'spark', v0 + 256]];
-  // camera in diagram pixels: track along the pillars, sink with the light to the platform, pull out to the whole diagram
-  const pan = tw(f, v0 + 66, 52, E.sine);
-  const down = tw(f, v0 + 122, 30, E.smooth);
-  const wide = tw(f, v0 + 258, 34, E.smooth);
-  const cam = {x: mix(mix(774, 1146, pan), 960, down), y: mix(mix(489, 778, down), 610, wide), s: mix(mix(1.42, 1.06, down), 1, wide)};
+  // camera in diagram pixels: one pull-out from the first pillars to the whole diagram. The first card's left edge (60 -> 140 px)
+  // and the cards' top edge (234 -> 224 px, just under the header) are pinned, so no service name ever leaves the frame
+  const out = tw(f, v0 + 62, 68, E.sine);
+  const s = mix(1.42, 1, out);
+  const cam = {x: PX + (960 - mix(60, PX, out)) / s, y: 224 + (610 - mix(234, 224, out)) / s, s};
   const X = (x: number) => 960 + (x - cam.x) * cam.s;
   const Y = (y: number) => 610 + (y - cam.y) * cam.s;
   const lit = tw(f, hit, 22, E.out);
-  const focus = tw(f, hit - 6, 20, E.smooth) * (1 - wide); // platform highlighted, pillars step back
-  const cut = mix(-60, mix(222, 248, down * (1 - wide)), dock); // the diagram passes under the header
+  const cut = mix(-60, 222, dock); // icons and standing cards pass under the header
   const mask = `linear-gradient(180deg, transparent ${cut - 32}px, #000 ${cut}px)`;
   return (
     <AbsoluteFill>
@@ -150,7 +149,7 @@ export const V04: React.FC<SP3> = ({r, r0}) => {
             const k = sp(f, stand(i), SP.soft);
             if (f < stand(i)) return null;
             return (
-              <div key={ic} style={{...abs, left: PX + i * (PW + PG), top: 224, width: PW, height: 480, transform: `perspective(1500px) rotateX(${(1 - k) * -78}deg)`, transformOrigin: '50% 100%', opacity: tw(f, stand(i), 8, E.out) * (1 - 0.16 * focus)}}>
+              <div key={ic} style={{...abs, left: PX + i * (PW + PG), top: 224, width: PW, height: 480, transform: `perspective(1500px) rotateX(${(1 - k) * -78}deg)`, transformOrigin: '50% 100%', opacity: tw(f, stand(i), 8, E.out)}}>
                 <div style={{...fill, borderRadius: 28, background: '#fff', boxShadow: '0 40px 70px -34px rgba(4,10,40,0.75)', padding: '26px 28px', boxSizing: 'border-box', color: K.ink, ...T}}>
                   <div style={{fontWeight: 800, fontSize: 60, lineHeight: '72px', color: K.brand, letterSpacing: '-0.03em'}}>{`0${i + 1}`}</div>
                   <div style={{fontWeight: 700, fontSize: 35, lineHeight: '43px', letterSpacing: '-0.02em', marginTop: 12}}>{t1}<br />{t2}</div>
@@ -169,7 +168,7 @@ export const V04: React.FC<SP3> = ({r, r0}) => {
         </div>
         {/* the logo's four icons dock into the pillars */}
         {PIL.map(([ic], i) => {
-          const k = tw(f, stand(i) - 10, 26, E.smooth);
+          const k = tw(f, stand(i) - [10, 20, 20, 30][i], i === 3 ? 34 : 26, E.smooth); // icons lead, so they never cross a standing card's words
           const fx = [330, 700, 1220, 1590][i];
           const fy = [340, 850, 850, 340][i];
           const size = mix(190, 84 * cam.s, k);
