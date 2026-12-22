@@ -166,23 +166,6 @@ export const V04: React.FC<SP3> = ({r, r0}) => {
               </div>
             );
           })}
-          <div style={{...abs, left: PX, top: 790, width: 1640, height: 210, borderRadius: 32, overflow: 'hidden', background: 'rgba(14,16,28,0.78)', opacity: tw(f, v0 + 118, 18, E.out), boxShadow: `inset 0 0 0 2px rgba(159,176,255,${0.35 + 0.5 * lit}), 0 0 ${90 * lit}px rgba(110,139,255,${0.65 * lit})`}}>
-            {/* lights from the point where the lines land */}
-            <div style={{...fill, background: 'linear-gradient(100deg, #3F5CD6 0%, #5674F2 50%, #3F5CD6 100%)', clipPath: `circle(${lit * 860}px at 50% 0%)`}} />
-            <div style={{...abs, left: 44, top: 27}}><Icon3D n="computer" s={156} at={v0 + 132} /></div>
-            <div style={{...abs, left: 236, top: 30, ...T, fontWeight: 700, fontSize: 44, lineHeight: '56px', letterSpacing: '-0.02em', color: '#fff'}}>Nền tảng công nghệ quản trị tài chính</div>
-            <div style={{...abs, left: 236, right: 36, top: 108, display: 'flex', gap: 16}}>
-              {mods.map(([l, g, at], i) => {
-                const on = tw(f, at, 14, E.out);
-                return (
-                  <div key={l} style={{flex: `${i === 2 ? 1 : 0} 0 auto`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, height: 70, padding: '0 24px', borderRadius: 18, ...T, fontWeight: 700, fontSize: 25, letterSpacing: '-0.01em',
-                    background: `rgba(255,255,255,${mix(0.14, 1, on)})`, color: on > 0.5 ? K.brand : '#fff', transform: `translateY(${-5 * Math.sin(Math.PI * on)}px)`, boxShadow: `0 14px 26px -14px rgba(6,14,60,${0.6 * on})`}}>
-                    <Ico n={g} s={30} sw={2.2} />{l}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
         </div>
         {/* the logo's four icons dock into the pillars */}
         {PIL.map(([ic], i) => {
@@ -194,6 +177,31 @@ export const V04: React.FC<SP3> = ({r, r0}) => {
           const y = mix(fy, Y(224 + 64), k) - Math.sin(Math.PI * k) * 60;
           return <div key={ic} style={{...abs, left: x - size / 2, top: y - size / 2}}><Icon3D n={ic} s={size} at={v + 20 + i * 5} float={k < 0.02} /></div>;
         })}
+      </div>
+      {/* own layer: inside the masked one the glass could not see the footage behind it */}
+      <div style={{...abs, left: 0, top: 0, width: 1920, height: 1080, transform: `translate(${X(0)}px, ${Y(0)}px) scale(${cam.s})`, transformOrigin: '0 0'}}>
+          <div style={{...abs, left: PX, top: 790, width: 1640, height: 210, borderRadius: 32, overflow: 'hidden', opacity: tw(f, v0 + 118, 18, E.out), backdropFilter: 'blur(16px) saturate(1.5)', background: `rgba(16,20,40,${mix(0.5, 0.1, lit)})`,
+            boxShadow: `0 0 ${70 * lit}px rgba(110,139,255,${0.45 * lit}), 0 34px 60px -30px rgba(0,0,0,0.6)`}}>
+            {/* lights from the point where the lines land */}
+            <div style={{...fill, background: 'linear-gradient(100deg, rgba(74,108,255,0.7) 0%, rgba(46,82,232,0.5) 45%, rgba(70,104,255,0.66) 100%)', clipPath: `circle(${lit * 860}px at 50% 0%)`}} />
+            {/* glass: light on the top face, a rim that is brightest at two corners, one glint that crosses when it lights */}
+            <div style={{...fill, background: 'linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.03) 38%, rgba(255,255,255,0) 100%)'}} />
+            <div style={{...abs, top: -60, bottom: -60, left: mix(-260, 1720, tw(f, hit + 8, 46, E.smooth)), width: 190, transform: 'skewX(-20deg)', background: 'linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.3), rgba(255,255,255,0))'}} />
+            <div style={{...fill, borderRadius: 32, padding: 2, background: 'linear-gradient(115deg, rgba(255,255,255,0.85) 0%, rgba(159,176,255,0.25) 28%, rgba(159,176,255,0.2) 70%, rgba(255,255,255,0.7) 100%)', opacity: mix(0.45, 1, lit), WebkitMask: 'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)', WebkitMaskComposite: 'xor', maskComposite: 'exclude'}} />
+            <div style={{...abs, left: 44, top: 27}}><Icon3D n="computer" s={156} at={v0 + 132} /></div>
+            <div style={{...abs, left: 236, top: 30, ...T, fontWeight: 700, fontSize: 44, lineHeight: '56px', letterSpacing: '-0.02em', color: '#fff'}}>Nền tảng công nghệ quản trị tài chính</div>
+            <div style={{...abs, left: 236, right: 36, top: 108, display: 'flex', gap: 16}}>
+              {mods.map(([l, g, at], i) => {
+                const on = tw(f, at, 14, E.out);
+                return (
+                  <div key={l} style={{flex: `${i === 2 ? 1 : 0} 0 auto`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, height: 70, padding: '0 24px', borderRadius: 18, ...T, fontWeight: 700, fontSize: 25, letterSpacing: '-0.01em',
+                    background: `rgba(255,255,255,${mix(0.12, 0.94, on)})`, color: on > 0.5 ? K.brand : '#fff', transform: `translateY(${-5 * Math.sin(Math.PI * on)}px)`, boxShadow: `inset 0 0 0 1.5px rgba(255,255,255,${0.3 * (1 - on)}), 0 14px 26px -14px rgba(6,14,60,${0.6 * on})`}}>
+                    <Ico n={g} s={30} sw={2.2} />{l}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
       </div>
       <div style={{...abs, left: 960 - lw / 2, top: mix(468, 40, dock), transform: `translateX(${403 * (1 - form) * mix(1.9, 1, form)}px) scale(${mix(1.9, 1, form)})`, opacity: tw(f, v, 12, E.out)}}><LogoMark w={lw} color="#fff" ring={K.dark} words={words} /></div>
       {dock < 1 && <div style={{...abs, left: 0, right: 0, top: 640, display: 'flex', justifyContent: 'center', opacity: 1 - tw(f, v0 + 48, 12, E.smooth)}}><Track text="Đồng hành cùng doanh nghiệp" at={v0 + 22} size={56} color="#fff" weight={600} /></div>}

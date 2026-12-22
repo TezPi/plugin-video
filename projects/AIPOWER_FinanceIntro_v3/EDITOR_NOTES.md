@@ -4,7 +4,7 @@
 
 - **Row 4 replaced** (marked "Cảnh chỉnh sửa", 0:14–0:19 in the file; `research/script_change_2026-12-22b.json`). The old line ("…dịch vụ kế toán kết hợp AI, công nghệ và chuyên gia tài chính") is gone; the new one does the same job, and replacing problem 1 instead would have broken the numbered problems. The scene runs 0:10.6–0:21.4: the new line alone is 9.7 s of speech, so it cannot fit five seconds.
 - **Picture:** the logo forms over the user's consulting footage; its four icons fly into four pillars that stand up left to right; light runs down the lines into the platform, whose three modules light as the VO names them; the camera pulls out to the whole diagram. Content is the user's diagram, without its English sublines.
-- **Ground:** first built on brand blue; the user asked for their footage instead (`meeting_top`, seen sharp only here).
+- **Ground:** first built on brand blue; the user asked for their footage instead (`meeting_top`, seen sharp only here). The platform card was a flat blue; the user found it basic, so it is now slightly transparent blue glass over the footage.
 - **Fixed on the way:** `Bg` let the footage slide past its own edge in long scenes: a dark strip up to 35 px wide on the right edge of rows 3, 14 and 20, shipped in v3.4. The scale now grows with the slide.
 
 ## Round 7: the client wall (script request 22/12)
