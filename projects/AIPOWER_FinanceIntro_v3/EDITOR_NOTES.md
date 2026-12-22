@@ -1,5 +1,13 @@
 # Editor's notes: AIPOWER Finance v3 (new edit)
 
+## Round 7: the client wall (script request 22/12)
+
+- **New row between rows 14 and 15** (id 27, 0:52–0:58, exactly the slot in the request; `research/script_change_2026-12-22.json`). New VO clip, same voice and speed. The film is now 2:05.
+- **Picture:** a light sweep opens the scene (new transition kind, used once); 14 logos cut from the customer slide (`tools/cut_clients.py`) light up one by one on equal tiles, 5–4–5, while the camera pulls back. Accounting clients fill the left of every row, CFO clients the right, so each group steps forward when the VO names its service.
+- Row 14 now enters on a rack focus instead of the soft wipe, so two wipes do not follow each other.
+- **Beat grid:** section turns are locked to the 120 BPM grid (`LOCK` in `tools/build_timeline.mjs`; pauses moved by at most 0.27 s). Before, three hand-overs in the second half restarted the music 67, 100 and 233 ms off the beat.
+- **Your call:** the slide lists AIPOWER itself as a CFO client; it is shown as given.
+
 ## Round 6: a brighter, faster score (22/12)
 
 You found the score basic. Rewritten (`tools/compose_score.py`), same key family so the SFX still sit in tune:

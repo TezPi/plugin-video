@@ -1,5 +1,5 @@
-// Lays the 28 VO clips on the timeline (gaps chosen per beat, not by rule) and writes remotion/src/timeline.json.
-// Rows = the script's 31 rows (ids 1-26, 33-37); rows 2-3, 7-8, 11-12 share one clip and split on the measured pause.
+// Lays the 29 VO clips on the timeline (gaps chosen per beat, not by rule) and writes remotion/src/timeline.json.
+// Rows = the script's 32 rows (ids 1-14, 27, 15-26, 33-37); rows 2-3, 7-8, 11-12 share one clip and split on the measured pause.
 // Also extracts the logo's vector pieces into remotion/src/logo.json.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,6 +16,7 @@ const PLAN = [
   ['c01', 0.8], ['c02', 0.4], ['c04', 1.05],
   ['c05', 1.25], ['c06', 0.35], ['c07', 0.45], ['c09', 0.35],
   ['c10', 2.0], ['c11', 0.35], ['c13', 0.45], ['c14', 0.35],
+  ['c27', 0.55], // script request 22/12: the client wall, between script rows 14 and 15 (id 27)
   ['c15', 1.25], ['c16', 0.35], ['c17', 0.27], ['c18', 0.4], ['c19', 0.33], ['c20', 0.43],
   ['c21', 1.2], ['c22', 0.35], ['c23', 0.27], ['c24', 0.39], ['c25', 0.33], ['c26', 0.43],
   ['c33', 1.1], ['c34', 0.43], ['c35', 0.47], ['c36', 1.05], ['c37', 0.55],
@@ -24,12 +25,27 @@ const TAIL = 3.0; // end card holds long enough to read
 // Row splits inside merged clips (seconds into the clip, = end of the measured pause).
 const SPLIT = {c02: {row: 3, at: 3.46}, c07: {row: 8, at: 3.31}, c11: {row: 12, at: 2.95}};
 
+// Section turns sit on the score's beat grid (120 BPM = 15 frames), so cuts land on the beat and the music never stumbles
+// where one section hands over to the next. Value = the scene's lead in frames. The gap moves by at most half a beat
+// (never under 0.28 s). The brand card (c04) sets the grid.
+const LOCK = {c04: 8, c05: 0, c06: 0, c10: 0, c11: 0, c27: 0, c15: 0, c16: 0, c21: 0, c22: 0, c33: 0, c34: 0, c36: 0, c37: 0};
+const BEAT_F = 15;
+let grid = null;
+
 let t = 0;
 const clips = [];
 const rows = {};
 for (const [id, gap] of PLAN) {
   t += gap;
   const a = vo[`${id}.wav`];
+  if (id in LOCK) {
+    const spoken = t - gap;
+    let cut = Math.round(t * FPS) - LOCK[id];
+    if (grid === null) grid = cut;
+    cut = grid + Math.round((cut - grid) / BEAT_F) * BEAT_F;
+    while ((cut + LOCK[id]) / FPS - spoken < 0.28) cut += BEAT_F;
+    t = (cut + LOCK[id]) / FPS;
+  }
   const start = t;
   clips.push({id, file: `vo/${id}.wav`, from: Math.round(start * FPS), dur: Math.ceil(a.dur * FPS), pauses: a.pauses});
   const row = Number(id.slice(1));
@@ -43,7 +59,7 @@ for (const [id, gap] of PLAN) {
 }
 const total = t + TAIL;
 // A row's visual window runs until the next row starts (or film end).
-const ids = Object.keys(rows).map(Number).sort((x, y) => x - y);
+const ids = Object.keys(rows).map(Number).sort((x, y) => rows[x].from - rows[y].from); // film order, not id order
 const out = {};
 ids.forEach((r, i) => {
   const next = i + 1 < ids.length ? rows[ids[i + 1]].from : total;

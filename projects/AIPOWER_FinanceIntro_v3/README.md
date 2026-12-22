@@ -1,8 +1,8 @@
-# AIPOWER Finance: giới thiệu hệ thống, v3 (≈ 1:58, script v2)
+# AIPOWER Finance: giới thiệu hệ thống, v3 (≈ 2:05, script v2 + client wall)
 
 A new edit of the same script, VO and source media. v2 (`../AIPOWER_FinanceIntro/`) stays as the backup/demo; v3 shares none of its edit style.
 
-1920×1080, 30 fps, 3560 frames (script v2: 31 rows, problem 5 removed; VO at Vbee speed 1.1). 100 % code (Remotion 4.0.535, React/TS). No After Effects.
+1920×1080, 30 fps, 3755 frames (script v2 plus the client wall: 32 rows; VO at Vbee speed 1.1; section cuts on the 120 BPM grid). 100 % code (Remotion 4.0.535, React/TS). No After Effects.
 
 | Output | File |
 |---|---|
@@ -46,11 +46,11 @@ python3 tools/compose_score.py
 ```
 
 ```bash
-node remotion/render.mjs out/raw.mp4
+bash tools/render_parallel.sh
 ```
 
 ```bash
-bash tools/finish_and_qa.sh out/raw.mp4 out/final.mp4
+bash tools/finish_and_qa.sh out/raw.mov out/final.mp4
 ```
 
 ```bash

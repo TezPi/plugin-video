@@ -36,7 +36,8 @@ v2 is kept as the backup/demo. v3 shares the VO, the script and the source media
 | 10 P2 | paper_charts, split | split screen; profit counts up, the bank balance drains 486 → 12 tr | split |
 | 11–12 | charts_top, dark | nd-03 card, camera dives into its chart, chart goes live; runway card → pill morph (1/2) | cascade → track |
 | 13 | market_screens, dark | one bar of held capital splits into stock and prepayments; nd-04 beside | R3 drop |
-| 14 | man_calc, full | glass panel slides in: 0,6 tỷ can be freed | rise |
+| 14 | man_calc, full (enters on rack) | glass panel slides in: 0,6 tỷ can be freed | rise |
+| 27 (clients, after 14) | meeting_top, frost, blue-white | light sweep in; 14 equal logo tiles light in turn as the camera pulls back; each service group steps forward on its words | wipe |
 | 15 P3 | binders, full | unresolved papers scatter out of the centre | R3 drop |
 | 16 | desk photo, frost | 3D folder inside the sentence; click lifts the sentence; upload panel grows out of the folder; cs-08 beside | R3 drop |
 | 17 | binders, dark | files fly into orbit round the robot, get taken in one by one, stream into ktt-05 | track |

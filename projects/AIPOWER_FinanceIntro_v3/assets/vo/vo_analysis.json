@@ -274,6 +274,17 @@
    ]
   ]
  },
+ "c27.wav": {
+  "dur": 5.617,
+  "speech_start": 0.0,
+  "speech_end": 5.22,
+  "pauses": [
+   [
+    3.05,
+    3.31
+   ]
+  ]
+ },
  "c33.wav": {
   "dur": 3.857,
   "speech_start": 0.0,

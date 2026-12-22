@@ -31,3 +31,9 @@
 - **Caught:** the first score had no melody to remember, half-time kicks and whole-note bass: correct under VO, but it never asked to be noticed. 100 BPM against cuts every ~3 s felt slow.
 - **Fix that generalises:** a beat-synced explainer score needs a hook (a short syncopated figure), movement in the bass and an off-beat element; keep the VO clear by thinning the hook, not by removing rhythm.
 - **Check without ears:** tempo verified by kick-band onset autocorrelation (0.500 s = 120 BPM); spectrum read per section.
+
+## 2026-12-22: same piece, client wall inserted (user: one new script row)
+
+- **Caught:** with sections restarting the groove at scene cuts, the score stumbled wherever two grooves met without a drop between them (up to 233 ms). It had shipped once: the tempo check looked inside sections, not across joins.
+- **Fix that generalises:** lock section cuts to the beat grid when laying out the VO, and assert it in the composer; measure the onset phase across joins.
+- **Client logos:** equal tiles, equal optical area (not equal height); no empty placeholder tiles before a logo arrives.

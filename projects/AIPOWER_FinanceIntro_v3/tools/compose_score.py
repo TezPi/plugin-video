@@ -26,9 +26,13 @@ s = lambda row, lead=0: (R[row]['from'] - lead) / 30  # scene start in seconds
 
 # sections: (start, end, kind)
 # script v2: four problems; the close (rows 33-37) follows row 26 directly
-cuts = [0, s(4, 8), s(5), s(6), s(10), s(11), s(15), s(16), s(21), s(22), s(33), s(34), s(36), TOTAL]
-kinds = ['hook', 'brand', 'problem', 'groove1', 'problem', 'groove2', 'problem', 'groove2', 'problem', 'groove3', 'groove4', 'lift', 'outro']
+# row 27 (the client wall) sits between rows 14 and 15; every cut here is on the 15-frame beat grid (build_timeline LOCK)
+cuts = [0, s(4, 8), s(5), s(6), s(10), s(11), s(27), s(15), s(16), s(21), s(22), s(33), s(34), s(36), TOTAL]
+kinds = ['hook', 'brand', 'problem', 'groove1', 'problem', 'groove2', 'brand', 'problem', 'groove2', 'problem', 'groove3', 'groove4', 'lift', 'outro']
 SECTIONS = list(zip(cuts[:-1], cuts[1:], kinds))
+for a, k in zip(cuts[1:-1], kinds[1:]):
+    beats = (a - cuts[1]) / BEAT
+    assert abs(beats - round(beats)) < 1e-6, f'section {k} at {a:.3f} s is off the beat grid'
 
 mtof = lambda m: 440.0 * 2 ** ((m - 69) / 12)
 # chords: (bass midi, pad voicing)
@@ -315,7 +319,7 @@ def pulse(t0, t1, gain=1.0, ramp=False):
 for (t0, t1, k) in SECTIONS:
     if k == 'hook':
         drone(t0, t1, 0.8)
-        pulse(t0 + 0.6, t1 - 0.2, 0.9, ramp=True)
+        pulse(t0 + 0.4 + (t1 - t0 - 0.4) % BEAT, t1 - 0.2, 0.9, ramp=True)  # counts back from the brand card
         for i in range(int((t1 - t0 - 1.0) / (BEAT / 4))):
             ta = t0 + 1.0 + i * BEAT / 4
             pluck(ta, [66, 69, 73, 76][i % 4], gain=0.25 + 0.35 * i / ((t1 - t0) / (BEAT / 4)), pan=0.4 * np.sin(i), decay=0.5)
@@ -338,10 +342,11 @@ for (t0, t1, k) in SECTIONS:
         # the values ride the full groove; under the CTA it thins to stabs and the hook, then lands on A
         cta = R[37]['from'] / 30
         groove(t0, cta, ['A', 'E', 'F#m9', 'Dmaj9'], 4, hook=1.0)
-        groove(cta, t1 - 2.4, ['Dmaj9', 'E', 'A', 'A'], 2, hook=0.7, sparse=True)
-        pad_chord(t1 - 2.4, 2.2, 'A', gain=1.1, bright=1.3)
-        bass(t1 - 2.4, 2.0, 45, 0.9)
-        kick(t1 - 2.4, 0.9)
+        last = cta + np.floor((t1 - 2.4 - cta) / BEAT) * BEAT  # the closing chord lands on a beat
+        groove(cta, last, ['Dmaj9', 'E', 'A', 'A'], 2, hook=0.7, sparse=True)
+        pad_chord(last, 2.2, 'A', gain=1.1, bright=1.3)
+        bass(last, 2.0, 45, 0.9)
+        kick(last, 0.9)
 
 # ---------------- mix ----------------
 # kick pumps the pad and bass a little (sidechain feel)

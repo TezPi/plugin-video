@@ -1,7 +1,7 @@
 // v3.1 scenes, rows 1-14. One mechanism per row, none used more than twice in the film (research/v3-plan.md).
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {abs, Bg, BracketUp, Card, Caret, Cascade, Chip, clamp01, Dark, E, fill, FONT, Hero, Ico, Icon3D, K, Land, Light, LogoMark, M, mix, pillPose, Player, Pop, RingPill, Rise, Scramble, Screen, Select, sp, SP, Sub, Track, tw, typed, vn} from './k';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {abs, Bg, BracketUp, Card, Caret, Cascade, Chip, clamp01, Dark, E, fill, FONT, Hero, Ico, Icon3D, K, Land, Light, LogoMark, M, mix, pillPose, Player, Pop, RingPill, Rise, Scramble, Screen, Select, sp, SP, Sub, Track, tw, typed, vn, Wipe} from './k';
 
 export type Row = {from: number; to: number; speechEnd: number; pauses: [number, number][]};
 export type SP3 = {r: Record<number, Row>; r0: Record<number, Row>; a0: number; dur: number};
@@ -537,6 +537,70 @@ export const V14: React.FC<SP3> = ({r}) => {
           </div>
         ))}
       </div>
+    </AbsoluteFill>
+  );
+};
+
+// ============ Row 27 (script request 22/12, between rows 14 and 15): the client wall. The camera starts close on the first
+// logos and pulls back while the wall lights up tile by tile; the two service groups step forward on the VO's words ============
+// [file, aspect, group 0 accounting / 1 CFO], from the customer slide; accounting fills the left of every row, CFO the right
+const CLIENTS: [string, number, 0 | 1][][] = [
+  [['luxsmile', 3.511, 0], ['plum', 5.045, 0], ['saigon', 4.489, 0], ['nori', 3.024, 1], ['tcdata', 4.237, 1]],
+  [['orion', 3.359, 0], ['binhan', 0.724, 0], ['nano', 3.679, 1], ['ivy', 1.099, 1]],
+  [['anphuoc', 3.904, 0], ['ducvuong', 0.947, 0], ['elite', 2.408, 0], ['aipower', 2.379, 1], ['linkrad', 1.965, 1]],
+];
+const TW = 324;
+const TH = 196;
+const TG = 22;
+const TILES = CLIENTS.flatMap((row, ri) => {
+  const left = 960 - (row.length * TW + (row.length - 1) * TG) / 2;
+  return row.map(([id, ar, g], ci) => {
+    // equal optical weight: same area for every mark, inside one shared box
+    const h = Math.min(126, 240 / ar, Math.sqrt(19500 / ar));
+    return {id, g, x: left + ci * (TW + TG), y: 226 + ri * (TH + TG), w: h * ar, h};
+  });
+});
+// lighting order follows the light across the wall: left to right, leaning with the beam
+const ORDER = [...TILES].sort((a, b) => a.x + a.y * 0.55 - (b.x + b.y * 0.55)).map((t) => t.id);
+export const V27: React.FC<SP3> = ({r}) => {
+  const f = useCurrentFrame();
+  const v = r[27].from;
+  const cam = tw(f, v, 78, E.smooth);
+  const g0 = v + 101; // "từ kế toán thuế"
+  const g1 = v + 125; // "đến quản trị tài chính chuyên sâu"
+  const all = v + 160;
+  const on = [tw(f, g0, 14, E.smooth) * (1 - tw(f, g1, 14, E.smooth)), tw(f, g1, 14, E.smooth) * (1 - tw(f, all, 16, E.smooth))];
+  return (
+    <AbsoluteFill>
+      <Bg src="footage/meeting_top.mp4" mode="frost" />
+      <div style={{...fill, background: 'radial-gradient(75% 70% at 50% 45%, rgba(255,255,255,0.9) 0%, rgba(228,237,255,0.82) 60%, rgba(186,205,250,0.78) 100%)'}} />
+      <div style={{...fill, transform: `scale(${mix(1.42, 1, cam)})`, transformOrigin: '180px 200px'}}>
+        {TILES.map((t) => {
+          const at = v + 4 + ORDER.indexOf(t.id) * 3.7;
+          const k = sp(f, at, SP.soft);
+          if (f < at) return null;
+          const mine = on[t.g];
+          const other = on[1 - t.g];
+          const glint = tw(f, at + 2, 26, E.smooth);
+          return (
+            <div key={t.id} style={{...abs, left: t.x, top: t.y, width: TW, height: TH, borderRadius: 26, background: '#fff', overflow: 'hidden', display: 'grid', placeItems: 'center',
+              boxShadow: `0 ${22 + 14 * mine}px ${44 + 20 * mine}px -26px rgba(37,63,158,${0.38 + 0.25 * mine}), 0 0 0 ${3 * mine}px ${K.brand}`,
+              opacity: tw(f, at, 10, E.out) * mix(1, 0.42, other), transform: `translateY(${(1 - k) * 46 - 6 * mine}px) scale(${mix(0.88, 1, k) * (1 + 0.025 * mine)})`, filter: k < 0.9 ? `blur(${(0.9 - k) * 10}px)` : undefined}}>
+              <Img src={staticFile(`clients/${t.id}.png`)} style={{width: t.w, height: t.h, display: 'block'}} />
+              {/* the light that brought the tile in runs over its face once */}
+              {glint < 1 && <div style={{...abs, top: -40, bottom: -40, left: mix(-160, TW + 60, glint), width: 90, transform: 'skewX(-20deg)', background: 'linear-gradient(90deg, rgba(200,218,255,0), rgba(214,227,255,0.85), rgba(200,218,255,0))'}} />}
+            </div>
+          );
+        })}
+      </div>
+      <div style={{...abs, left: 0, right: 0, top: 74, display: 'flex', justifyContent: 'center'}}><Wipe text="Được tin tưởng bởi các doanh nghiệp" at={v + 6} size={76} accent={{'tin': K.brand, 'tưởng': K.brand}} /></div>
+      {([['Kế toán thuế', 'book', 614, g0], ['Quản trị tài chính chuyên sâu', 'pie', 1462, g1]] as const).map(([l, ic, x, at], i) => (
+        <div key={l} style={{...abs, left: x - 400, width: 800, top: 918, display: 'flex', justifyContent: 'center'}}>
+          <Pop at={at}>
+            <div style={{display: 'flex', alignItems: 'center', gap: 14, padding: '14px 30px 14px 22px', borderRadius: 999, background: K.brand, color: '#fff', boxShadow: `0 20px 40px -20px rgba(37,63,158,${0.5 + 0.3 * on[i]})`, ...T, fontWeight: 700, fontSize: 32}}><Ico n={ic} s={34} sw={2.2} />{l}</div>
+          </Pop>
+        </div>
+      ))}
     </AbsoluteFill>
   );
 };

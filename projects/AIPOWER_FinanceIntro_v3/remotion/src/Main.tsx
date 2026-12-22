@@ -5,18 +5,19 @@ import React from 'react';
 import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import timeline from './timeline.json';
 import {clamp01, E, K, mix, SparkleWipe} from './k';
-import {P1, P2, Row, SP3, V01, V02, V04, V06, V08, V09, V11, V13, V14} from './s1';
+import {P1, P2, Row, SP3, V01, V02, V04, V06, V08, V09, V11, V13, V14, V27} from './s1';
 import {P3, P4, V16, V17, V18, V19, V20, V22, V23, V24, V25, V26} from './s2';
 import {V33, V34, V35, V36} from './s3';
 
 // DS-3 camera Z drift: a slow push across every scene (0.4 %/s), so a settled widget never sits frozen while the VO finishes.
 const Drift: React.FC<{children: React.ReactNode}> = ({children}) => <AbsoluteFill style={{transform: `scale(${1 + useCurrentFrame() * 0.004 / 30})`}}>{children}</AbsoluteFill>;
 
-type TK = 'cut' | 'zoom' | 'pull' | 'whipL' | 'whipR' | 'whipU' | 'iris' | 'wipe' | 'rack' | 'rise' | 'spark';
-const TD: Record<TK, number> = {cut: 0, zoom: 16, pull: 16, whipL: 14, whipR: 14, whipU: 14, iris: 20, wipe: 18, rack: 16, rise: 16, spark: 16};
+type TK = 'cut' | 'zoom' | 'pull' | 'whipL' | 'whipR' | 'whipU' | 'iris' | 'wipe' | 'rack' | 'rise' | 'spark' | 'sweep';
+const TD: Record<TK, number> = {cut: 0, zoom: 16, pull: 16, whipL: 14, whipR: 14, whipU: 14, iris: 20, wipe: 18, rack: 16, rise: 16, spark: 16, sweep: 24};
 type FX = {style: React.CSSProperties; blur?: [number, number]};
 const pan = (p: number) => E.whip(p);
 const vel = (p: number) => Math.sin(Math.PI * clamp01(p)) ** 2; // shape of the whip's speed, for the blur
+const beamX = (p: number) => mix(-14, 118, E.smooth(p)); // light sweep, % across the 105deg gradient line
 const inFx = (k: TK, p: number, at: [number, number]): FX => {
   if (p >= 1 || k === 'cut') return {style: {}};
   const e = E.out(p);
@@ -35,6 +36,11 @@ const inFx = (k: TK, p: number, at: [number, number]): FX => {
       const m = `linear-gradient(100deg, #000 ${x - 20}%, transparent ${x}%)`;
       return {style: {WebkitMaskImage: m, maskImage: m, transform: `translateX(${(1 - e) * 90}px)`}};
     }
+    case 'sweep': {
+      // a beam of light crosses the frame and leaves the new scene behind it (the beam itself is drawn in Trans)
+      const m = `linear-gradient(105deg, #000 ${beamX(p) - 7}%, transparent ${beamX(p) + 1}%)`;
+      return {style: {WebkitMaskImage: m, maskImage: m}};
+    }
     case 'rack': return {style: {opacity: clamp01(p * 1.8), filter: `blur(${(1 - e) * 24}px)`, transform: `scale(${mix(1.05, 1, e)})`}};
     case 'rise': return {style: {transform: `translateY(${(1 - e) * 280}px)`, opacity: clamp01(p * 2.4), filter: `blur(${(1 - e) * 10}px)`}};
     case 'spark': return {style: {opacity: E.smooth(p)}};
@@ -52,6 +58,7 @@ const outFx = (k: TK | null, p: number): FX => {
     case 'whipU': return {style: {transform: `translateY(${-pan(p) * 1080}px)`}, blur: [0, 70 * vel(p)]};
     case 'iris': return {style: {transform: `scale(${mix(1, 0.92, e)})`, filter: `brightness(${1 - 0.45 * e})`}};
     case 'wipe': return {style: {transform: `translateX(${-e * 90}px)`, filter: `brightness(${1 - 0.3 * e})`}};
+    case 'sweep': return {style: {transform: `scale(${mix(1, 1.05, e)})`, filter: `brightness(${1 + 0.35 * e})`}};
     case 'rack': return {style: {filter: `blur(${e * 24}px)`, opacity: 1 - clamp01((p - 0.5) / 0.5)}};
     case 'rise': return {style: {transform: `translateY(${-e * 200}px)`, filter: `blur(${e * 8}px)`, opacity: 1 - clamp01((p - 0.3) / 0.7)}};
     case 'spark': return {style: {}};
@@ -78,6 +85,9 @@ const Trans: React.FC<{i: number; kin: TK; kout: TK | null; len: number; at: [nu
   return (
     <Layer id={`to${i}`} fx={outFx(kout, pout)}>
       <Layer id={`ti${i}`} fx={inFx(kin, pin, at)}>{children}</Layer>
+      {kin === 'sweep' && pin < 1 && (
+        <AbsoluteFill style={{background: `linear-gradient(105deg, rgba(150,180,255,0) ${beamX(pin) - 20}%, rgba(190,210,255,0.55) ${beamX(pin) - 6}%, #fff ${beamX(pin) - 1.5}%, #fff ${beamX(pin) + 0.5}%, rgba(160,190,255,0.6) ${beamX(pin) + 4}%, rgba(120,160,255,0) ${beamX(pin) + 15}%)`}} />
+      )}
     </Layer>
   );
 };
@@ -88,7 +98,7 @@ const R = timeline.rows as unknown as Record<number, Row>;
 const SCENES: [number[], React.FC<SP3>, number, TK, [number, number]?][] = [
   [[1], V01, 0, 'cut'], [[2, 3], V02, 0, 'rack'], [[4], V04, 8, 'spark'],
   [[5], P1, 0, 'cut'], [[6, 7], V06, 0, 'iris', [960, 600]], [[8], V08, 0, 'rise'], [[9], V09, 6, 'whipL'],
-  [[10], P2, 0, 'cut'], [[11, 12], V11, 0, 'zoom'], [[13], V13, 0, 'whipU'], [[14], V14, 0, 'wipe'],
+  [[10], P2, 0, 'cut'], [[11, 12], V11, 0, 'zoom'], [[13], V13, 0, 'whipU'], [[14], V14, 0, 'rack'], [[27], V27, 0, 'sweep'],
   [[15], P3, 0, 'whipR'], [[16], V16, 0, 'pull'], [[17], V17, 0, 'whipL'], [[18], V18, 6, 'spark'], [[19], V19, 0, 'rise'], [[20], V20, 0, 'iris', [560, 560]],
   [[21], P4, 0, 'rack'], [[22], V22, 0, 'wipe'], [[23], V23, 0, 'whipU'], [[24], V24, 0, 'zoom'], [[25], V25, 0, 'whipR'], [[26], V26, 0, 'pull'],
   [[33], V33, 0, 'zoom'], [[34], V34, 0, 'rack'], [[35], V35, 0, 'whipU'], [[36, 37], V36, 0, 'pull'],
@@ -97,7 +107,7 @@ const SCENES: [number[], React.FC<SP3>, number, TK, [number, number]?][] = [
 // sound: weight only where something lands; whips and zooms get air, the sparkle gets its swoosh (SFX kept as they were)
 type Cue = [number, string, number];
 const r = (n: number) => R[n].from;
-const TCUE: Partial<Record<TK, [string, number]>> = {whipL: ['sfx_swoosh_sharp', 0.35], whipR: ['sfx_swoosh_sharp', 0.35], whipU: ['sfx_swish_fast', 0.35], zoom: ['sfx_whoosh_a', 0.3], pull: ['sfx_whoosh_b', 0.3], iris: ['sfx_sweep', 0.25], spark: ['sfx_swoosh', 0.4], rise: ['sfx_whoosh_a', 0.22], wipe: ['sfx_sweep', 0.2], rack: ['sfx_whoosh_b', 0.2]};
+const TCUE: Partial<Record<TK, [string, number]>> = {whipL: ['sfx_swoosh_sharp', 0.35], whipR: ['sfx_swoosh_sharp', 0.35], whipU: ['sfx_swish_fast', 0.35], zoom: ['sfx_whoosh_a', 0.3], pull: ['sfx_whoosh_b', 0.3], iris: ['sfx_sweep', 0.25], spark: ['sfx_swoosh', 0.4], rise: ['sfx_whoosh_a', 0.22], wipe: ['sfx_sweep', 0.2], rack: ['sfx_whoosh_b', 0.2], sweep: ['sfx_sweep', 0.4]};
 const CUES: Cue[] = [
   [r(1) + 50, 'sfx_hit_low', 0.45],
   [r(2) + 1, 'sfx_pop_a', 0.4], [r(2) + 29, 'sfx_pop_b', 0.4], [r(2) + 76, 'sfx_pop_c', 0.4], [r(3) + 2, 'sfx_digital_impact', 0.4], [r(3) + 8, 'sfx_data', 0.25],
@@ -108,6 +118,7 @@ const CUES: Cue[] = [
   [r(10), 'sfx_impact_soft', 0.45], [r(10) + 58, 'sfx_alert', 0.2],
   [r(11) + 30, 'sfx_data', 0.25], [r(11) + 56, 'sfx_flash', 0.25], [r(12) + 50, 'sfx_select', 0.35], [r(12) + 64, 'sfx_confirm', 0.3],
   [r(13) + 52, 'sfx_pop_a', 0.3], [r(13) + 72, 'sfx_pop_b', 0.3], [r(13) + 84, 'sfx_data', 0.25], [r(14) + 18, 'sfx_whoosh_b', 0.25],
+  [r(27) + 6, 'sfx_flash', 0.22], ...[4, 15, 26, 37, 48].map((o): Cue => [r(27) + o, 'sfx_tick', 0.22]), [r(27) + 101, 'sfx_pop_a', 0.3], [r(27) + 125, 'sfx_pop_b', 0.3], [r(27) + 160, 'sfx_chime', 0.2],
   [r(15) + 10, 'sfx_swish_fast', 0.3],
   [r(16) + 26, 'sfx_click_a', 0.5], [r(16) + 36, 'sfx_swish_fast', 0.3], [r(16) + 48, 'sfx_data', 0.25],
   [r(17) + 2, 'sfx_sweep', 0.25], [r(17) + 44, 'sfx_pop_a', 0.25], [r(17) + 50, 'sfx_pop_b', 0.25], [r(17) + 56, 'sfx_pop_c', 0.25], [r(17) + 60, 'sfx_data', 0.25],
