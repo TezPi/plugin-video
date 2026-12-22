@@ -25,3 +25,9 @@
 - **Caught:** I started applying the new script's "Gợi ý dựng" column (brand-blue logo card, spider chart, masked figures, cycle diagram); the user stopped it: a new script means new content, not a new style. Reverted to the v3.1 scenes and changed only VO, structure, timing and on-screen wording.
 - **Fix that generalises:** when a script is revised, diff it against the old one column by column first (VO, media, on-screen text, suggestions) and confirm which columns are binding before touching the design.
 - **Mechanics that held up:** keeping the old row ids for kept rows meant only the scene table, cue sheet and score sections changed; timing anchors were re-derived from the measured pauses of the new clips.
+
+## 2026-12-22: score round 2 (user: "basic", wants it happier and faster)
+
+- **Caught:** the first score had no melody to remember, half-time kicks and whole-note bass: correct under VO, but it never asked to be noticed. 100 BPM against cuts every ~3 s felt slow.
+- **Fix that generalises:** a beat-synced explainer score needs a hook (a short syncopated figure), movement in the bass and an off-beat element; keep the VO clear by thinning the hook, not by removing rhythm.
+- **Check without ears:** tempo verified by kick-band onset autocorrelation (0.500 s = 120 BPM); spectrum read per section.

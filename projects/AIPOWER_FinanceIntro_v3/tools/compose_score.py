@@ -1,7 +1,7 @@
 """Original music bed for the v3 film, synthesised from scratch (no samples) and scored to the cut.
 
-Key: A major for the answers, F# minor for the hook and the five problem beats (the tonal SFX sit in A major:
-chime E/G#, confirm D/A, select A, pops C#/D). 100 BPM, every section starts on its scene's first frame.
+Key: A major (major-first loops), F# minor colour for the hook and the problem beats (the tonal SFX sit in A major:
+chime E/G#, confirm D/A, select A, pops C#/D). 120 BPM, a syncopated hook with a dotted-8th echo, every section starts on its scene's first frame.
 Ducked under the VO (look-ahead 120 ms, -7 dB) and levelled 13 dB under the speech.
 
 Usage (from the project folder): python3 tools/compose_score.py  ->  assets/music/score.wav
@@ -13,7 +13,7 @@ import numpy as np
 from scipy.signal import butter, oaconvolve, resample_poly, sosfilt
 
 SR = 48000
-BPM = 100
+BPM = 120  # round 6: brighter and faster (was 100)
 BEAT = 60 / BPM
 BAR = 4 * BEAT
 rng = np.random.default_rng(7)
@@ -41,8 +41,10 @@ CH = {
     'Bm7': (35, [57, 62, 66, 69]),
     'C#m7': (37, [56, 61, 64, 68]),
 }
-GROOVE = ['F#m9', 'Dmaj9', 'Aadd9', 'Esus']
-GROOVE_B = ['Dmaj9', 'Aadd9', 'Bm7', 'E']
+CH['A'] = (45, [57, 61, 64, 69])
+# major-first loops (I-V-vi-IV and vi-IV-I-V) instead of starting on the minor
+GROOVE = ['A', 'E', 'F#m9', 'Dmaj9']
+GROOVE_B = ['F#m9', 'Dmaj9', 'A', 'E']
 
 # ---------------- buses ----------------
 L = lambda: np.zeros((N, 2))
@@ -197,9 +199,70 @@ def heartbeat(t0, t1, gain=1.0):
         t += 2 * BEAT
 
 
+# ---------------- extra voices for the upbeat arrangement ----------------
+lead_bus = L()
+
+
+def lead(t0, m, gain=1.0, pan=0.0):
+    """bright pluck with a dotted-8th echo: the hook voice"""
+    f = mtof(m)
+    n = int(0.55 * SR)
+    t = np.arange(n) / SR
+    sig = sum((1 / h ** 1.1) * np.exp(-t * (6 + 3 * h)) * np.sin(2 * np.pi * f * h * t) for h in range(1, 7) if f * h < 9000)
+    sig = sig * np.minimum(1, t / 0.002) * 0.09 * gain
+    put(lead_bus, t0, sig, pan)
+    put(lead_bus, t0 + 0.75 * BEAT, sig * 0.32, -pan - 0.3)
+    put(lead_bus, t0 + 1.5 * BEAT, sig * 0.12, pan + 0.3)
+
+
+def stab(t0, name, gain=1.0):
+    """short off-beat chord hit (house-piano bounce)"""
+    _, notes = CH[name]
+    n = int(0.22 * SR)
+    t = np.arange(n) / SR
+    env = np.minimum(1, t / 0.003) * np.exp(-t / 0.07)
+    sig = sum(osc(mtof(m + 12), n, cut=3200, roll=3) for m in notes[1:]) * env * 0.022 * gain
+    put(arp_bus, t0, sig, 0.15)
+
+
+def bass8(t0, dur, m, gain=1.0):
+    """8th-note bass, root and octave alternating"""
+    k = 0
+    t = t0
+    while t < t0 + dur - 0.05:
+        bass(t, BEAT / 2 * 0.62, m + (12 if k % 2 else 0), gain * (0.8 if k % 2 else 1.0))
+        t += BEAT / 2
+        k += 1
+
+
+def clap(t0, gain=1.0):
+    n = int(0.25 * SR)
+    t = np.arange(n) / SR
+    noise = sosfilt(_bp, rng.standard_normal(n))
+    env = sum(np.exp(-np.maximum(0, t - d) / 0.012) * (t >= d) for d in (0, 0.011, 0.022)) * 0.5 + 0.6 * np.exp(-np.maximum(0, t - 0.03) / 0.08) * (t >= 0.03)
+    put(drum_bus, t0, noise * env * np.minimum(1, t / 0.001) * 0.11 * gain, -0.1)
+
+
+def ohat(t0, gain=1.0):
+    n = int(0.3 * SR)
+    t = np.arange(n) / SR
+    sig = sosfilt(_hp, rng.standard_normal(n)) * np.exp(-t / 0.11) * np.minimum(1, t / 0.0012)
+    put(drum_bus, t0, sig * 0.05 * gain, 0.3)
+
+
+# the hook: one syncopated figure per chord (16th grid), all chord tones
+HOOK = {
+    'A': [(0, 76), (3, 78), (6, 76), (8, 73), (10, 76), (12, 81)],
+    'E': [(0, 80), (3, 76), (6, 71), (8, 76), (10, 80), (12, 83)],
+    'F#m9': [(0, 81), (3, 78), (6, 73), (8, 78), (10, 81), (12, 85)],
+    'Dmaj9': [(0, 78), (3, 81), (6, 76), (8, 74), (10, 73), (12, 76)],
+    'C#m7': [(0, 76), (3, 80), (6, 73), (8, 76), (10, 80), (12, 83)],
+}
+
+
 # ---------------- arrangement ----------------
-def groove(t0, t1, prog, lvl):
-    """lvl 1..4: 1 pad+arp+bass, 2 +kick, 3 +hats, 4 +snaps/shaker"""
+def groove(t0, t1, prog, lvl, hook=1.0, sparse=False):
+    """lvl 2: kick 1+3 & the and-of-2, clap 2/4, off-beat hats; 3: four-on-the-floor + shaker; 4: + open hats and stabs everywhere"""
     nb = int(np.ceil((t1 - t0) / BAR))
     for b in range(nb):
         tb = t0 + b * BAR
@@ -207,79 +270,78 @@ def groove(t0, t1, prog, lvl):
             break
         name = prog[b % len(prog)]
         bdur = min(BAR, t1 - tb + 0.05)
-        pad_chord(tb, bdur, name, gain=0.9)
+        pad_chord(tb, bdur, name, gain=0.7)
         bm, notes = CH[name]
-        bass(tb, min(BAR * 0.5, bdur) - 0.05, bm, 0.9)
-        if bdur > BAR * 0.5:
-            bass(tb + BAR * 0.5, BAR * 0.5 - 0.05, bm, 0.75)
-        arp = [notes[0] + 12, notes[1] + 12, notes[2] + 12, notes[3] + 12, notes[2] + 12, notes[1] + 12, notes[0] + 24, notes[2] + 12]
-        for i in range(8):
-            ta = tb + i * BEAT / 2
-            if ta < t1 - 0.1:
-                pluck(ta, arp[i], gain=0.85 if i % 2 else 1.0, pan=-0.35 if i % 2 else 0.35)
-        if lvl >= 2 and (b > 0 or lvl >= 3):
-            for k in (0, 2):
-                if tb + k * BEAT < t1 - 0.1:
-                    kick(tb + k * BEAT, 0.9)
+        bass8(tb, bdur, bm, 0.85)
+        for i in range(4):
+            ts = tb + i * BEAT + BEAT / 2
+            if ts < t1 - 0.1:
+                stab(ts, name, 1.0 if lvl >= 3 else 0.7)
+        if hook > 0:
+            for pos, m in HOOK.get(name, HOOK['A']):
+                if sparse and pos not in (0, 6, 12):
+                    continue
+                tl = tb + pos * BEAT / 4
+                if tl < t1 - 0.15:
+                    lead(tl, m, hook, pan=0.25 if pos % 2 else -0.25)
+        kicks = [0, 1, 2, 3] if lvl >= 3 else [0, 1.5, 2]
+        for kb in kicks:
+            if tb + kb * BEAT < t1 - 0.1:
+                kick(tb + kb * BEAT, 0.95)
+        for kb in (1, 3):
+            if tb + kb * BEAT < t1 - 0.1:
+                clap(tb + kb * BEAT, 0.9)
+        for i in range(4):
+            th = tb + i * BEAT + BEAT / 2
+            if th < t1 - 0.05:
+                (ohat if lvl >= 4 and i == 3 else hat)(th, 0.9)
         if lvl >= 3:
-            for i in range(4):
-                th = tb + i * BEAT + BEAT / 2
-                if th < t1 - 0.05:
-                    hat(th, 1.0 if lvl >= 4 else 0.8)
-        if lvl >= 4:
-            for k in (1, 3):
-                if tb + k * BEAT < t1 - 0.1:
-                    snap(tb + k * BEAT, 0.8)
             for i in range(16):
                 th = tb + i * BEAT / 4
                 if i % 2 and th < t1 - 0.05:
-                    hat(th, 0.35, -0.3)
+                    hat(th, 0.32, -0.3)
+
+
+def pulse(t0, t1, gain=1.0, ramp=False):
+    """problem / hook bed: the beat keeps going, low and filtered (no melody)"""
+    t = t0
+    while t < t1 - 0.1:
+        g = gain * (0.45 + 0.55 * (t - t0) / max(0.1, t1 - t0) if ramp else 1.0)
+        kick(t, 0.55 * g)
+        bass(t + BEAT / 2, BEAT / 2 * 0.6, 42, 0.5 * g)
+        t += BEAT
 
 
 for (t0, t1, k) in SECTIONS:
     if k == 'hook':
-        drone(t0, t1, 1.0)
-        heartbeat(t0 + 1.2, t1 - 0.6, 0.8)
-        riser(t1, 2.4, 1.0)
-        swell(t1, 'Dmaj9', 1.6, 1.2)
+        drone(t0, t1, 0.8)
+        pulse(t0 + 0.6, t1 - 0.2, 0.9, ramp=True)
+        for i in range(int((t1 - t0 - 1.0) / (BEAT / 4))):
+            ta = t0 + 1.0 + i * BEAT / 4
+            pluck(ta, [66, 69, 73, 76][i % 4], gain=0.25 + 0.35 * i / ((t1 - t0) / (BEAT / 4)), pan=0.4 * np.sin(i), decay=0.5)
+        riser(t1, 2.0, 1.1)
+        swell(t1, 'A', 1.2, 1.2)
     elif k == 'brand':
-        prog = ['Dmaj9', 'E', 'F#m9', 'Aadd9']
-        nb = int(np.ceil((t1 - t0) / BAR))
-        for b in range(nb):
-            tb = t0 + b * BAR
-            name = prog[b % 4]
-            pad_chord(tb, min(BAR, t1 - tb + 0.05), name, gain=1.1, bright=1.4)
-            bass(tb, min(BAR, t1 - tb) - 0.05, CH[name][0], 0.9)
-            _, notes = CH[name]
-            seq = [notes[0] + 24, notes[2] + 12, notes[3] + 12, notes[1] + 24]
-            for i in range(16):
-                ta = tb + i * BEAT / 4
-                if ta < t1 - 0.1:
-                    pluck(ta, seq[i % 4], gain=0.55, pan=0.5 * np.sin(i), decay=0.7)
+        groove(t0, t1, ['A', 'E', 'F#m9', 'Dmaj9'], 3, hook=1.1)
     elif k == 'problem':
-        drone(t0, t1, 0.9)  # the cut's own impact SFX carries the hit; no music kick on top
-        swell(t1, GROOVE[0], 1.0, 0.9)
+        drone(t0, t1, 0.8)
+        pulse(t0, t1, 0.7)
+        swell(t1, GROOVE[0], 0.9, 0.8)
     elif k.startswith('groove'):
-        lvl = int(k[-1])
-        groove(t0, t1, GROOVE if lvl % 2 else GROOVE_B, lvl)
+        lvl = {1: 2, 2: 3, 3: 3, 4: 4}[int(k[-1])]
+        groove(t0, t1, GROOVE if int(k[-1]) % 2 else GROOVE_B, lvl, hook=0.8, sparse=int(k[-1]) < 3)
     elif k == 'lift':
-        groove(t0, t1, ['Dmaj9', 'E', 'C#m7', 'F#m9'], 4)
-        riser(t1, 2.6, 1.2)
-        swell(t1, 'Dmaj9', 1.8, 1.3)
+        groove(t0, t1, ['Dmaj9', 'E', 'C#m7', 'F#m9'], 4, hook=1.0)
+        riser(t1, 2.0, 1.2)
+        swell(t1, 'A', 1.4, 1.3)
     elif k == 'outro':
-        plan = [('Dmaj9', 0), ('E', BAR), ('Aadd9', 2 * BAR)]
-        for name, off in plan:
-            dur = BAR if name != 'Aadd9' else (t1 - t0 - 2 * BAR)
-            pad_chord(t0 + off, dur, name, gain=1.15, bright=1.3)
-            bass(t0 + off, dur - 0.05, CH[name][0], 0.9)
-        # the arp keeps going softly under the CTA, thinning out
-        for i in range(int((t1 - t0 - 2.0) / (BEAT / 2))):
-            ta = t0 + i * BEAT / 2
-            name = 'Dmaj9' if ta < t0 + BAR else 'E' if ta < t0 + 2 * BAR else 'Aadd9'
-            _, notes = CH[name]
-            seq = [notes[0] + 12, notes[2] + 12, notes[3] + 12, notes[1] + 24]
-            pluck(ta, seq[i % 4], gain=0.8 * max(0.25, 1 - i / 60), pan=-0.35 if i % 2 else 0.35)
-        kick(t0 + 0.02, 0.8)
+        # the values ride the full groove; under the CTA it thins to stabs and the hook, then lands on A
+        cta = R[37]['from'] / 30
+        groove(t0, cta, ['A', 'E', 'F#m9', 'Dmaj9'], 4, hook=1.0)
+        groove(cta, t1 - 2.4, ['Dmaj9', 'E', 'A', 'A'], 2, hook=0.7, sparse=True)
+        pad_chord(t1 - 2.4, 2.2, 'A', gain=1.1, bright=1.3)
+        bass(t1 - 2.4, 2.0, 45, 0.9)
+        kick(t1 - 2.4, 0.9)
 
 # ---------------- mix ----------------
 # kick pumps the pad and bass a little (sidechain feel)
@@ -288,7 +350,7 @@ for tk in KICKS:
     i0 = int(tk * SR)
     n = min(int(0.3 * SR), N - i0)
     if n > 0:
-        pump[i0:i0 + n] *= 1 - 0.22 * np.exp(-np.arange(n) / (0.09 * SR))
+        pump[i0:i0 + n] *= 1 - 0.32 * np.exp(-np.arange(n) / (0.08 * SR))
 pad_bus *= pump[:, None]
 bass_bus *= pump[:, None]
 
@@ -301,10 +363,10 @@ irL[:int(0.012 * SR)] = 0
 irR[:int(0.017 * SR)] = 0
 irL /= np.sqrt((irL ** 2).sum())
 irR /= np.sqrt((irR ** 2).sum())
-send = pad_bus * 0.5 + arp_bus * 0.6 + fx_bus * 0.4
+send = pad_bus * 0.5 + arp_bus * 0.5 + fx_bus * 0.4 + lead_bus * 0.35
 lp = butter(2, 6000, 'lp', fs=SR, output='sos')
 wet = np.stack([oaconvolve(sosfilt(lp, send[:, 0]), irL)[:N], oaconvolve(sosfilt(lp, send[:, 1]), irR)[:N]], 1)
-mix = pad_bus + arp_bus + bass_bus + drum_bus + fx_bus + wet * 0.55
+mix = pad_bus + arp_bus + bass_bus + drum_bus + fx_bus + lead_bus + wet * 0.5
 
 # gentle tilt: keep the top end out of the SFX's way
 mix = np.stack([sosfilt(butter(1, 9000, 'lp', fs=SR, output='sos'), mix[:, c]) for c in range(2)], 1)

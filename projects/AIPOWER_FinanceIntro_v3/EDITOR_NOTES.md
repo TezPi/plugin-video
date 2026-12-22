@@ -1,5 +1,14 @@
 # Editor's notes: AIPOWER Finance v3 (new edit)
 
+## Round 6: a brighter, faster score (22/12)
+
+You found the score basic. Rewritten (`tools/compose_score.py`), same key family so the SFX still sit in tune:
+- **120 BPM** (was 100); loops start on the major (A – E – F#m – D, F#m – D – A – E) instead of the minor.
+- **A hook:** one syncopated figure per chord on the 16th grid, bright pluck with a dotted-8th echo; full in the logo, lift and close, sparser under the early answers so the VO stays clear.
+- **Bounce:** 8th-note octave bass, off-beat chord stabs, claps on 2 and 4, off-beat hats; four-on-the-floor and a 16th shaker from the middle on, open hats in the lift and close; stronger sidechain pump.
+- **No dead air:** the hook and the four problems keep a low, filtered pulse instead of dropping to a drone.
+- Still ducked under the VO, 13 dB under the speech; length unchanged (1:58), only the music's tempo is faster.
+
 ## Round 5: script change request (21/12)
 
 The request covers two rows; everything else stands (`research/script_change_2026-12-21.json`).
