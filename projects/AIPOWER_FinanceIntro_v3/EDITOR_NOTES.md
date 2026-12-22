@@ -1,5 +1,11 @@
 # Editor's notes: AIPOWER Finance v3 (new edit)
 
+## Round 9: the client logos close the film (22/12)
+
+- **Moved by the user** from 0:57 to the closing segment. Order now: logo and three values (1:52) → client wall with its line (1:57) → CTA (2:03). The film length is unchanged, 2:10.
+- **The logos stay to the last frame:** when the CTA starts, the whole wall sinks to the lower half, the light drains out from the top, and the brand logo and button land above it.
+- Row 14 has its soft wipe back, since the wall no longer follows it. The cursor no longer covers the button label.
+
 ## Round 8: four pillars, one platform (script request 22/12, second file)
 
 - **Row 4 replaced** (marked "Cảnh chỉnh sửa", 0:14–0:19 in the file; `research/script_change_2026-12-22b.json`). The old line ("…dịch vụ kế toán kết hợp AI, công nghệ và chuyên gia tài chính") is gone; the new one does the same job, and replacing problem 1 instead would have broken the numbered problems. The scene runs 0:10.6–0:21.4: the new line alone is 9.7 s of speech, so it cannot fit five seconds.
@@ -9,7 +15,7 @@
 
 ## Round 7: the client wall (script request 22/12)
 
-- **New row between rows 14 and 15** (id 27, asked for at 0:52–0:58, now 0:57–1:03 because row 4 grew; `research/script_change_2026-12-22.json`). New VO clip, same voice and speed. The film was 2:05 with it; round 8 makes it 2:10.
+- **New row between rows 14 and 15** (id 27, asked for at 0:52–0:58, moved to the end in round 9; `research/script_change_2026-12-22.json`). New VO clip, same voice and speed. The film was 2:05 with it; round 8 makes it 2:10.
 - **Picture:** a light sweep opens the scene (new transition kind, used once); 14 logos cut from the customer slide (`tools/cut_clients.py`) light up one by one on equal tiles, 5–4–5, while the camera pulls back. Accounting clients fill the left of every row, CFO clients the right, so each group steps forward when the VO names its service.
 - Row 14 now enters on a rack focus instead of the soft wipe, so two wipes do not follow each other.
 - **Beat grid:** section turns are locked to the 120 BPM grid (`LOCK` in `tools/build_timeline.mjs`; pauses moved by at most 0.27 s). Before, three hand-overs in the second half restarted the music 67, 100 and 233 ms off the beat.

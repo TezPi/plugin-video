@@ -5,9 +5,9 @@ import React from 'react';
 import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import timeline from './timeline.json';
 import {clamp01, E, K, mix, SparkleWipe} from './k';
-import {P1, P2, Row, SP3, V01, V02, V04, V06, V08, V09, V11, V13, V14, V27} from './s1';
+import {P1, P2, Row, SP3, V01, V02, V04, V06, V08, V09, V11, V13, V14} from './s1';
 import {P3, P4, V16, V17, V18, V19, V20, V22, V23, V24, V25, V26} from './s2';
-import {V33, V34, V35, V36} from './s3';
+import {V27, V33, V34, V35, V36} from './s3';
 
 // DS-3 camera Z drift: a slow push across every scene (0.4 %/s), so a settled widget never sits frozen while the VO finishes.
 const Drift: React.FC<{children: React.ReactNode}> = ({children}) => <AbsoluteFill style={{transform: `scale(${1 + useCurrentFrame() * 0.004 / 30})`}}>{children}</AbsoluteFill>;
@@ -98,10 +98,10 @@ const R = timeline.rows as unknown as Record<number, Row>;
 const SCENES: [number[], React.FC<SP3>, number, TK, [number, number]?][] = [
   [[1], V01, 0, 'cut'], [[2, 3], V02, 0, 'rack'], [[4], V04, 8, 'spark'],
   [[5], P1, 0, 'cut'], [[6, 7], V06, 0, 'iris', [960, 600]], [[8], V08, 0, 'rise'], [[9], V09, 6, 'whipL'],
-  [[10], P2, 0, 'cut'], [[11, 12], V11, 0, 'zoom'], [[13], V13, 0, 'whipU'], [[14], V14, 0, 'rack'], [[27], V27, 0, 'sweep'],
+  [[10], P2, 0, 'cut'], [[11, 12], V11, 0, 'zoom'], [[13], V13, 0, 'whipU'], [[14], V14, 0, 'wipe'],
   [[15], P3, 0, 'whipR'], [[16], V16, 0, 'pull'], [[17], V17, 0, 'whipL'], [[18], V18, 6, 'spark'], [[19], V19, 0, 'rise'], [[20], V20, 0, 'iris', [560, 560]],
   [[21], P4, 0, 'rack'], [[22], V22, 0, 'wipe'], [[23], V23, 0, 'whipU'], [[24], V24, 0, 'zoom'], [[25], V25, 0, 'whipR'], [[26], V26, 0, 'pull'],
-  [[33], V33, 0, 'zoom'], [[34], V34, 0, 'rack'], [[35], V35, 0, 'whipU'], [[36, 37], V36, 0, 'pull'],
+  [[33], V33, 0, 'zoom'], [[34], V34, 0, 'rack'], [[35], V35, 0, 'whipU'], [[36], V36, 0, 'pull'], [[27, 37], V27, 0, 'sweep'],
 ];
 
 // sound: weight only where something lands; whips and zooms get air, the sparkle gets its swoosh (SFX kept as they were)
@@ -132,7 +132,7 @@ const CUES: Cue[] = [
   [r(26) + 18, 'sfx_digital_impact', 0.45], [r(26) + 24, 'sfx_confirm', 0.3], [r(26) + 56, 'sfx_type', 0.2],
   [r(33) + 40, 'sfx_pop_a', 0.35], [r(33) + 58, 'sfx_pop_b', 0.35], [r(33) + 76, 'sfx_pop_c', 0.35], [r(33) + 90, 'sfx_pop_a', 0.35],
   [r(34) + 54, 'sfx_whoosh_a', 0.22], [r(34) + 86, 'sfx_whoosh_a', 0.22], [r(35) + 8, 'sfx_riser_short', 0.2], [r(35) + 66, 'sfx_chime', 0.25],
-  [r(36) + 8, 'sfx_boom_logo', 0.45], [r(36) + 37, 'sfx_pop_a', 0.3], [r(36) + 71, 'sfx_pop_b', 0.3], [r(36) + 106, 'sfx_pop_c', 0.3], [r(37) + 20, 'sfx_impact_soft', 0.4], [r(37) + 70, 'sfx_click_b', 0.5], [r(37) + 74, 'sfx_chime', 0.35],
+  [r(36) + 8, 'sfx_boom_logo', 0.45], [r(36) + 37, 'sfx_pop_a', 0.3], [r(36) + 71, 'sfx_pop_b', 0.3], [r(36) + 106, 'sfx_pop_c', 0.3], [r(37) - 6, 'sfx_whoosh_b', 0.28], [r(37) + 20, 'sfx_impact_soft', 0.4], [r(37) + 70, 'sfx_click_b', 0.5], [r(37) + 74, 'sfx_chime', 0.35],
 ];
 
 export const Main: React.FC = () => {

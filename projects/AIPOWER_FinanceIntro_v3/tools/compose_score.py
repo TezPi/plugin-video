@@ -26,9 +26,9 @@ s = lambda row, lead=0: (R[row]['from'] - lead) / 30  # scene start in seconds
 
 # sections: (start, end, kind)
 # script v2: four problems; the close (rows 33-37) follows row 26 directly
-# row 27 (the client wall) sits between rows 14 and 15; every cut here is on the 15-frame beat grid (build_timeline LOCK)
-cuts = [0, s(4, 8), s(5), s(6), s(10), s(11), s(27), s(15), s(16), s(21), s(22), s(33), s(34), s(36), TOTAL]
-kinds = ['hook', 'brand', 'problem', 'groove1', 'problem', 'groove2', 'brand', 'problem', 'groove2', 'problem', 'groove3', 'groove4', 'lift', 'outro']
+# row 27 (the client wall) rides the outro's full groove, between rows 36 and 37; every cut here is on the 15-frame beat grid (build_timeline LOCK)
+cuts = [0, s(4, 8), s(5), s(6), s(10), s(11), s(15), s(16), s(21), s(22), s(33), s(34), s(36), TOTAL]
+kinds = ['hook', 'brand', 'problem', 'groove1', 'problem', 'groove2', 'problem', 'groove2', 'problem', 'groove3', 'groove4', 'lift', 'outro']
 SECTIONS = list(zip(cuts[:-1], cuts[1:], kinds))
 for a, k in zip(cuts[1:-1], kinds[1:]):
     beats = (a - cuts[1]) / BEAT

@@ -1,5 +1,5 @@
 // Lays the 29 VO clips on the timeline (gaps chosen per beat, not by rule) and writes remotion/src/timeline.json.
-// Rows = the script's 32 rows (ids 1-14, 27, 15-26, 33-37); rows 2-3, 7-8, 11-12 share one clip and split on the measured pause.
+// Rows = the script's 32 rows (ids 1-26, 33-36, 27, 37); rows 2-3, 7-8, 11-12 share one clip and split on the measured pause.
 // Also extracts the logo's vector pieces into remotion/src/logo.json.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,10 +16,11 @@ const PLAN = [
   ['c01', 0.8], ['c02', 0.4], ['c04', 1.05],
   ['c05', 1.25], ['c06', 0.35], ['c07', 0.45], ['c09', 0.35],
   ['c10', 2.0], ['c11', 0.35], ['c13', 0.45], ['c14', 0.35],
-  ['c27', 0.55], // script request 22/12: the client wall, between script rows 14 and 15 (id 27)
   ['c15', 1.25], ['c16', 0.35], ['c17', 0.27], ['c18', 0.4], ['c19', 0.33], ['c20', 0.43],
   ['c21', 1.2], ['c22', 0.35], ['c23', 0.27], ['c24', 0.39], ['c25', 0.33], ['c26', 0.43],
-  ['c33', 1.1], ['c34', 0.43], ['c35', 0.47], ['c36', 1.05], ['c37', 0.55],
+  ['c33', 1.1], ['c34', 0.43], ['c35', 0.47], ['c36', 1.05],
+  ['c27', 0.6], // the client wall (id 27): asked for at 0:52, then moved by the user into the closing segment, before the CTA
+  ['c37', 0.55],
 ];
 const TAIL = 3.0; // end card holds long enough to read
 // Row splits inside merged clips (seconds into the clip, = end of the measured pause).

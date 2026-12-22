@@ -36,8 +36,7 @@ v2 is kept as the backup/demo. v3 shares the VO, the script and the source media
 | 10 P2 | paper_charts, split | split screen; profit counts up, the bank balance drains 486 → 12 tr | split |
 | 11–12 | charts_top, dark | nd-03 card, camera dives into its chart, chart goes live; runway card → pill morph (1/2) | cascade → track |
 | 13 | market_screens, dark | one bar of held capital splits into stock and prepayments; nd-04 beside | R3 drop |
-| 14 | man_calc, full (enters on rack) | glass panel slides in: 0,6 tỷ can be freed | rise |
-| 27 (clients, after 14) | meeting_top, frost, blue-white | light sweep in; 14 equal logo tiles light in turn as the camera pulls back; each service group steps forward on its words | wipe |
+| 14 | man_calc, full | glass panel slides in: 0,6 tỷ can be freed | rise |
 | 15 P3 | binders, full | unresolved papers scatter out of the centre | R3 drop |
 | 16 | desk photo, frost | 3D folder inside the sentence; click lifts the sentence; upload panel grows out of the folder; cs-08 beside | R3 drop |
 | 17 | binders, dark | files fly into orbit round the robot, get taken in one by one, stream into ktt-05 | track |
@@ -60,5 +59,6 @@ v2 is kept as the backup/demo. v3 shares the VO, the script and the source media
 | 34 | light | R3 phrase cycle settling into one line | R3 drop |
 | 35 | charts_top, full | growth stroke draws across the footage | wipe |
 | 36–37 | dark | wall of all screens, `GRID_DRIFT`; claim; CTA | R3 drop |
+| 27 + 37 (clients, CTA) | meeting_top frost, blue-white; then the dim screen wall | light sweep in; 14 equal logo tiles light in turn as the camera pulls back; service groups step forward on their words; the wall sinks under the logo and CTA and stays | wipe |
 
 Joins: 10 transition kinds (rack, sparkle, iris, rise, whip L/R/U with velocity-sized directional blur, zoom, pull, soft wipe), about 3 each, never the same twice in a row; hard cuts only into problems 1, 2 and 5. The outgoing scene runs under the incoming one for 14–20 f.
