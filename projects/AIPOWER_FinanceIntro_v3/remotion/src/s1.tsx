@@ -87,45 +87,119 @@ export const V02: React.FC<SP3> = ({r}) => {
   );
 };
 
-// ============ Row 4: R3 logo forms; the script's "3D AI, documents, charts" arrive as 3D objects; the three pillars light on the VO ============
+// ============ Row 4 (script request 22/12): the logo forms, its four icons fly into four pillars that stand up left to right on
+// "bốn nhóm giải pháp"; light runs down the lines into the technology platform, whose modules light on the VO; the camera pulls out ============
+const PIL: [string, string, string, string, string[]][] = [
+  ['calc', 'Kế toán', '& Thuế', 'Sổ sách và thuế có / đúng, đủ và đúng hạn?', ['Chốt sổ', 'Báo cáo tài chính', 'Kê khai thuế']],
+  ['chart', 'Kế toán', 'quản trị', 'Mảng nào sinh lời? / Dòng tiền sắp tới ra sao?', ['P&L theo đơn vị', 'BSC/KPI', 'Ngân sách', 'Dự báo dòng tiền']],
+  ['moneybag', 'Dịch vụ', 'CFO', 'Cần bao nhiêu vốn / và huy động từ đâu?', ['Định giá', 'Chuẩn bị gọi vốn', 'Phương án vay', 'Hồ sơ tín dụng']],
+  ['shield', 'Quản trị, Rủi ro', '& Tuân thủ', 'Kiểm soát rủi ro và / trách nhiệm ra sao?', ['Phân quyền', 'Kiểm soát nội bộ', 'Giám sát rủi ro', 'và tuân thủ']],
+];
+const PX = 140; // diagram: x 140..1780, pillars y 224..704, platform y 790..1000
+const PW = 392;
+const PG = 24;
 export const V04: React.FC<SP3> = ({r, r0}) => {
   const f = useCurrentFrame();
   const v = r[4].from;
   const v0 = r0[4].from;
-  const k = tw(f, v + 16, 26, E.out);
-  const words = tw(f, v + 28, 22, E.out);
-  const s = mix(2.5, 1, k);
-  const ax = mix(87, 490, k);
-  const pills: [string, 'user' | 'chip' | 'spark', number][] = [['Chuyên gia', 'user', v0 + 112], ['Công nghệ', 'chip', v0 + 96], ['AI', 'spark', v0 + 80]];
+  const form = tw(f, v + 12, 24, E.out);
+  const words = tw(f, v + 22, 20, E.out);
+  const dock = tw(f, v0 + 50, 24, E.smooth);
+  const lw = mix(980, 330, dock);
+  const stand = (i: number) => v0 + 60 + i * 14;
+  const run = (i: number) => v0 + 126 + i * 4; // light leaves each pillar
+  const hit = v0 + 150; // ...and reaches the platform on "một nền tảng công nghệ"
+  const mods: [string, 'layers' | 'pie' | 'spark', number][] = [['Tích hợp dữ liệu', 'layers', v0 + 208], ['Dashboard quản trị', 'pie', v0 + 235], ['AI & tự động hóa đối soát, báo cáo, phê duyệt', 'spark', v0 + 256]];
+  // camera in diagram pixels: track along the pillars, sink with the light to the platform, pull out to the whole diagram
+  const pan = tw(f, v0 + 66, 52, E.sine);
+  const down = tw(f, v0 + 122, 30, E.smooth);
+  const wide = tw(f, v0 + 258, 34, E.smooth);
+  const cam = {x: mix(mix(774, 1146, pan), 960, down), y: mix(mix(489, 778, down), 610, wide), s: mix(mix(1.42, 1.06, down), 1, wide)};
+  const X = (x: number) => 960 + (x - cam.x) * cam.s;
+  const Y = (y: number) => 610 + (y - cam.y) * cam.s;
+  const lit = tw(f, hit, 22, E.out);
+  const focus = tw(f, hit - 6, 20, E.smooth) * (1 - wide); // platform highlighted, pillars step back
+  const cut = mix(-60, mix(222, 248, down * (1 - wide)), dock); // the diagram passes under the header
+  const mask = `linear-gradient(180deg, transparent ${cut - 32}px, #000 ${cut}px)`;
   return (
     <AbsoluteFill>
-      <Light />
-      <div style={{...abs, left: 960, top: 340}}>
-        <div style={{...abs, left: -ax * s, top: -59 * s, transform: `scale(${s})`, transformOrigin: '0 0', opacity: tw(f, v, 12, E.out)}}>
-          <LogoMark w={980} words={words} />
-        </div>
-      </div>
-      <div style={{...abs, left: 170, top: 110}}><Icon3D n="file" s={190} at={v + 40} /></div>
-      <div style={{...abs, left: 1540, top: 90}}><Icon3D n="chart" s={210} at={v + 46} /></div>
-      <div style={{...abs, left: 1610, top: 760}}><Icon3D n="bulb" s={150} at={v0 + 80} /></div>
-      <div style={{...abs, left: 0, right: 0, top: 590, display: 'flex', justifyContent: 'center', gap: 90}}>
-        {pills.map(([l, g, at], i) => {
-          const lit = tw(f, at, 20, E.out);
-          return (
-            <Pop key={l} at={v + 40 + i * 3}>
-              <div style={{display: 'flex', alignItems: 'center', gap: 18, padding: '18px 44px 18px 18px', borderRadius: 999, background: '#fff', boxShadow: `0 24px 44px -26px rgba(20,24,40,${0.45 + 0.2 * lit})`, transform: `translateY(${-8 * lit}px)`}}>
-                <div style={{position: 'relative', width: 92, height: 92}}>
-                  <svg width={92} height={92} style={{...abs}}>
-                    <circle cx={46} cy={46} r={40} fill="none" stroke="rgba(37,63,158,0.12)" strokeWidth={6} />
-                    <circle cx={46} cy={46} r={40} fill="none" stroke={K.brand} strokeWidth={6} strokeLinecap="round" strokeDasharray={`${251 * lit} 251`} transform="rotate(-90 46 46)" />
-                  </svg>
-                  <div style={{...abs, inset: 0, display: 'grid', placeItems: 'center', color: lit > 0.5 ? K.brand : K.grey}}><Ico n={g} s={44} sw={2.2} /></div>
+      {/* the user's consulting footage; it dims once the diagram needs to be read (rate keeps the 196-frame clip running to the cut) */}
+      <Bg src="footage/meeting_top.mp4" mode="full" rate={0.58} />
+      <div style={{...fill, background: `rgba(9,11,20,${mix(0.26, 0.2, dock)})`}} />
+      <div style={{...fill, opacity: dock, background: 'linear-gradient(180deg, rgba(9,11,20,0.66) 0, rgba(9,11,20,0.5) 180px, rgba(9,11,20,0) 320px)'}} />
+      <div style={{...fill, WebkitMaskImage: mask, maskImage: mask}}>
+        <div style={{...abs, left: 0, top: 0, width: 1920, height: 1080, transform: `translate(${X(0)}px, ${Y(0)}px) scale(${cam.s})`, transformOrigin: '0 0'}}>
+          <svg width={1920} height={1080} style={{...abs, left: 0, top: 0, overflow: 'visible'}}>
+            {PIL.map((_, i) => {
+              const x = PX + PW / 2 + i * (PW + PG);
+              const d = x < 960 ? 1 : -1;
+              const path = `M${x} 704 V731 Q${x} 747 ${x + 16 * d} 747 H${960 - 16 * d} Q960 747 960 763 V790`;
+              const k = tw(f, run(i), hit - run(i) + 2, E.smooth);
+              // after the first run, light keeps flowing down the lines at a constant rate (mechanical)
+              const flow = ((f - hit - i * 9) / 44) % 1;
+              return (
+                <g key={i} fill="none" strokeLinecap="round">
+                  <path d={path} stroke="rgba(159,176,255,0.28)" strokeWidth={4} opacity={tw(f, stand(i) + 14, 14, E.out)} />
+                  {k > 0 && <path d={path} pathLength={1} stroke={K.glow} strokeWidth={5} strokeDasharray={`${k} 2`} style={{filter: 'drop-shadow(0 0 8px rgba(159,176,255,0.9))'}} />}
+                  {flow > 0 && <path d={path} pathLength={1} stroke="#fff" strokeWidth={6} strokeDasharray="0.09 3" strokeDashoffset={-flow * 1.09 + 0.09} style={{filter: 'drop-shadow(0 0 10px #fff)'}} />}
+                </g>
+              );
+            })}
+          </svg>
+          {PIL.map(([ic, t1, t2, q, items], i) => {
+            const k = sp(f, stand(i), SP.soft);
+            if (f < stand(i)) return null;
+            return (
+              <div key={ic} style={{...abs, left: PX + i * (PW + PG), top: 224, width: PW, height: 480, transform: `perspective(1500px) rotateX(${(1 - k) * -78}deg)`, transformOrigin: '50% 100%', opacity: tw(f, stand(i), 8, E.out) * (1 - 0.16 * focus)}}>
+                <div style={{...fill, borderRadius: 28, background: '#fff', boxShadow: '0 40px 70px -34px rgba(4,10,40,0.75)', padding: '26px 28px', boxSizing: 'border-box', color: K.ink, ...T}}>
+                  <div style={{fontWeight: 800, fontSize: 60, lineHeight: '72px', color: K.brand, letterSpacing: '-0.03em'}}>{`0${i + 1}`}</div>
+                  <div style={{fontWeight: 700, fontSize: 35, lineHeight: '43px', letterSpacing: '-0.02em', marginTop: 12}}>{t1}<br />{t2}</div>
+                  <div style={{marginTop: 16, marginLeft: -12, marginRight: -12, padding: '12px 14px', borderRadius: 16, background: '#E8EDFD', color: K.brand, fontWeight: 700, fontSize: 25, lineHeight: '34px', letterSpacing: '-0.015em'}}>{q.split(' / ').map((l) => <div key={l}>{l}</div>)}</div>
+                  <div style={{marginTop: 18, fontWeight: 500, fontSize: 22, lineHeight: '34px', color: '#4A5064'}}>
+                    {items.map((t, n) => (
+                      <div key={t} style={{display: 'flex', alignItems: 'center', gap: 12, opacity: tw(f, stand(i) + 10 + n * 3, 12, E.out)}}>
+                        <span style={{width: 8, height: 8, borderRadius: 8, background: K.brandHi, visibility: t === 'và tuân thủ' ? 'hidden' : 'visible'}} />{t}
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 56, color: lit > 0.5 ? K.ink : K.grey}}>{l}</div>
               </div>
-            </Pop>
-          );
+            );
+          })}
+          <div style={{...abs, left: PX, top: 790, width: 1640, height: 210, borderRadius: 32, overflow: 'hidden', background: 'rgba(14,16,28,0.78)', opacity: tw(f, v0 + 118, 18, E.out), boxShadow: `inset 0 0 0 2px rgba(159,176,255,${0.35 + 0.5 * lit}), 0 0 ${90 * lit}px rgba(110,139,255,${0.65 * lit})`}}>
+            {/* lights from the point where the lines land */}
+            <div style={{...fill, background: 'linear-gradient(100deg, #3F5CD6 0%, #5674F2 50%, #3F5CD6 100%)', clipPath: `circle(${lit * 860}px at 50% 0%)`}} />
+            <div style={{...abs, left: 44, top: 27}}><Icon3D n="computer" s={156} at={v0 + 132} /></div>
+            <div style={{...abs, left: 236, top: 30, ...T, fontWeight: 700, fontSize: 44, lineHeight: '56px', letterSpacing: '-0.02em', color: '#fff'}}>Nền tảng công nghệ quản trị tài chính</div>
+            <div style={{...abs, left: 236, right: 36, top: 108, display: 'flex', gap: 16}}>
+              {mods.map(([l, g, at], i) => {
+                const on = tw(f, at, 14, E.out);
+                return (
+                  <div key={l} style={{flex: `${i === 2 ? 1 : 0} 0 auto`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, height: 70, padding: '0 24px', borderRadius: 18, ...T, fontWeight: 700, fontSize: 25, letterSpacing: '-0.01em',
+                    background: `rgba(255,255,255,${mix(0.14, 1, on)})`, color: on > 0.5 ? K.brand : '#fff', transform: `translateY(${-5 * Math.sin(Math.PI * on)}px)`, boxShadow: `0 14px 26px -14px rgba(6,14,60,${0.6 * on})`}}>
+                    <Ico n={g} s={30} sw={2.2} />{l}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+        {/* the logo's four icons dock into the pillars */}
+        {PIL.map(([ic], i) => {
+          const k = tw(f, stand(i) - 10, 26, E.smooth);
+          const fx = [330, 700, 1220, 1590][i];
+          const fy = [340, 850, 850, 340][i];
+          const size = mix(190, 84 * cam.s, k);
+          const x = mix(fx, X(PX + i * (PW + PG) + PW - 66), k);
+          const y = mix(fy, Y(224 + 64), k) - Math.sin(Math.PI * k) * 60;
+          return <div key={ic} style={{...abs, left: x - size / 2, top: y - size / 2}}><Icon3D n={ic} s={size} at={v + 20 + i * 5} float={k < 0.02} /></div>;
         })}
+      </div>
+      <div style={{...abs, left: 960 - lw / 2, top: mix(468, 40, dock), transform: `translateX(${403 * (1 - form) * mix(1.9, 1, form)}px) scale(${mix(1.9, 1, form)})`, opacity: tw(f, v, 12, E.out)}}><LogoMark w={lw} color="#fff" ring={K.dark} words={words} /></div>
+      {dock < 1 && <div style={{...abs, left: 0, right: 0, top: 640, display: 'flex', justifyContent: 'center', opacity: 1 - tw(f, v0 + 48, 12, E.smooth)}}><Track text="Đồng hành cùng doanh nghiệp" at={v0 + 22} size={56} color="#fff" weight={600} /></div>}
+      <div style={{...abs, left: 0, right: 0, top: 96, display: 'flex', justifyContent: 'center'}}>
+        <Rise text="4 trụ cột nghiệp vụ" at={v0 + 62} size={64} color="#fff" accent={{'4': K.glow}} />
+        <div style={{opacity: mix(0.45, 1, tw(f, v0 + 136, 16, E.out))}}><Rise text="– 1 nền tảng công nghệ" at={v0 + 72} size={64} color="#fff" accent={{'1': K.glow}} /></div>
       </div>
     </AbsoluteFill>
   );

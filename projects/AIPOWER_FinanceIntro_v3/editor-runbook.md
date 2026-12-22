@@ -37,3 +37,6 @@
 - **Caught:** with sections restarting the groove at scene cuts, the score stumbled wherever two grooves met without a drop between them (up to 233 ms). It had shipped once: the tempo check looked inside sections, not across joins.
 - **Fix that generalises:** lock section cuts to the beat grid when laying out the VO, and assert it in the composer; measure the onset phase across joins.
 - **Client logos:** equal tiles, equal optical area (not equal height); no empty placeholder tiles before a logo arrives.
+- **Row 4 replaced by a diagram:** build the user's diagram natively, keep its content, light it on the VO's words, and put it on their footage: a flat brand-blue ground was rejected at the stills stage.
+- **Ground slide:** any slow pan behind a scene must be covered by its overscale for the longest scene, not a typical one. Check the outer 40 px of the last frame.
+- **Parallel render is a trap here:** one render fills 4 cores; three side by side gave the same total speed and hit the 14 GB cap. Render `.mov` (PCM) once. A background "completed" is only as good as the exit code: check the frame count.

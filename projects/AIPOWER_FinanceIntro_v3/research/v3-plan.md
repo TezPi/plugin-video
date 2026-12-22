@@ -28,7 +28,7 @@ v2 is kept as the backup/demo. v3 shares the VO, the script and the source media
 |---|---|---|---|
 | 1 | crypto_desk, dark | footage on a tilted floor, `FLOOR_DOLLY` (1/2) | R3 drop |
 | 2–3 | desk photo → market_screens, dark | R1 pill row + bracket into the score 42/100 (only use) | — |
-| 4 | light | logo forms; 3D file / chart / bulb icons; the three pillars light on the VO | logo |
+| 4 | meeting_top, full | logo forms; its icons fly into four pillars standing up left to right; light runs down into the platform; camera pulls out | rise, track |
 | 5 P1 | laptop_calc, full | title made of digits that resolve into words | scramble |
 | 6–7 | fin_reports, frost | nd-01 on the floor (2/2) → 360° ring → ring steps left, verdict bar fills 2/2/2 | rise → track |
 | 8 | man_calc, dark | the action unfolds from a rule into a card; nd-07 behind | — |

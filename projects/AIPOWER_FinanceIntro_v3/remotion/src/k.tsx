@@ -331,9 +331,10 @@ export const Bg: React.FC<{src: string; mode: 'dark' | 'frost' | 'full'; rate?: 
     : mode === 'frost'
       ? 'radial-gradient(85% 75% at 50% 45%, rgba(246,247,250,0.72) 0%, rgba(232,235,241,0.6) 100%)'
       : 'linear-gradient(180deg, rgba(8,9,14,0.45) 0%, rgba(8,9,14,0) 32%, rgba(8,9,14,0) 52%, rgba(8,9,14,0.72) 100%)';
+  // the scale grows with the slide, so the picture always covers the frame however long the scene is
   return (
     <div style={{...fill, overflow: 'hidden', background: mode === 'frost' ? K.light : K.dark}}>
-      <div style={{...fill, filter: filt, transform: `scale(${mode === 'frost' ? 1.2 : 1.06 - 0.0004 * f}) translateX(${mode === 'frost' ? 0 : -0.25 * f}px)`}}>{media}</div>
+      <div style={{...fill, filter: filt, transform: `scale(${mode === 'frost' ? 1.2 : 1.06 + 0.0003 * f}) translateX(${mode === 'frost' ? 0 : -0.25 * f}px)`}}>{media}</div>
       <div style={{...fill, background: over}} />
     </div>
   );

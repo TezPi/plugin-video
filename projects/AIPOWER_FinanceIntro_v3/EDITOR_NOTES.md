@@ -1,8 +1,15 @@
 # Editor's notes: AIPOWER Finance v3 (new edit)
 
+## Round 8: four pillars, one platform (script request 22/12, second file)
+
+- **Row 4 replaced** (marked "Cảnh chỉnh sửa", 0:14–0:19 in the file; `research/script_change_2026-12-22b.json`). The old line ("…dịch vụ kế toán kết hợp AI, công nghệ và chuyên gia tài chính") is gone; the new one does the same job, and replacing problem 1 instead would have broken the numbered problems. The scene runs 0:10.6–0:21.4: the new line alone is 9.7 s of speech, so it cannot fit five seconds.
+- **Picture:** the logo forms over the user's consulting footage; its four icons fly into four pillars that stand up left to right; light runs down the lines into the platform, whose three modules light as the VO names them; the camera pulls out to the whole diagram. Content is the user's diagram, without its English sublines.
+- **Ground:** first built on brand blue; the user asked for their footage instead (`meeting_top`, seen sharp only here).
+- **Fixed on the way:** `Bg` let the footage slide past its own edge in long scenes: a dark strip up to 35 px wide on the right edge of rows 3, 14 and 20, shipped in v3.4. The scale now grows with the slide.
+
 ## Round 7: the client wall (script request 22/12)
 
-- **New row between rows 14 and 15** (id 27, 0:52–0:58, exactly the slot in the request; `research/script_change_2026-12-22.json`). New VO clip, same voice and speed. The film is now 2:05.
+- **New row between rows 14 and 15** (id 27, asked for at 0:52–0:58, now 0:57–1:03 because row 4 grew; `research/script_change_2026-12-22.json`). New VO clip, same voice and speed. The film was 2:05 with it; round 8 makes it 2:10.
 - **Picture:** a light sweep opens the scene (new transition kind, used once); 14 logos cut from the customer slide (`tools/cut_clients.py`) light up one by one on equal tiles, 5–4–5, while the camera pulls back. Accounting clients fill the left of every row, CFO clients the right, so each group steps forward when the VO names its service.
 - Row 14 now enters on a rack focus instead of the soft wipe, so two wipes do not follow each other.
 - **Beat grid:** section turns are locked to the 120 BPM grid (`LOCK` in `tools/build_timeline.mjs`; pauses moved by at most 0.27 s). Before, three hand-overs in the second half restarted the music 67, 100 and 233 ms off the beat.
