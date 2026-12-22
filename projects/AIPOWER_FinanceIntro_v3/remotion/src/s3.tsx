@@ -203,7 +203,7 @@ export const V27: React.FC<SP3> = ({r, a0}) => {
           <div style={{...abs, left: 960 - 400, top: 104 + (1 - cta) * -40, opacity: tw(f, v37 + 4, 14, E.out)}}><LogoMark w={800} color="#fff" ring={K.dark} words={tw(f, v37 + 8, 20, E.out)} /></div>
           <div style={{...abs, left: 0, right: 0, top: 230, display: 'flex', justifyContent: 'center'}}><Sub text="Kiến tạo niềm tin tài chính" at={v37 + 14} size={34} color={K.glow} /></div>
           <div style={{...abs, left: 960 - 380, top: BY, width: 760, height: 130, borderRadius: 999, background: 'linear-gradient(90deg, #2A3FA8, #5C78F0 50%, #9FB0FF)', boxShadow: `0 0 ${60 + 30 * Math.sin((f - v37) / 9)}px rgba(92,120,240,0.55)`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20,
-            opacity: tw(f, v37 + 20, 12, E.out), transform: `translateY(${(1 - sp(f, v37 + 20, SP.cardLand)) * 120}px) scale(${1 - 0.05 * Math.sin(Math.PI * clamp01((f - click) / 9))})`}}>
+            opacity: tw(f, v37 + 20, 12, E.out), transform: `translateY(${(1 - sp(f, v37 + 20, SP.cardLand)) * 36}px) scale(${1 - 0.05 * Math.sin(Math.PI * clamp01((f - click) / 9))})`}}>
             <Ico n="send" s={44} c="#fff" sw={2.4} />
             <span style={{...T, fontWeight: 700, fontSize: 48, color: '#fff'}}>Đăng ký tư vấn ngay</span>
           </div>
